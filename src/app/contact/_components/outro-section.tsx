@@ -117,7 +117,7 @@ export function OutroSection() {
                 <a href="#" className="underline">
                   email
                 </a>
-                . We'll also gladly provide our{" "}
+                . We&apos;ll also gladly provide our{" "}
                 <a href="#" className="underline">
                   agency briefing checklist
                 </a>
@@ -126,7 +126,7 @@ export function OutroSection() {
                 good results.
               </p>
               <p ref={closingRef} data-body-text className="max-w-prose text-zinc-700">
-                Either way, we're excited about your project and look forward to
+                Either way, we&apos;re excited about your project and look forward to
                 hearing more.
               </p>
             </div>
