@@ -25,8 +25,8 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en" className={`${inter.variable} `}>
-			<body className={`${inter.className} font-athletics  `}>
+		<html lang="en" className={inter.variable}>
+			<body className="font-athletics">
 				<Providers>
 					<CustomCursor />
 					<Navigation />
