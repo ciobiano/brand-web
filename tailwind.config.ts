@@ -35,7 +35,7 @@ const config: Config = {
 				"kainé-soft": "#f5f7f6", // canvas-soft
 				"kainé-muted": "#e8ebe9", // surface-muted
 				"kainé-ink-muted": "#525252", // ink-muted (was neutral-600)
-				"kainé-ink-subtle": "#737373", // ink-subtle (was neutral-500)
+				"kainé-ink-subtle": "#6a6a6a", // ink-subtle: AA (4.5:1+) on every light ground
 				"kainé-line": "#e5e5e5", // line (was neutral-200)
 				"kainé-highlight": "#c084fc", // interaction accent (purple)
 				// Case-card accents: card grounds only, always with kainé-black text
