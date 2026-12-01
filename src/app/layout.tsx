@@ -14,9 +14,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-	title: "kainé - Agency for purpose-driven design and communication",
+	title: "kainé — Design engineer",
 	description:
-		"Hello! We are kainé, your agency in Lagos, Nigeria focused on branding, purpose, and websites with impact.",
+		"kainé is a design engineer in Lagos, Nigeria, designing and building interfaces with care for motion, type and detail.",
 };
 
 export default function RootLayout({

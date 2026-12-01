@@ -82,13 +82,12 @@ const Footer = () => {
 							Contact
 						</Badge>
 						<div className="text-lg md:text-2xl font-normal">
-							<p>{companyInfo.legalName}</p>
-							<p>{companyInfo.address.street}</p>
+							<p>{companyInfo.name}</p>
 							<p>{companyInfo.address.city}</p>
 						</div>
 						<div className="text-lg md:text-2xl font-normal break-words">
+							<p><a href={`mailto:${companyInfo.contact.email}`} className="hover:text-kainé-highlight">{companyInfo.contact.email}</a></p>
 							<p>{companyInfo.contact.phone}</p>
-							<p>{companyInfo.contact.email}</p>
 						</div>
 					</div>
 
@@ -128,18 +127,6 @@ const Footer = () => {
 					<div className="text-lg md:text-2xl font-normal">
 						<p>{companyInfo.tagline.split(' and ')[0]} and</p>
 						<p>{companyInfo.tagline.split(' and ')[1]}</p>
-					</div>
-					<div className="hidden md:flex items-center gap-2 border border-white/10 px-3 py-1.5 rounded-lg text-sm text-kainé-gray">
-						<svg
-							width="16"
-							height="16"
-							viewBox="0 0 24 24"
-							fill="currentColor"
-							xmlns="http://www.w3.org/2000/svg"
-						>
-							<path d="M1.5 0H15.5C19.366 0 22.5 3.13401 22.5 7V10.5H16.5V7C16.5 6.17157 15.8284 5.5 15 5.5H8.5V18.5H15C15.8284 18.5 16.5 17.8284 16.5 17V13.5H22.5V17C22.5 20.866 19.366 24 15.5 24H1.5C0.671573 24 0 23.3284 0 22.5V1.5C0 0.671573 0.671573 0 1.5 0Z" />
-						</svg>
-						<span>Professional partner</span>
 					</div>
 					<button
 						onClick={scrollToTop}

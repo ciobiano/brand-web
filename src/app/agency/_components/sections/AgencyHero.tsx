@@ -113,7 +113,7 @@ export default function AgencyHero() {
 							className="text-display font-medium text-kainé-black whitespace-nowrap"
 							style={{ perspective: "1000px" }}
 						>
-							Agency
+							About
 						</h1>
 					</div>
 
@@ -127,7 +127,7 @@ export default function AgencyHero() {
 						<div className="w-full h-[400px] shadow-2xl flex items-center justify-center transform rotate-[4deg] [@media(hover:hover)_and_(pointer:fine)]:hover:rotate-[8deg] transition-transform duration-[250ms] ease-out motion-reduce:transition-none">
 							<Image
 								src="/assets/agency-art.JPG"
-								alt="Agency Art"
+								alt="Hand-printed artwork of a figure framed by leaves"
 								fill
 								className="object-cover w-full h-[400px]"
 								priority
@@ -143,16 +143,16 @@ export default function AgencyHero() {
 					data-body-text
 					className="text-lead font-normal max-w-4xl text-kainé-black text-center text-balance lg:text-left"
 				>
-					We are digital by nature. We create real connections between brands and people.
-					Unique and authentic connections, the kind that transcend the screen.
-					The kind that become experiences that transform and endure.
+					I&apos;m kainé, a design engineer in Lagos, Nigeria. I design interfaces and build
+					them too, so the details that make them feel right make it all the way to the
+					screen.
 				</p>
 				<p
 					ref={introPara2Ref}
 					data-body-text
 					className="text-xl sm:text-2xl leading-snug text-kainé-black max-w-2xl mx-auto text-center text-balance lg:mr-0 lg:text-left"
 				>
-					Because we know that behind every project there are stories, desires and goals that deserve to come true.
+					Every project starts with what you&apos;re trying to do. The design and the code follow from there.
 				</p>
 			</section>
 
@@ -167,10 +167,10 @@ export default function AgencyHero() {
 						<div className="w-full overflow-hidden whitespace-nowrap">
 							<div data-marquee-track className="inline-flex gap-8 will-change-transform text-kainé-white">
 								<span className="text-[clamp(3rem,14vw,14rem)] md:max-lg:text-[calc(14vw+5px)] font-medium leading-[1.1] tracking-tight">
-									Create. Build. Launch.
+									Design. Build. Ship.
 								</span>
 								<span className="text-[clamp(3rem,14vw,14rem)] md:max-lg:text-[calc(14vw+5px)] font-medium leading-[1.1] tracking-tight">
-									Create. Build. Launch.
+									Design. Build. Ship.
 								</span>
 							</div>
 						</div>
@@ -178,11 +178,11 @@ export default function AgencyHero() {
 							<div className="hidden md:block" />
 							<div className="flex max-w-md flex-col items-start gap-6 md:gap-8">
 								<p ref={bannerParaRef} data-body-text className="text-lg md:text-2xl text-white/80 leading-relaxed text-pretty">
-									In your best interest, for you, for your customers, and last but not least for us, we do everything to ensure our work makes sense.
+									I work across design and front-end development, so nothing gets lost in a handoff. You get one person who cares how it looks and how it works.
 								</p>
 								<div>
-									<Button variant="secondary" size="lg" href="/purpose">
-										our purpose
+									<Button variant="secondary" size="lg" href="/projects">
+										See my work
 									</Button>
 								</div>
 							</div>

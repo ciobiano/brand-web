@@ -75,15 +75,10 @@ export default function JournalPage() {
 							data-body-text
 							className="max-w-prose text-lg text-kainé-ink-muted lg:max-w-2xl lg:text-2xl"
 						>
-							Stories and field notes from the studio. Strategy sprints,
-							time-out journals, and the experiments moving our practice
-							forward.
+							Notes on design, code and motion: what I’m learning, what I’m
+							reading, and how my projects come together. These are sample
+							posts for now.
 						</p>
-						<div>
-							<Button variant="secondary" size="md">
-								Newsletter  sign up
-							</Button>
-						</div>
 					</div>
 				</section>
 
@@ -119,10 +114,10 @@ export default function JournalPage() {
 					) : (
 						<div className="col-span-full flex flex-col items-center justify-center rounded-xl border border-kainé-line bg-white p-8 text-center text-kainé-ink-muted">
 							<p className="text-lg font-medium text-kainé-black">
-								No entries found
+								No posts in this category yet
 							</p>
 							<p className="mt-2 text-sm">
-								Choose another filter or reset the selection.
+								Choose another filter, or select Show all.
 							</p>
 						</div>
 					)}
@@ -130,15 +125,14 @@ export default function JournalPage() {
 
 				<div className="flex max-w-2xl flex-col gap-6 md:gap-8 pt-12 md:pt-16 xl:pt-20">
 					<h2 className="max-w-lg text-2xl md:text-3xl leading-tight tracking-tight text-balance text-kainé-black">
-						Scrolled all the way to the bottom? Then it really starts now. What
-						do you want next?
+						You made it to the end. Where to next?
 					</h2>
 					<div className="flex flex-col gap-4 sm:flex-row">
-						<Button variant="primary" size="md">
-							Make contact
+						<Button variant="primary" size="md" href="/contact">
+						Get in touch
 						</Button>
-						<Button variant="secondary" size="md">
-							See our services
+						<Button variant="secondary" size="md" href="/agency">
+						What I do
 						</Button>
 					</div>
 				</div>

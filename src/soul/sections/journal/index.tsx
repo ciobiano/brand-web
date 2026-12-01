@@ -59,17 +59,17 @@ const JournalSection = () => {
 							size="sm"
 							className="text-white border-white"
 						>
-							Why kainé?
+							Why work with me
 						</Badge>
 
 						<div className="max-w-5xl">
 							<p ref={whyKaineParaRef} data-body-text className="text-3xl md:text-5xl lg:text-6xl leading-[1.2] tracking-tight font-normal">
-								We&apos;re interested in your idea, your brand, your thing. We connect your company with the people who identify with the values and attitude of your brand.
+								I care about the idea behind your product as much as the pixels. I make it clear, then make it feel good to use.
 							</p>
 						</div>
 
-						<Button variant="secondary" size="lg" href="/team">
-							meet the team
+						<Button variant="secondary" size="lg" href="/agency">
+						More about me
 						</Button>
 					</div>
 
@@ -78,8 +78,8 @@ const JournalSection = () => {
 							<Image
 								width={500}
 								height={500}
-								src="/images/www.kainé.ch_.png"
-								alt="kainé team members sitting together"
+								src="/assets/aesthetic-collage-moodboard.jpg"
+								alt="Moodboard of textures, colours and type samples"
 								className="w-full h-full object-cover "
 							/>
 						</div>
@@ -90,19 +90,18 @@ const JournalSection = () => {
 							size="sm"
 							className="text-white border-white"
 						>
-							Why you?
+							Your project
 						</Badge>
 
 						<div className="max-w-md">
 							<p ref={whyYouParaRef} data-body-text className="text-lg md:text-xl leading-relaxed font-normal text-white/80">
-								You do your thing. You love it and would like to tell the whole
-								world about it. Great! Your passion is contagious. Tell us more
-								about your passion project
+								You know what you want to make and who it’s for. Tell me about
+								it, and I’ll help you shape it into something people enjoy using.
 							</p>
 						</div>
 
 						<Button variant="primary" size="md" href="/contact">
-							Make Contact
+						Get in touch
 						</Button>
 					</div>
 				</div>
@@ -117,9 +116,9 @@ const JournalSection = () => {
 
 					<div>
 						<h2 className="text-2xl lg:text-3xl text-kainé-black leading-tight tracking-tight text-balance max-w-3xl">
-							We go out so as not to stand still. Reports to share experiences and
-							ideas. We portray, tell and show, let us look deeper and come
-							closer.
+							Notes on design, code and motion: what I’m learning, what I’m
+							reading, and how my projects come together. These are sample
+							posts for now.
 						</h2>
 					</div>
 				</div>
@@ -185,25 +184,21 @@ const JournalSection = () => {
 					</div>
 
 					<div className="flex justify-center mt-8 lg:mt-12">
-						<Button variant="primary" size="md">
-							More Journal
+						<Button variant="primary" size="md" href="/journal">
+						Read the journal
 						</Button>
 					</div>
 
 					<div className="flex flex-col gap-6 md:gap-8 max-w-2xl py-12 md:py-16 xl:py-20">
 						<h2 className="text-2xl md:text-3xl max-w-lg text-kainé-black leading-tight tracking-tight text-balance">
-							Scrolled all the way to the bottom? Then it really starts now. What
-							do you want next?
+							You made it to the end. Where to next?
 						</h2>
 						<div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
-							<Button variant="primary" size="md">
-								Make contact
+							<Button variant="primary" size="md" href="/contact">
+								Get in touch
 							</Button>
-							<Button variant="secondary" size="md">
-								Discover projects
-							</Button>
-							<Button variant="secondary" size="md">
-								Let&apos;s talk
+							<Button variant="secondary" size="md" href="/projects">
+								See projects
 							</Button>
 						</div>
 					</div>

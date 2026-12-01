@@ -38,7 +38,10 @@ export type ProjectTag =
 	| "Food"
 	| "Gastronomy"
 	| "Design"
-	| "Management";
+	| "Management"
+	| "Web"
+	| "Product"
+	| "Experiment";
 
 export type CaseCardAccent = "accent-1" | "accent-2" | "accent-3" | "accent-4";
 

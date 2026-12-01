@@ -49,7 +49,7 @@ export default function AgencyExpertise() {
 			>
 				<div className="w-full mx-auto h-full min-h-dvh px-4 sm:px-5 lg:px-6 xl:px-8">
 					<h2 className="text-5xl lg:text-6xl tracking-tight mb-6 pb-6 md:mb-8 md:pb-8 border-b border-kainé-line">
-						Expertise
+						What I do
 					</h2>
 
 					<div ref={listRef} className="relative pb-12 md:pb-16">
@@ -108,14 +108,14 @@ export default function AgencyExpertise() {
 					<div className="w-full py-12">
 						<div className="flex w-full flex-col gap-6 md:gap-8 md:ml-auto md:w-1/2">
 							<h2 className="text-2xl sm:text-3xl lg:text-4xl tracking-tight">
-								Full Service ?
+								Have something in mind?
 							</h2>
 
 							<div className="max-w-lg">
 								<p className="text-base md:text-lg leading-relaxed font-normal">
-									You do your thing. You love it and would like to tell the
-									whole world about it. Great! Your passion is contagious. Tell
-									us more about your passion project
+									Whether it&apos;s a full product or one tricky interaction,
+									tell me what you&apos;re working on and I&apos;ll tell you how
+									I can help.
 								</p>
 							</div>
 						</div>

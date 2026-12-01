@@ -1,6 +1,7 @@
 "use client";
 
 import Badge from "@/soul/primitives/Badge";
+import { companyInfo } from "@/data";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
 import { useRef } from "react";
@@ -118,31 +119,23 @@ export function OutroSection() {
           <div className="grid grid-cols-1 gap-8 md:gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="flex flex-col items-start gap-6 md:gap-8 text-xl md:text-2xl request lg:self-start">
               <Badge variant="outline" size="sm">
-                Request a project
+                Start a project
               </Badge>
               <h2 className="text-4xl md:text-5xl font-medium leading-[1.08] tracking-tight">Hello!</h2>
 
               <p ref={formIntroRef} data-body-text className="max-w-prose text-kainé-ink-muted">
-                Contact form? Yes—this makes it easier for all of us. It makes
-                your inquiry more concrete and gives us the first important
-                reference points for your project.
+                A few questions help me understand what you need before we
+                talk. Answer what you can; nothing here is a commitment.
               </p>
               <p ref={emailBriefingRef} data-body-text className="max-w-prose text-kainé-ink-muted">
-                For more extensive inquiries you can also send us an{" "}
-                <a href="#" className="underline">
-                  email
+                Prefer to write it your own way? Send me an{" "}
+                <a href={`mailto:${companyInfo.contact.email}`} className="underline">
+                email
                 </a>
-                . We&apos;ll also gladly provide our{" "}
-                <a href="#" className="underline">
-                  agency briefing checklist
-                </a>
-                . It helps you prepare for our initial conversation and to write
-                a thoughtful brief, because good briefs are the foundation for
-                good results.
+                {" "}instead, with as much or as little detail as you like.
               </p>
               <p ref={closingRef} data-body-text className="max-w-prose text-kainé-ink-muted">
-                Either way, we&apos;re excited about your project and look forward to
-                hearing more.
+                Either way, I’ll get back to you as soon as I can.
               </p>
             </div>
 

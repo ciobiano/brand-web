@@ -129,18 +129,18 @@ export default function Cases() {
 					<div className="flex flex-col w-full h-full mx-auto gap-12 md:gap-16 px-8 sm:px-10 lg:px-12 xl:px-16">
 						<div className="max-w-4xl">
 							<h2 className="text-4xl md:text-5xl font-normal leading-[1.15] md:leading-[1.3] tracking-tight text-balance">
-								Hello! We are kainé, your agency in Lucerne focused on branding, purpose, and websites with impact.
+								Hi, I’m kainé, a design engineer in Lagos. I design and build interfaces that feel considered down to the last detail.
 							</h2>
 						</div>
 						<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
 							<div className="hidden md:block" />
 							<div className="flex max-w-md flex-col items-start gap-6 md:gap-8">
 								<p ref={introParaRef} data-body-text className="text-lg md:text-xl text-white/80 leading-relaxed">
-									In your best interest, for you, for your customers, and last but not least for us, we do everything to ensure our work makes sense.
+									Design and code from the same hands: what you approve is what ships, with the motion, spacing and type intact.
 								</p>
 								<div>
-									<Button variant="primary" size="md" href="/purpose">
-										our purpose
+									<Button variant="primary" size="md" href="/agency">
+									About me
 									</Button>
 								</div>
 							</div>
@@ -156,10 +156,10 @@ export default function Cases() {
 				<div className="mx-auto w-full py-12 md:py-16 xl:py-20 px-4 sm:px-5 lg:px-6 xl:px-8">
 					<div className="max-w-xl w-full flex flex-col gap-6 md:gap-8 items-start">
 						<Badge variant="outline" size="sm">
-							cases
+							Selected work
 						</Badge>
 						<h2 className="text-2xl md:text-3xl font-normal leading-tight tracking-tight text-balance">
-							Extensive projects we are particularly proud of – meaning-based design and communication:
+							Sample projects for now. Full case studies are on the way.
 						</h2>
 					</div>
 				</div>

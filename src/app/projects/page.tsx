@@ -17,7 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 type FilterTag = (typeof projectTags)[number];
 
-const isProjectTag = (tag: FilterTag): tag is ProjectTag => tag !== "Show all";
+const isProjectTag = (tag: FilterTag): tag is Exclude<FilterTag, "Show all"> => tag !== "Show all";
 
 export default function ProjectsPage() {
 	const [activeTag, setActiveTag] = useState<FilterTag>("Show all");
@@ -73,7 +73,7 @@ export default function ProjectsPage() {
 						data-body-text
 						className="max-w-prose text-lg lg:text-2xl text-kainé-ink-muted lg:col-start-2 lg:max-w-2xl lg:justify-self-start"
 					>
-						Creativity is not an end in itself for us, but an essential prerequisite for our work. We love what we do, and so projects with our clients become matters of the heart.
+						Work I’ve designed and built. These are sample projects for now, while I put together the full case studies.
 					</p>
 				</section>
 
@@ -110,22 +110,21 @@ export default function ProjectsPage() {
 						))
 					) : (
 						<div className="col-span-full mx-2 flex flex-col items-center justify-center rounded-xl border border-kainé-line bg-white p-8 text-center text-kainé-ink-muted">
-							<p className="text-lg font-medium text-kainé-black">No projects found</p>
-							<p className="mt-2 text-sm">Select another filter or reset the selection.</p>
+							<p className="text-lg font-medium text-kainé-black">No projects in this category yet</p>
+							<p className="mt-2 text-sm">Choose another filter, or select Show all.</p>
 						</div>
 					)}
 				</section>
 				<div className="flex flex-col gap-6 md:gap-8 pt-12 md:pt-16 xl:pt-20 max-w-2xl">
 					<h2 className="max-w-lg text-2xl md:text-3xl leading-tight tracking-tight text-balance text-kainé-black">
-						Scrolled all the way to the bottom? Then it really starts now. What
-						do you want next?
+						You made it to the end. Where to next?
 					</h2>
 					<div className="flex flex-col gap-4 sm:flex-row">
-						<Button variant="primary" size="md">
-							Make contact
+						<Button variant="primary" size="md" href="/contact">
+						Get in touch
 						</Button>
-						<Button variant="secondary" size="md">
-							See our services
+						<Button variant="secondary" size="md" href="/agency">
+						What I do
 						</Button>
 					</div>
 				</div>

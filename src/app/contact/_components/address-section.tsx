@@ -11,7 +11,7 @@ import { useGSAP } from "@gsap/react";
 import { usePageAnimationReady } from "@/soul/primitives/page-transition";
 import { useHeadingCharAnimation } from "@/hooks/useHeadingCharAnimation";
 import { useTextReveal } from "@/hooks/useTextReveal";
-import { mapConfig, logoSize } from "@/data";
+import { mapConfig, logoSize, companyInfo } from "@/data";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -148,16 +148,15 @@ export function AddressSection() {
                 size="sm"
                 className="text-kainé-white border-kainé-white"
               >
-                Address
+                Location
               </Badge>
             </span>
             <p ref={addressRef} data-body-text className="text-2xl md:text-3xl font-medium leading-tight tracking-tight">
-              413 West Fireweed Ln, Anchorage, Alaska
+              Lagos, Nigeria
             </p>
             <p ref={addressDescRef} data-body-text className="max-w-prose text-lg text-white/80">
-              Whoever searches will find. If you&apos;re reading this, you
-              don&apos;t need to search and you&apos;ll find us right in the
-              courtyard, to the left of the Parterre restaurant.
+              I work from Lagos with clients anywhere. Most projects run
+              remotely, with calls when they help.
             </p>
           </div>
 
@@ -174,12 +173,11 @@ export function AddressSection() {
                   </Badge>
                 </span>
                 <p ref={contactIntroRef} data-body-text className="text-2xl md:text-3xl leading-tight tracking-tight">
-                  Whoever searches will find. If you&apos;re reading this, you
-                  don&apos;t need to search
+                  Got a project in mind? The fastest way to reach me is email.
                 </p>
                 <p ref={contactDetailsRef} data-body-text className="text-2xl md:text-3xl tracking-tight flex flex-col gap-4 break-words">
-                  Hello.kaine@outlook.com
-                  <span>+2349038432630</span>
+                  <a href={`mailto:${companyInfo.contact.email}`} className="hover:text-kainé-highlight">{companyInfo.contact.email}</a>
+                  <span>{companyInfo.contact.phone}</span>
                 </p>
               </div>
 
@@ -225,8 +223,9 @@ export function AddressSection() {
                     />
                   </Map>
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-kainé-charcoal p-6 text-center text-sm text-kainé-gray">
-                    Set NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN to display the map.
+                  // No Mapbox key configured: show the location as text instead of a developer message.
+                  <div className="w-full h-full flex items-center justify-center bg-kainé-charcoal p-6 text-center text-2xl md:text-3xl tracking-tight text-kainé-white">
+                  	{companyInfo.address.full}
                   </div>
                 )}
               </div>
@@ -234,7 +233,7 @@ export function AddressSection() {
               <div className={`${VISUAL_BLOCK_CLASS} relative`}>
                 <Image
                   src="/images/placeholder1.jpg"
-                  alt="Studio exterior"
+                  alt="Rocky mountain valley with a waterfall"
                   fill
                   onLoad={() => ScrollTrigger.refresh()}
                   className="object-cover rounded-xl"
