@@ -106,9 +106,12 @@ export default function FloatingPreview({ items, containerRef }: FloatingPreview
 	}, [containerRef]);
 
 	return (
+		// Mouse and trackpad only. On touch screens a tap fakes mouse events, which
+		// made this image float under the finger; there the image shows inside the
+		// opened item instead.
 		<div
 			ref={previewRef}
-			className="absolute top-0 left-0 pointer-events-none z-10"
+			className="absolute top-0 left-0 pointer-events-none z-10 hidden [@media(hover:hover)_and_(pointer:fine)]:block"
 		>
 			<div
 				className="w-full h-full rounded-lg overflow-hidden aspect-square bg-case-lavender"

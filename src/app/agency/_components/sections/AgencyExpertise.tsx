@@ -11,41 +11,23 @@ import {
 import Button from "@/soul/primitives/Button";
 import FloatingPreview from "../FloatingPreview";
 import Badge from "@/soul/primitives/Badge";
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { services } from "@/data";
-import { DURATION, EASE } from "@/lib/motion";
 
-gsap.registerPlugin(ScrollTrigger);
 
 export default function AgencyExpertise() {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const listRef = useRef<HTMLDivElement>(null);
 
-	useGSAP(() => {
-		const pinTl = gsap.timeline({
-			scrollTrigger: {
-				trigger: containerRef.current,
-				start: "center top",
-				end: "+=100%",
-				pin: true,
-				pinSpacing: false,
-			},
-		});
-
-		pinTl.to(containerRef.current, {
-			y: "10%",
-			duration: DURATION.reveal,
-			ease: EASE.out,
-		});
-	});
+	// No pin here: pinning this section without spacing left it on screen over
+	// the closing call to action and the start of the footer.
 
 	return (
 		<>
 			<section
 				ref={containerRef}
-				className="bg-kainé-white text-kainé-black"
+				// Slides up over the pinned dark banner above, so it sits on top with the
+				// same 2rem top corners as the banner.
+				className="relative z-10 rounded-t-[2rem] bg-kainé-white text-kainé-black pt-12 md:pt-16"
 			>
 				<div className="w-full mx-auto h-full min-h-dvh px-4 sm:px-5 lg:px-6 xl:px-8">
 					<h2 className="text-5xl lg:text-6xl tracking-tight mb-6 pb-6 md:mb-8 md:pb-8 border-b border-kainé-line">
