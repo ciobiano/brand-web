@@ -5,10 +5,21 @@ import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import {
+	DURATION,
+	EASE,
+	STAGGER,
+	cappedStagger,
+	withMotionPreference,
+} from "@/lib/motion";
 
 gsap.registerPlugin(SplitText, ScrollTrigger);
 
-
+/**
+ * Line-by-line masked text reveal (lines rise from yPercent 100 inside a mask).
+ * Defaults: DURATION.reveal, EASE.out, STAGGER.items between lines, plays once
+ * on scroll. Under prefers-reduced-motion the element fades in (DURATION.hover).
+ */
 export function useTextReveal(
 	elementRef: RefObject<HTMLElement>,
 	options?: {
@@ -27,61 +38,59 @@ export function useTextReveal(
 		animateOnScroll = false,
 		triggerKey = 0,
 		delay = 0,
-		stagger = 0.15,
-		duration = 0.9,
-		ease = "power4.out",
-		start = "top 80%",
+		stagger = STAGGER.items,
+		duration = DURATION.reveal,
+		ease = EASE.out,
+		start = "top 85%",
 	} = options ?? {};
 
 	useGSAP(
 		() => {
-			if (!isReady || !elementRef.current) return;
-
 			const element = elementRef.current;
+			if (!isReady || !element) return;
 
-			gsap.set(element, { overflow: "hidden", opacity: 1 });
+			return withMotionPreference((reduce) => {
+				const scrollTrigger = animateOnScroll
+					? { trigger: element, start, once: true }
+					: undefined;
 
-			const split = new SplitText(element, {
-				type: "lines",
-				linesClass: "split-line",
-        mask: "lines",
-        charsClass: "split-char",
-			});
+				if (reduce) {
+					gsap.fromTo(
+						element,
+						{ opacity: 0 },
+						{ opacity: 1, duration: DURATION.hover, delay, scrollTrigger }
+					);
+					return;
+				}
 
-			split.lines.forEach((line) => {
-				const wrapper = document.createElement("div");
-				wrapper.style.overflow = "hidden";
-				wrapper.style.display = "block";
-				line.parentNode?.insertBefore(wrapper, line);
-				wrapper.appendChild(line);
-			});
+				// Some targets start at opacity 0 in CSS (the page-transition word);
+				// the mask hides the lines from here on.
+				gsap.set(element, { opacity: 1 });
 
-			gsap.set(split.lines, { yPercent: 100 });
-
-			const animProps = {
-				yPercent: 0,
-				duration,
-				stagger,
-				ease,
-				delay,
-			};
-
-			if (animateOnScroll) {
-				gsap.to(split.lines, {
-					...animProps,
-					scrollTrigger: {
-						trigger: element,
-						start,
-						toggleActions: "play none none reverse",
-					},
+				// autoSplit re-splits once the web font has loaded and whenever the width
+				// changes, then rebuilds the reveal. Splitting once (before the font, or
+				// at another width) froze old line breaks, so each line re-wrapped on its
+				// own and paragraphs broke raggedly ("for your / customers…").
+				const split = SplitText.create(element, {
+					type: "lines",
+					linesClass: "split-line",
+					mask: "lines",
+					autoSplit: true,
+					onSplit: (self) =>
+						gsap.from(self.lines, {
+							yPercent: 100,
+							duration,
+							stagger: cappedStagger(self.lines.length, stagger),
+							ease,
+							delay,
+							scrollTrigger,
+						}),
 				});
-			} else {
-				gsap.to(split.lines, animProps);
-			}
 
-			return () => {
-				split.revert();
-			};
+				return () => {
+					split.revert();
+				};
+			});
 		},
 		{
 			dependencies: [

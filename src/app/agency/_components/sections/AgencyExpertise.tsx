@@ -15,6 +15,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { services } from "@/data";
+import { DURATION, EASE } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,8 +36,8 @@ export default function AgencyExpertise() {
 
 		pinTl.to(containerRef.current, {
 			y: "10%",
-			duration: 0.5,
-			ease: "none",
+			duration: DURATION.reveal,
+			ease: EASE.out,
 		});
 	});
 
@@ -44,28 +45,28 @@ export default function AgencyExpertise() {
 		<>
 			<section
 				ref={containerRef}
-				className=" px-4 sm:px-6 bg-kainé-white text-kainé-black"
+				className="bg-kainé-white text-kainé-black"
 			>
-				<div className="w-full mx-auto h-full min-h-screen">
-					<h2 className="text-5xl sm:text-5xl lg:text-6xl mb-8 pb-8 border-b border-neutral-200">
+				<div className="w-full mx-auto h-full min-h-dvh px-4 sm:px-5 lg:px-6 xl:px-8">
+					<h2 className="text-5xl lg:text-6xl tracking-tight mb-6 pb-6 md:mb-8 md:pb-8 border-b border-kainé-line">
 						Expertise
 					</h2>
 
-					<div ref={listRef} className="relative pb-20 ">
+					<div ref={listRef} className="relative pb-12 md:pb-16">
 						<Accordion>
 							<FloatingPreview items={services} containerRef={listRef} />
 							{services.map((item) => (
 								<AccordionItem key={item.id} value={item.id}>
 									<div data-expertise-row>
 										<AccordionTrigger value={item.id}>
-											<span className="text-3xl ">{item.title}</span>
+											<span className="text-2xl md:text-3xl tracking-tight">{item.title}</span>
 										</AccordionTrigger>
 									</div>
 
 									<AccordionContent value={item.id}>
-										<div className="grid grid-cols-1 md:grid-cols-3 gap-20 pb-12 pt-4">
-											<div className="flex flex-col ">
-												<p className="text-neutral-600 text-lg mb-8 leading-relaxed ">
+										<div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 lg:gap-12 pb-8 md:pb-12 pt-4">
+											<div className="flex min-w-0 flex-col items-start gap-6">
+												<p className="max-w-prose text-kainé-ink-muted text-lg leading-relaxed">
 													{item.description}
 												</p>
 												<Button
@@ -78,19 +79,19 @@ export default function AgencyExpertise() {
 												</Button>
 											</div>
 
-											<div className="space-y-2 ml-auto">
+											<div className="space-y-2 md:ml-auto">
 												{item.services.map((service) => (
 													<div
 														key={service}
-														className="flex text-lg items-center gap-2 text-neutral-700"
+														className="flex text-lg items-center gap-2 text-kainé-ink-muted"
 													>
-														<span className="text-neutral-400">→</span>
+														<span className="text-kainé-ink-subtle">→</span>
 														<span>{service}</span>
 													</div>
 												))}
 											</div>
 
-											<div className="bg-violet-200 rounded-lg w-full max-w-[25rem] overflow-hidden aspect-square ml-auto relative">
+											<div className="bg-case-lavender rounded-lg w-full max-w-[25rem] overflow-hidden aspect-square md:ml-auto relative">
 												<Image
 													src={item.image}
 													alt={item.title}
@@ -105,13 +106,13 @@ export default function AgencyExpertise() {
 						</Accordion>
 					</div>
 					<div className="w-full py-12">
-						<div className=" ml-auto w-1/2">
-							<h2 className="text-2xl sm:text-3xl lg:text-4xl pb-8">
+						<div className="flex w-full flex-col gap-6 md:gap-8 md:ml-auto md:w-1/2">
+							<h2 className="text-2xl sm:text-3xl lg:text-4xl tracking-tight">
 								Full Service ?
 							</h2>
 
-							<div className="max-w-lg ">
-								<p className="text-base md:text-lg leading-relaxed font-light">
+							<div className="max-w-lg">
+								<p className="text-base md:text-lg leading-relaxed font-normal">
 									You do your thing. You love it and would like to tell the
 									whole world about it. Great! Your passion is contagious. Tell
 									us more about your passion project

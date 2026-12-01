@@ -9,41 +9,44 @@ interface CardProps {
 }
 
 const accentBg = {
-	"accent-1": "#D9613A",
-	"accent-2": "#f2acac",
-	"accent-3": "#fedd93",
-	"accent-4": "#81b7bf",
+	"accent-1": "bg-case-coral",
+	"accent-2": "bg-case-blush",
+	"accent-3": "bg-case-butter",
+	"accent-4": "bg-case-teal",
 };
 
 export default function Card({ project }: CardProps) {
 	const { id, accentColor = "accent-1", info, title, description, imageSrc, imageAlt, tags } = project;
 
+	// Below 1024px the card is only as tall as its content (title + circle): a 5:7
+	// card, capped at 85% of the screen. From 1024px it is 85% of the screen with
+	// the circle running off the bottom.
 	return (
-		<div className="card sticky w-full h-[85svh] px-6" id={id}>
+		<div className="card w-full lg:h-[85svh] px-4 sm:px-5 lg:px-6 xl:px-8" id={id}>
 			<div
-				className="relative w-full rounded-3xl h-full overflow-hidden"
-				style={{ backgroundColor: accentBg[accentColor] }}
+				className={`relative w-full rounded-2xl aspect-[5/7] max-h-[85svh] lg:aspect-auto lg:h-full lg:max-h-none overflow-hidden [will-change:transform,opacity] text-kainé-black ${accentBg[accentColor]}`}
 				data-cursor="casestudy"
 				data-cursor-text="CASE STUDY"
 			>
 				<div
-					className="absolute rounded-full bg-white overflow-hidden w-[90%] aspect-square left-[5%] top-[5%] "
-
+					// Below 1024px the circle sits at the bottom of the compact card, clear of
+					// the title; from 1024px it anchors near the top and runs off the bottom.
+					className="absolute rounded-full bg-white overflow-hidden w-[90%] aspect-square left-[5%] bottom-[4%] lg:bottom-auto lg:top-[5%]"
 				>
 					<Image
 						src={imageSrc}
 						alt={imageAlt}
 						fill
 						className="object-cover"
-						sizes="100vw"
+						sizes="90vw"
 						quality={90}
 					/>
 				</div>
 
-				<div className="absolute top-5 left-5 z-10 flex flex-col gap-3">
-					<h2 className="text-[1.75rem] font-normal text-black leading-tight">
+				<div className="absolute top-4 left-4 right-4 md:top-5 md:left-5 md:right-5 z-10 flex flex-col gap-3">
+					<h3 className="text-2xl md:text-[1.75rem] font-normal leading-tight tracking-tight text-balance">
 						{title}
-					</h2>
+					</h3>
 					<div className="flex flex-wrap gap-2">
 						{tags.map((tag, i) => (
 							<Badge key={i} variant="outline" size="sm">
@@ -69,7 +72,7 @@ export default function Card({ project }: CardProps) {
 					</a>
 				</div>  */}
 
-				<div className="absolute inset-0 bg-black opacity-0 will-change-opacity pointer-events-none z-30" />
+				<div className="absolute inset-0 bg-kainé-black opacity-0 will-change-opacity pointer-events-none z-30" />
 			</div>
 		</div>
 	);

@@ -4,6 +4,7 @@ import { createContext, useContext, useRef, useState, ReactNode } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { cn } from "@/lib/utils";
+import { DURATION, EASE } from "@/lib/motion";
 
 interface AccordionContextValue {
 	activeId: string | null;
@@ -91,8 +92,8 @@ export function AccordionItem({ children, value, className }: AccordionItemProps
 		const normalizedX = (e.clientX - rect.left) / rect.width;
 		gsap.to(previewRef.current, {
 			x: (normalizedX - 0.5) * 120,
-			duration: 0.2,
-			ease: "power2.out",
+			duration: DURATION.ui,
+			ease: EASE.out,
 			overwrite: "auto",
 		});
 	};
@@ -101,7 +102,7 @@ export function AccordionItem({ children, value, className }: AccordionItemProps
 		<AccordionItemContext.Provider value={{ isPreviewVisible, isMouseOverItem, previewRef }}>
 			<div
 				ref={itemRef}
-				className={cn("border-b border-neutral-200 relative", className)}
+				className={cn("border-b border-kainé-line relative", className)}
 				data-state={isOpen ? "open" : "closed"}
 				onMouseEnter={(e) => {
 					setActiveHoverId(value);
@@ -139,8 +140,8 @@ export function AccordionTrigger({ children, value, className, iconClassName }: 
 
 		gsap.to(iconRef.current, {
 			rotation: isOpen ? 45 : 0,
-			duration: 0.3,
-			ease: "power2.out",
+			duration: DURATION.ui,
+			ease: EASE.out,
 		});
 	}, [isOpen]);
 
@@ -148,7 +149,7 @@ export function AccordionTrigger({ children, value, className, iconClassName }: 
 		<button
 			onClick={() => toggle(value)}
 			className={cn(
-				"w-full flex justify-between items-center py-6 text-left cursor-pointer",
+				"w-full flex justify-between items-center gap-4 py-6 text-left cursor-pointer",
 				className
 			)}
 			aria-expanded={isOpen}
@@ -156,13 +157,13 @@ export function AccordionTrigger({ children, value, className, iconClassName }: 
 			<span className="flex-1">{children}</span>
 			<span
 				className={cn(
-					"w-10 h-10 rounded-full border border-neutral-300 flex items-center justify-center flex-shrink-0 hover:bg-neutral-800 transition-colors",
+					"w-10 h-10 rounded-full border border-kainé-line flex items-center justify-center flex-shrink-0 hover:bg-kainé-charcoal transition-colors",
 					iconClassName
 				)}
 			>
 				<svg
 					ref={iconRef}
-					className="w-5 h-5 text-violet-400  "
+					className="w-5 h-5 text-kainé-highlight"
 					fill="none"
 					viewBox="0 0 24 24"
 					stroke="currentColor"
@@ -189,19 +190,21 @@ export function AccordionContent({ children, value, className }: AccordionConten
 	useGSAP(() => {
 		if (!contentRef.current) return;
 
+		// Height stays animated on purpose: the open panel has to push the rows
+		// below it, which a transform cannot do. Exit matches entry (no `in` curve).
 		if (isOpen) {
 			gsap.to(contentRef.current, {
 				height: "auto",
 				opacity: 1,
-				duration: 0.4,
-				ease: "power2.out",
+				duration: DURATION.ui,
+				ease: EASE.out,
 			});
 		} else {
 			gsap.to(contentRef.current, {
 				height: 0,
 				opacity: 0,
-				duration: 0.3,
-				ease: "power2.in",
+				duration: DURATION.ui,
+				ease: EASE.out,
 			});
 		}
 	}, [isOpen]);
@@ -232,8 +235,8 @@ export function AccordionHoverPreview({ children, className }: AccordionHoverPre
 			gsap.to(previewRef.current, {
 				opacity: 1,
 				scale: 1,
-				duration: 0.4,
-				ease: "power2.out",
+				duration: DURATION.ui,
+				ease: EASE.out,
 				overwrite: true,
 			});
 		} else {

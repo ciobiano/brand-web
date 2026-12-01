@@ -5,6 +5,11 @@ import { TransitionRouter } from "next-transition-router";
 import { usePageTransition } from "./usePageTransition";
 import { PageAnimationProvider } from "./PageAnimationContext";
 import { useTextReveal } from "@/hooks/useTextReveal";
+import {
+	TRANSITION_DURATION,
+	TRANSITION_STAGGER,
+	TRANSITION_TIMING,
+} from "./constants";
 
 function PageTransitionInner({ children }: PropsWithChildren) {
 	const {
@@ -21,9 +26,9 @@ function PageTransitionInner({ children }: PropsWithChildren) {
 		isReady: true,
 		animateOnScroll: false,
 		triggerKey: wordRevealKey,
-		delay: 0.30,
-		stagger: 0.12,
-		duration: 0.9,
+		delay: TRANSITION_TIMING.WORD_REVEAL_DELAY,
+		stagger: TRANSITION_STAGGER.CHARS,
+		duration: TRANSITION_DURATION.WORD_REVEAL,
 	});
 
 	return (

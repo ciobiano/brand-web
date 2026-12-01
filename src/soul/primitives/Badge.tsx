@@ -16,7 +16,7 @@ interface BadgeProps {
 const badgeVariants = {
 	default: "bg-kainé-black text-white",
 	outline: "border border-kainé-black text-kainé-black",
-	secondary: "bg-gray-100 text-gray-800",
+	secondary: "bg-kainé-muted text-kainé-black",
 	filter: "", // Filter styles are handled separately based on active state
 };
 
@@ -39,16 +39,17 @@ export default function Badge({
 
 	const filterStyles = isFilter
 		? active
-			? "border-transparent bg-neutral-900 text-white shadow-[0_8px_24px_-12px_rgba(15,15,15,0.35)]"
-			: "border-neutral-500/80 bg-white text-neutral-700 hover:border-neutral-600 hover:text-neutral-900"
+			? "border-transparent bg-kainé-black text-white shadow-[0_8px_24px_-12px_rgba(15,15,15,0.35)]"
+			: "border-kainé-ink-subtle bg-white text-kainé-ink-muted hover:border-kainé-black hover:text-kainé-black"
 		: "";
 
 	const baseClasses = cn(
-		"inline-flex items-center rounded-full relative overflow-hidden transition-all",
+		"inline-flex items-center rounded-full relative overflow-hidden transition-[color,background-color,border-color,box-shadow,opacity] duration-[150ms]",
 		badgeSizes[size],
 		isFilter ? cn("border", filterStyles) : badgeVariants[variant],
-		interactive && "cursor-pointer",
-		interactive && !isFilter && "hover:opacity-80 transition-opacity",
+		// Touch: extend the hit area to 44px with an invisible ::before; the chip keeps its size.
+		interactive && "cursor-pointer before:absolute before:inset-x-0 before:top-1/2 before:h-full before:min-h-11 before:-translate-y-1/2 before:content-[''] [@media(pointer:coarse)]:overflow-visible",
+		interactive && !isFilter && "hover:opacity-80 transition-opacity duration-[150ms]",
 		className
 	);
 
@@ -59,7 +60,7 @@ export default function Badge({
 				onClick={onClick}
 				className={cn(
 					baseClasses,
-					"focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+					"focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kainé-black"
 				)}
 			>
 				{children}

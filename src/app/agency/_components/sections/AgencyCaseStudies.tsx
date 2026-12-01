@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { createHorizontalLoop, type HorizontalLoopInstance } from "@/lib/gsap/horizontal-loop";
 import { caseStudies } from "@/data";
+import { DURATION, EASE, prefersReducedMotion } from "@/lib/motion";
 
 const allSlides = [...caseStudies, ...caseStudies, ...caseStudies];
 
@@ -37,8 +38,8 @@ export default function AgencyCaseStudies() {
 
 		 pinTl.to(containerRef.current, {
 			y: "10%",
-			duration: 0.5,
-			ease: "none",
+			duration: DURATION.reveal,
+			ease: EASE.out,
 		 });
 
 
@@ -53,6 +54,8 @@ export default function AgencyCaseStudies() {
 				dragTrigger: wrapperRef.current,
 				speed: 0.5,
 				repeat: -1,
+				// Endless auto-scroll stays still under reduced motion (dragging still works).
+				paused: prefersReducedMotion(),
 			});
 
 			if (loop) {
@@ -72,8 +75,8 @@ export default function AgencyCaseStudies() {
 			ref={containerRef}
 			className="relative w-full py-10 overflow-hidden bg-white z-10"
 		>
-			<div className="px-6 lg:px-10">
-				<h2 className="text-5xl font-semibold tracking-[-0.03em] sm:text-7xl lg:text-9xl text-kainé-black">
+			<div className="mx-auto w-full px-4 sm:px-5 lg:px-6 xl:px-8">
+				<h2 className="text-5xl font-extrabold tracking-tight sm:text-7xl lg:text-9xl text-kainé-black">
 					Real <br /> Stories
 				</h2>
 			</div>
@@ -81,7 +84,7 @@ export default function AgencyCaseStudies() {
 			<div className="flex w-full h-full items-center justify-center ">
 				<div
 					ref={wrapperRef}
-					className="flex items-center gap-8 px-6 lg:gap-12 lg:px-12"
+					className="flex items-center gap-8 lg:gap-12 px-4 sm:px-5 lg:px-6 xl:px-8"
 				>
 					{allSlides.map((slide, index) => (
 						<div
@@ -95,12 +98,12 @@ export default function AgencyCaseStudies() {
 									src={slide.image}
 									alt={slide.title}
 									fill
-									className="object-cover transition-transform duration-700 group-hover:scale-105"
+									className="object-cover transition-transform duration-[250ms] ease-out motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-105"
 									sizes="(min-width: 1024px) 700px, 100vw"
 								/>
-								<div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-								<div className="absolute bottom-0 left-0 right-0 p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-									<h3 className="text-white font-semibold text-xl mb-2 drop-shadow-lg">
+								<div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-[150ms] ease-out" />
+								<div className="absolute bottom-0 left-0 right-0 p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-[150ms] ease-out">
+									<h3 className="text-white font-extrabold text-xl mb-2 drop-shadow-lg">
 										{slide.title}
 									</h3>
 									
@@ -115,7 +118,7 @@ export default function AgencyCaseStudies() {
 								</div>
 							</div>
 
-							<div className="mt-4 h-full opacity-0 overflow-hidden group-hover:opacity-100 transition-all duration-500 ease-out">
+							<div className="mt-4 h-full opacity-0 overflow-hidden group-hover:opacity-100 transition-opacity duration-[150ms] ease-out">
 								<div className={`${slide.className} mx-auto`}>
 									<p className="text-kainé-black text-sm leading-relaxed text-center px-4">
 										`{slide.testimonial}`

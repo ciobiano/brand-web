@@ -8,6 +8,14 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { SplitText } from "gsap/all";
 import { usePageAnimationReady } from "@/soul/primitives/page-transition";
+import {
+	DURATION,
+	EASE,
+	OFFSET,
+	STAGGER,
+	STAGGER_MAX_TOTAL,
+	withMotionPreference,
+} from "@/lib/motion";
 
 type HeroProps = {
 	title?: string;
@@ -27,8 +35,9 @@ const Hero: React.FC<HeroProps> = ({
 	useInteractiveCanvas(heroRef, {
 		intensity: 500,
 		maxDistance: 800,
+		// Continuous pointer follow (quickTo), not a vocabulary duration.
 		animationDuration: 0.4,
-		ease: "none",
+		ease: EASE.out,
 	});
 
 	useGSAP(
@@ -36,57 +45,71 @@ const Hero: React.FC<HeroProps> = ({
 			if (!isPageReady) return;
 			if (!titleRef.current || !heroRef.current) return;
 
-			const tl = gsap.timeline();
-
-			const typeSplit = new SplitText(titleRef.current, {
-				type: "chars",
-				tagName: "span",
-			});
-
-			tl.from(
-				typeSplit.chars,
-				{
-					autoAlpha: 0,
-					yPercent: 100,
-					duration: 0.5,
-					rotation: -30,
-					ease: "power4.out",
-					stagger: { each: 0.025 },
-				},
-				0.2
-			);
-
+			const title = titleRef.current;
 			const cards = heroRef.current.querySelectorAll(".canvas-card");
-			tl.from(
-				cards,
-				{
-					duration: 0.5,
-					scale: 0.5,
-					opacity: 0,
-					ease: "back.out",
-					stagger: {
-						from: "random",
-						amount: 1,
-					},
-				},
-				0.1
-			);
 
-			return () => {
-				typeSplit.revert();
-			};
+			return withMotionPreference((reduce) => {
+				if (reduce) {
+					gsap.from([title, ...Array.from(cards)], {
+						autoAlpha: 0,
+						duration: DURATION.hover,
+					});
+					return;
+				}
+
+				const tl = gsap.timeline();
+
+				const typeSplit = SplitText.create(title, {
+					type: "chars",
+					tagName: "span",
+				});
+
+				tl.from(
+					typeSplit.chars,
+					{
+						autoAlpha: 0,
+						yPercent: 100,
+						duration: DURATION.reveal,
+						rotation: -30,
+						ease: EASE.out,
+						stagger: { each: STAGGER.chars },
+					},
+					0.2
+				);
+
+				tl.from(
+					cards,
+					{
+						duration: DURATION.reveal,
+						scale: OFFSET.scaleFrom,
+						opacity: 0,
+						ease: EASE.softOvershoot,
+						stagger: {
+							from: "random",
+							amount: STAGGER_MAX_TOTAL,
+						},
+					},
+					0.1
+				);
+
+				return () => {
+					typeSplit.revert();
+				};
+			});
 		},
 		{ dependencies: [isPageReady] }
 	);
 
 	return (
-		<main className="w-full  min-h-screen">
-			<div className="relative w-full h-svh  ">
+		<main className="w-full min-h-svh">
+			{/* overflow-hidden keeps the 250vw × 250vh canvas inside the hero, so its
+			    cards neither spill into the sections below nor react to the pointer there. */}
+			<div className="relative w-full h-svh overflow-hidden">
 
 				<div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
 					<h1
 						ref={titleRef}
-						className="text-[200px] sm:text-[250px] md:text-[150px] lg:text-[200px] xl:text-[400px] 2xl:text-[25vh]  text-black  select-none"
+						className="text-kainé-hero font-normal text-kainé-black select-none"
 					>
 						{title.split("").map((letter, index) => (
 							<span key={index} className="inline-block">
@@ -96,7 +119,7 @@ const Hero: React.FC<HeroProps> = ({
 					</h1>
 				</div>
 
-				<div ref={heroRef} className="absolute inset-0   ">
+				<div ref={heroRef} className="absolute inset-0">
 					<div className="canvas-hero">
 						{heroImages.map((image, index) => (
 							<div key={index} className="canvas-card">
@@ -104,19 +127,20 @@ const Hero: React.FC<HeroProps> = ({
 									src={image.src}
 									alt={image.alt}
 									link={image.link}
-									className="w-[300px] h-[225px] sm:w-[400px] sm:h-[300px]"
+									// Phones: square, 38% of the screen wide, so the scatter is spaced like desktop
+									// (cards there are ~28% of the screen). From 640px: 4:3 at 400×300.
+									className="w-[38vw] aspect-square sm:aspect-auto sm:w-[400px] sm:h-[300px]"
 								/>
 							</div>
 						))}
 					</div>
 				</div>
-				<div className="absolute h-full left-0 top-[100vh] right-0 bg-[linear-gradient(#fff0,_#fff_25%)] " />
 
-				<div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30 flex flex-col items-center">
-					<span className="text-black text-base font-medium mb-2">
+				<div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30 flex flex-col items-center gap-2">
+					<span className="text-kainé-black text-base font-medium">
 						{cta_text}
 					</span>
-					<div className="w-6 h-6 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
+					<div className="w-6 h-6 border-2 border-kainé-black border-t-transparent rounded-full motion-safe:animate-spin"></div>
 				</div>
 			</div>
 		</main>

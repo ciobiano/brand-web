@@ -1,10 +1,6 @@
-import { useEffect, useState, useCallback, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { gsap } from "gsap";
-
-interface MousePosition {
-	x: number;
-	y: number;
-}
+import { EASE, prefersReducedMotion } from "@/lib/motion";
 
 interface UseInteractiveCanvasOptions {
 	intensity?: number;
@@ -16,113 +12,79 @@ interface UseInteractiveCanvasOptions {
 const FORCE_MULTIPLIER = 4;
 const CENTER_DIVISOR = 2;
 
+/**
+ * Pointer-follow drift for the canvas hero. Not a vocabulary duration: it is a
+ * continuous follow, retargeted on every pointer move via `gsap.quickTo`, so
+ * React never re-renders per frame. Off under prefers-reduced-motion.
+ */
 const DEFAULT_OPTIONS: Required<UseInteractiveCanvasOptions> = {
 	intensity: 300,
 	maxDistance: 800,
-	animationDuration: 0.05,
-	ease: "none",
+	animationDuration: 0.4,
+	ease: EASE.out,
 };
 
 export const useInteractiveCanvas = (
 	containerRef: React.RefObject<HTMLElement | null>,
 	options: UseInteractiveCanvasOptions = {}
 ) => {
-	const config = { ...DEFAULT_OPTIONS, ...options };
-	const [mousePosition, setMousePosition] = useState<MousePosition>({
-		x: 0,
-		y: 0,
-	});
+	const { intensity, animationDuration, ease } = { ...DEFAULT_OPTIONS, ...options };
 	const [isActive, setIsActive] = useState(false);
-
-	const calculateMovement = useCallback(
-		(
-			mouseX: number,
-			mouseY: number,
-			containerWidth: number,
-			containerHeight: number
-		) => {
-			const centerX = containerWidth / CENTER_DIVISOR;
-			const centerY = containerHeight / CENTER_DIVISOR;
-
-			const offsetX = mouseX - centerX;
-			const offsetY = mouseY - centerY;
-
-			const force = config.intensity * FORCE_MULTIPLIER;
-
-			return {
-				x: -(offsetX / containerWidth) * force,
-				y: -(offsetY / containerHeight) * force,
-			};
-		},
-		[config.intensity]
-	);
-
-	const animationConfig = useMemo(
-		() => ({
-			duration: config.animationDuration,
-			ease: config.ease,
-			overwrite: "auto" as const,
-		}),
-		[config.animationDuration, config.ease]
-	);
-
-	useEffect(() => {
-		if (!isActive || !containerRef.current) return;
-
-		const container = containerRef.current;
-		const cards = container.querySelectorAll(".canvas-card");
-		const containerRect = container.getBoundingClientRect();
-
-		const movement = calculateMovement(
-			mousePosition.x,
-			mousePosition.y,
-			containerRect.width,
-			containerRect.height
-		);
-
-		// overwrite: "auto" handles killing previous tweens automatically
-		cards.forEach((card) => {
-			gsap.to(card, {
-				x: movement.x,
-				y: movement.y,
-				...animationConfig,
-			});
-		});
-	}, [
-		mousePosition,
-		isActive,
-		containerRef,
-		calculateMovement,
-		animationConfig,
-	]);
 
 	useEffect(() => {
 		const container = containerRef.current;
 		if (!container) return;
+		if (prefersReducedMotion()) return;
+
+		const cards = Array.from(container.querySelectorAll<HTMLElement>(".canvas-card"));
+		const movers = cards.map((card) => ({
+			x: gsap.quickTo(card, "x", { duration: animationDuration, ease }),
+			y: gsap.quickTo(card, "y", { duration: animationDuration, ease }),
+		}));
+
+		const force = intensity * FORCE_MULTIPLIER;
 
 		const handleMouseMove = (e: MouseEvent) => {
-			const containerRect = container.getBoundingClientRect();
-			const x = e.clientX - containerRect.left;
-			const y = e.clientY - containerRect.top;
+			const rect = container.getBoundingClientRect();
+			const offsetX = e.clientX - rect.left - rect.width / CENTER_DIVISOR;
+			const offsetY = e.clientY - rect.top - rect.height / CENTER_DIVISOR;
+			const x = -(offsetX / rect.width) * force;
+			const y = -(offsetY / rect.height) * force;
 
-			setMousePosition({ x, y });
+			movers.forEach((mover) => {
+				mover.x(x);
+				mover.y(y);
+			});
 		};
 
 		const handleMouseEnter = () => {
 			setIsActive(true);
 		};
 
+		// Leaving the hero (including scrolling it out from under the pointer)
+		// eases the cards back to their resting layout, so nothing is left
+		// displaced and re-entering never jumps.
+		const handleMouseLeave = () => {
+			setIsActive(false);
+			movers.forEach((mover) => {
+				mover.x(0);
+				mover.y(0);
+			});
+		};
+
 		container.addEventListener("mousemove", handleMouseMove);
 		container.addEventListener("mouseenter", handleMouseEnter);
+		container.addEventListener("mouseleave", handleMouseLeave);
 
 		return () => {
 			container.removeEventListener("mousemove", handleMouseMove);
 			container.removeEventListener("mouseenter", handleMouseEnter);
+			container.removeEventListener("mouseleave", handleMouseLeave);
+			gsap.killTweensOf(cards, "x,y");
 		};
-	}, [containerRef]);
+	}, [containerRef, intensity, animationDuration, ease]);
 
 	return {
-		mousePosition,
 		isActive,
 	};
 };

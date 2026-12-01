@@ -4,16 +4,24 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { clients } from "@/data";
+import {
+	DURATION,
+	EASE,
+	OFFSET,
+	STAGGER,
+	cappedStagger,
+	withMotionPreference,
+} from "@/lib/motion";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const PREVIEW_SIZE = 400;
 const PREVIEW_CENTER_DIVISOR = 2;
-const COLUMNS_PER_ROW = 3;
-const PREVIEW_ANIMATION_DURATION = 0.4;
-const PREVIEW_FADE_DURATION = 0.3;
+const PREVIEW_ANIMATION_DURATION = DURATION.ui;
+const PREVIEW_FADE_DURATION = DURATION.ui;
 
 export default function AgencyClientRoster() {
 	const sectionRef = useRef<HTMLElement>(null);
@@ -39,7 +47,7 @@ export default function AgencyClientRoster() {
 		gsap.to(previewRef.current, {
 			y: targetY,
 			duration: PREVIEW_ANIMATION_DURATION,
-			ease: "power2.out",
+			ease: EASE.out,
 			overwrite: "auto",
 		});
 	};
@@ -48,7 +56,8 @@ export default function AgencyClientRoster() {
 		gsap.to(previewRef.current, {
 			opacity: 1,
 			duration: PREVIEW_FADE_DURATION,
-			ease: "power2.out",
+			ease: EASE.out,
+			overwrite: "auto",
 		});
 	};
 
@@ -56,88 +65,101 @@ export default function AgencyClientRoster() {
 		gsap.to(previewRef.current, {
 			opacity: 0,
 			duration: PREVIEW_FADE_DURATION,
-			ease: "power2.out",
+			ease: EASE.out,
+			overwrite: "auto",
 		});
 		setHoveredIndex(null);
 	};
 
 	useGSAP(
 		() => {
-			if (headingRef.current) {
+			return withMotionPreference((reduce) => {
 				const heading = headingRef.current;
-				const words = heading.textContent?.split(" ") || [];
-				heading.innerHTML = "";
-				words.forEach((word) => {
-					const span = document.createElement("span");
-					span.textContent = word + " ";
-					span.style.willChange = "transform, opacity";
-					span.setAttribute("data-word", "");
-					heading.appendChild(span);
-				});
+				const clientNames = gsap.utils.toArray<HTMLElement>(
+					sectionRef.current?.querySelectorAll("[data-client-name]") ?? []
+				);
 
-				gsap.set("[data-word]", { y: 40, opacity: 0 });
-				gsap.to("[data-word]", {
-					y: 0,
-					opacity: 1,
-					duration: 0.6,
-					ease: "power3.out",
-					stagger: 0.04,
-					scrollTrigger: {
-						trigger: headingRef.current,
-						start: "top 75%",
-						toggleActions: "play none none reverse",
-					},
-				});
-			}
+				if (reduce) {
+					gsap.from(heading, {
+						opacity: 0,
+						duration: DURATION.hover,
+						scrollTrigger: { trigger: heading, start: "top 85%", once: true },
+					});
+					gsap.from(clientNames, {
+						opacity: 0,
+						duration: DURATION.hover,
+						scrollTrigger: { trigger: clientListRef.current, start: "top 85%", once: true },
+					});
+					return;
+				}
 
-			gsap.fromTo(
-				"[data-client-name]",
-				{ y: 20, opacity: 0 },
-				{
-					y: 0,
-					opacity: 1,
-					duration: 0.5,
-					ease: "power3.out",
-					stagger: 0.015,
+				// Words split with SplitText (inline-block, so `y` applies) and
+				// reverted on cleanup. Hidden state lives in `from`.
+				let split: SplitText | null = null;
+				if (heading) {
+					split = SplitText.create(heading, { type: "words" });
+					gsap.from(split.words, {
+						y: OFFSET.y,
+						opacity: 0,
+						duration: DURATION.reveal,
+						ease: EASE.out,
+						stagger: cappedStagger(split.words.length, STAGGER.words),
+						scrollTrigger: {
+							trigger: heading,
+							start: "top 85%",
+							once: true,
+						},
+					});
+				}
+
+				gsap.from(clientNames, {
+					y: OFFSET.y,
+					opacity: 0,
+					duration: DURATION.reveal,
+					ease: EASE.out,
+					stagger: cappedStagger(clientNames.length, STAGGER.items),
 					scrollTrigger: {
 						trigger: clientListRef.current,
-						start: "top 80%",
-						toggleActions: "play none none reverse",
+						start: "top 85%",
+						once: true,
 					},
-				}
-			);
+				});
 
-			gsap.fromTo(
-				sectionRef.current,
-				{ clipPath: "inset(0% 5% 0% 5% round 2rem 2rem 0 0)" },
-				{
-					clipPath: "inset(0% 0% 0% 0% round 2rem 2rem 0 0)",
-					ease: "power2.inOut",
-					scrollTrigger: {
-						trigger: sectionRef.current,
-						start: "top 90%",
-						end: "top 50%",
-						scrub: 1,
-					},
-				}
-			);
+				// Scroll-linked (scrub): no duration token applies.
+				gsap.fromTo(
+					sectionRef.current,
+					{ clipPath: "inset(0% 5% 0% 5% round 2rem 2rem 0 0)" },
+					{
+						clipPath: "inset(0% 0% 0% 0% round 2rem 2rem 0 0)",
+						ease: EASE.inOut,
+						scrollTrigger: {
+							trigger: sectionRef.current,
+							start: "top 90%",
+							end: "top 50%",
+							scrub: 1,
+						},
+					}
+				);
+
+				return () => {
+					split?.revert();
+				};
+			}, sectionRef.current);
 		},
 		{ scope: sectionRef }
 	);
 
-	const rowCount = Math.ceil(clients.length / COLUMNS_PER_ROW);
-
 	return (
 		<section
 			ref={sectionRef}
-			className="relative bg-kainé-black py-24 text-kainé-gray sm:py-40 z-10 overflow-hidden will-change-[clip-path]"
+			className="relative bg-kainé-black py-12 md:py-16 xl:py-20 text-kainé-gray z-10 overflow-hidden"
 			data-cursor-invert
 			data-client-roster-wrapper
 		>
 			<div className="absolute inset-0 rounded-t-2xl translate-y-[-97.5%] bg-kainé-black h-4 z-10" />
 
-			<div className="px-6 lg:px-12">
-				<div className="grid grid-cols-1 lg:grid-cols-2 gap-2 pb-20">
+			<div className="mx-auto w-full px-4 sm:px-5 lg:px-6 xl:px-8">
+				<div className="grid grid-cols-1 lg:grid-cols-2 gap-2 pb-6 md:pb-8">
 					<div className="lg:col-start-2">
 						<span className="inline-flex items-center rounded-full border border-white/40 text-white px-3 py-0.5 text-xs">
 							Kundʼinnen
@@ -145,13 +167,13 @@ export default function AgencyClientRoster() {
 
 						<div
 							ref={headingRef}
-							className="mt-6 text-[clamp(1rem,5vw,2rem)]  text-kainé-white max-w-sm"
+							className="mt-6 text-2xl md:text-3xl tracking-tight text-kainé-white max-w-sm"
 						>
 							People, brands, and companies we work with
 						</div>
 					</div>
 				</div>
-				<div className="grid grid-cols-1 lg:grid-cols-[minmax(500px,2fr)_2fr] gap-8 lg:gap-8">
+				<div className="grid grid-cols-1 lg:grid-cols-[minmax(500px,2fr)_minmax(0,2fr)] gap-8">
 					<div className="hidden lg:block relative min-h-[400px]">
 						<div
 							ref={previewRef}
@@ -165,7 +187,7 @@ export default function AgencyClientRoster() {
 								{clients.map((client, i) => (
 									<div
 										key={client.name}
-										className={`absolute inset-0 transition-opacity duration-300  ${
+										className={`absolute inset-0 transition-opacity duration-[150ms] ease-out  ${
 											hoveredIndex === i ? "opacity-100" : "opacity-0"
 										}`}
 									>
@@ -182,22 +204,15 @@ export default function AgencyClientRoster() {
 						</div>
 					</div>
 
-					<div className=" items-start">
+					<div className="min-w-0">
 						<div
 							ref={clientListRef}
-							className="relative mt-20 -ml-4 "
+							className="relative -ml-4 lg:mt-8"
 							onMouseEnter={handleListEnter}
 							onMouseLeave={handleListLeave}
 						>
-							<div
-								className="grid"
-								style={{
-									gridAutoFlow: "column",
-									gridTemplateColumns: `repeat(${COLUMNS_PER_ROW}, 1fr)`,
-									gridTemplateRows: `repeat(${rowCount}, auto)`,
-									gap: "0.125rem clamp(1.5rem, 4vw, 3rem)",
-								}}
-							>
+							{/* Column-major flow: 2 columns on phones, 3 from md */}
+							<div className="columns-2 gap-x-6 md:columns-3 lg:gap-x-12">
 								{clients.map((client, i) => (
 									<div
 										key={client.name}
@@ -207,16 +222,16 @@ export default function AgencyClientRoster() {
 										data-client-name
 										data-cursor="link"
 										onMouseEnter={() => handleClientHover(i)}
-										className="flex items-center gap-2 py-0.5 cursor-default select-none group"
+										className="flex min-w-0 break-inside-avoid items-center gap-2 py-0.5 cursor-default select-none group"
 									>
 										<span
-											className={`text-2xl text-purple-300 transition-opacity duration-200 ${
+											className={`shrink-0 text-2xl text-kainé-highlight transition-opacity duration-[150ms] ease-out ${
 												hoveredIndex === i ? "opacity-100" : "opacity-0"
 											}`}
 										>
 											●
 										</span>
-										<span className="text-lg transition-colors duration-300 text-kaine-white">
+										<span className="min-w-0 text-base md:text-lg transition-colors duration-[150ms] text-kainé-white">
 											{client.name}
 										</span>
 									</div>

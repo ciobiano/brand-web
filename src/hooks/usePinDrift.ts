@@ -4,6 +4,7 @@ import { type RefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { withMotionPreference } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,21 +61,25 @@ export function usePinDrift(
         ? `+=${containerRef.current.offsetHeight}`
         : "+=100%";
 
-      const pinTl = gsap.timeline({
-        scrollTrigger: {
-          trigger,
-          start,
-          end,
-          pin: true,
-          pinSpacing: false,
-          scrub,
-          invalidateOnRefresh: true,
-        },
-      });
+      // Scroll-linked (scrub), so no duration or ease token applies: the
+      // drift is linear with scroll. Reduced motion keeps the pin, drops the drift.
+      return withMotionPreference((reduce) => {
+        const pinTl = gsap.timeline({
+          scrollTrigger: {
+            trigger,
+            start,
+            end,
+            pin: true,
+            pinSpacing: false,
+            scrub,
+            invalidateOnRefresh: true,
+          },
+        });
 
-      pinTl.to(trigger, {
-        yPercent,
-        ease: "none",
+        pinTl.to(trigger, {
+          yPercent: reduce ? 0 : yPercent,
+          ease: "none",
+        });
       });
     },
     {

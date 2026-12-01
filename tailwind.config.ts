@@ -28,13 +28,29 @@ const config: Config = {
 				"kainé-white": "#ffffff",
 				"kainé-black": "#101114",
 				"kainé-gray": "#929296",
-				"kainé-red": "rgb(var(--kainé-red)",
+				"kainé-red": "rgb(var(--kainé-red) / <alpha-value>)",
+				// Light-page tokens (see design system README → Colour)
+				"kainé-charcoal": "#1f2126", // button-fill
+				"kainé-charcoal-hover": "#141618", // button-fill-hover
+				"kainé-soft": "#f5f7f6", // canvas-soft
+				"kainé-muted": "#e8ebe9", // surface-muted
+				"kainé-ink-muted": "#525252", // ink-muted (was neutral-600)
+				"kainé-ink-subtle": "#737373", // ink-subtle (was neutral-500)
+				"kainé-line": "#e5e5e5", // line (was neutral-200)
+				"kainé-highlight": "#c084fc", // interaction accent (purple)
+				// Case-card accents: card grounds only, always with kainé-black text
+				"case-coral": "#d9613a",
+				"case-blush": "#f2acac",
+				"case-butter": "#fedd93",
+				"case-teal": "#81b7bf",
+				"case-lavender": "#e8e0f0",
 			},
 			animation: {
 				"scroll-hint": "scroll 2s ease-in-out infinite",
-				"fade-in-up": "fade-in-up 0.8s ease-out forwards",
-				"scale-in": "scale-in 0.6s ease-out forwards",
-				"slide-down": "slide-down 0.75s ease-out forwards",
+				// Durations and curves follow the motion vocabulary (src/lib/motion.ts).
+				"fade-in-up": "fade-in-up 600ms cubic-bezier(0.23, 1, 0.32, 1) forwards",
+				"scale-in": "scale-in 250ms cubic-bezier(0.23, 1, 0.32, 1) forwards",
+				"slide-down": "slide-down 700ms cubic-bezier(0.77, 0, 0.175, 1) forwards",
 				"marquee-soft": "marquee-soft 40s linear infinite",
 			},
 			keyframes: {
@@ -45,7 +61,7 @@ const config: Config = {
 				"fade-in-up": {
 					"0%": {
 						opacity: "0",
-						transform: "translateY(30px)",
+						transform: "translateY(24px)",
 					},
 					"100%": {
 						opacity: "1",
@@ -55,7 +71,7 @@ const config: Config = {
 				"scale-in": {
 					"0%": {
 						opacity: "0",
-						transform: "scale(0.8)",
+						transform: "scale(0.95)",
 					},
 					"100%": {
 						opacity: "1",
@@ -71,17 +87,34 @@ const config: Config = {
 					"100%": { transform: "translateX(-50%)" },
 				},
 			},
+			// Easing tokens (Motion.md). `ease-out` and `ease-in-out` replace
+			// Tailwind's weak built-in curves; `ease-soft-overshoot` replaces the
+			// old `kainé-bounce` (cursor morphs and the button bullet only).
 			transitionTimingFunction: {
+				out: "cubic-bezier(0.23, 1, 0.32, 1)",
+				"in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+				overlay: "cubic-bezier(0.85, 0, 0.15, 1)",
+				"soft-overshoot": "cubic-bezier(0.34, 1.3, 0.64, 1)",
 				"kainé-ease": "cubic-bezier(0.25, 0.1, 0.25, 1)",
-				"kainé-bounce": "cubic-bezier(0.68, -0.55, 0.265, 1.55)",
 			},
 			spacing: {
 				"1205": "1205px", // kainé hero height
 			},
 			fontSize: {
+				// hero: the home wordmark only. 353.4px max, shrinks with the viewport.
 				"kainé-hero": [
-					"353.4px",
-					{ lineHeight: "318.06px", letterSpacing: "-8.835px" },
+					"clamp(5.5rem, 26vw, 22.0875rem)",
+					{ lineHeight: "0.9", letterSpacing: "-0.025em" },
+				],
+				// display: page titles (Projects, Journal, Agency, footer, contact "Hello!")
+				display: [
+					"clamp(4.5rem, 16vw, 14rem)",
+					{ lineHeight: "0.85", letterSpacing: "-0.025em" },
+				],
+				// lead: intro statements, 20px on phones up to 28px
+				lead: [
+					"clamp(1.25rem, 2.5vw, 1.75rem)",
+					{ lineHeight: "1.2", letterSpacing: "-0.01em" },
 				],
 				"3xl": [
 					"32px",
@@ -93,6 +126,7 @@ const config: Config = {
 			},
 			letterSpacing: {
 				"kainé-tight": "-0.025em",
+				tag: "0.12em",
 			},
 		},
 	},

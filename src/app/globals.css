@@ -30,7 +30,8 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
+  /* ink: kainé-black. The site is light only (no prefers-color-scheme switch). */
+  --foreground-rgb: 16, 17, 20;
   --background-start-rgb: 214, 219, 220;
   --background-end-rgb: 255, 255, 255;
   --background-primary: #ffffff;
@@ -41,37 +42,78 @@
   --kainé-red: 221 47 32;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
 /* ScrollSmoother Layout Fixes */
 
 
 
-/* Parallax positioning fixes */
+/* Parallax positioning fixes. No global will-change: ScrollSmoother applies
+   transforms itself, and a permanent layer per element costs GPU memory. */
 [data-speed] {
-  will-change: transform;
   transform-style: preserve-3d;
 }
 
 
 body {
   color: rgb(var(--foreground-rgb));
+  background-color: #ffffff;
   overflow-x: hidden;
-  min-height: 100vh;
+  min-height: 100dvh;
   padding: 0;
   margin: 0;
+}
 
+/* Focus: 2px ink outline with a 2px offset on keyboard focus; white on inverted
+   (kainé-black) sections, which are marked with data-cursor-invert. */
+:focus-visible {
+  outline: 2px solid #101114;
+  outline-offset: 2px;
+}
+
+[data-cursor-invert] :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Inputs under 16px make iOS Safari zoom in on focus. */
+input,
+textarea,
+select {
+  font-size: max(1rem, 16px);
 }
 
 html {
   box-sizing: border-box;
-  scroll-behavior: smooth;
+  /* No scroll-behavior: smooth here. GSAP ScrollSmoother does the smoothing, and
+     native smooth scrolling fights ScrollTrigger when it restores scroll on refresh. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Scrollbar: a slim rounded thumb on a clear track. Chrome, Edge and Safari use
+   ::-webkit-scrollbar; Firefox (no ::-webkit-scrollbar) gets the standard
+   thin scrollbar. The standard properties are kept out of Chrome on purpose:
+   when set, Chrome ignores ::-webkit-scrollbar and draws its wider default. */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgb(146 146 150 / 0.55);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(146 146 150 / 0.85);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(146 146 150 / 0.55) transparent;
+  }
 }
 
 @layer utilities {
@@ -310,16 +352,19 @@ html {
 }
 
 .canvas-card_link {
-  /* No transitions for instant response */
   position: absolute;
+  /* duration-ui, ease-out */
+  transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.canvas-card_link:hover {
-  transform: scale(1.15);
+@media (hover: hover) and (pointer: fine) {
+  .canvas-card_link:hover {
+    transform: scale(1.08);
+  }
 }
 
 .canvas-card_link:active {
-  transform: scale(0.95);
+  transform: scale(0.97);
 }
 
 
@@ -347,7 +392,8 @@ html {
   pointer-events: none;
   z-index: 10000;
   opacity: 0;
-  transition: opacity 0.1s ease-in-out;
+  /* duration-hover, ease-out */
+  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .canvas-hero::-webkit-scrollbar {
@@ -366,8 +412,10 @@ html {
 
 
 
-.image-card:hover {
-  transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .image-card:hover {
+    transform: scale(1.05);
+  }
 }
 
 
@@ -401,15 +449,19 @@ html {
   align-items: center;
   justify-content: center;
   transform: translate(-50%, -50%);
+  /* Motion tokens for the cursor. Shape morphs run at duration-ui (250ms);
+     colour and opacity at duration-hover (150ms). Width/height/border-radius
+     are the one tolerated non-composited transition (a single small element). */
+  --cursor-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --cursor-ease-overshoot: cubic-bezier(0.34, 1.3, 0.64, 1);
   /* Exclude transform from transitions - GSAP handles positioning at 60fps */
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              border-radius 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform, width, height, border-radius;
+  transition: width 250ms var(--cursor-ease-out),
+              height 250ms var(--cursor-ease-out),
+              border-radius 250ms var(--cursor-ease-out),
+              background-color 150ms var(--cursor-ease-out),
+              border-color 150ms var(--cursor-ease-out),
+              opacity 150ms var(--cursor-ease-out),
+              box-shadow 150ms var(--cursor-ease-out);
 }
 
 /* Cursor text label */
@@ -440,35 +492,30 @@ html {
 }
 
 /* LINK - Expands into outlined circle */
-.custom-cursor-inner.link ,
-.button {
+.custom-cursor-inner.link,
+.custom-cursor-inner.button {
   width: 15px;
   height: 15px;
   background-color: #000;
   border-radius: 50%;
-  transition: all 1.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* State morph: duration-ui with the soft overshoot */
+  transition: width 250ms var(--cursor-ease-overshoot),
+              height 250ms var(--cursor-ease-overshoot),
+              border-radius 250ms var(--cursor-ease-overshoot),
+              background-color 150ms var(--cursor-ease-out),
+              opacity 150ms var(--cursor-ease-out);
 }
 
+/* The infinite linkPulse loop was removed (Motion.md): a looping pulse under
+   the pointer is distracting. The inner dot stays as a static element. */
 .custom-cursor-inner.link::before,
-.button::before {
+.custom-cursor-inner.button::before {
   content: '';
   position: absolute;
   width: 10px;
   height: 10px;
   background-color: #000;
   border-radius: 50%;
-  animation: linkPulse 1.5s ease-in-out infinite;
-}
-
-@keyframes linkPulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.5);
-    opacity: 0.5;
-  }
 }
 
 /* BUTTON - Kainé red filled circle with slight squish effect */
@@ -514,7 +561,11 @@ html {
   height: 40px;
   background-color: transparent;
   border-radius: 0;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width 250ms var(--cursor-ease-out),
+              height 250ms var(--cursor-ease-out),
+              border-radius 250ms var(--cursor-ease-out),
+              background-color 150ms var(--cursor-ease-out),
+              opacity 150ms var(--cursor-ease-out);
 }
 
 .custom-cursor-inner.image::before,
@@ -544,7 +595,11 @@ html {
   height: 24px;
   background-color: #000;
   border-radius: 0;
-  transition: all 0.2s ease;
+  transition: width 250ms var(--cursor-ease-out),
+              height 250ms var(--cursor-ease-out),
+              border-radius 250ms var(--cursor-ease-out),
+              background-color 150ms var(--cursor-ease-out),
+              opacity 150ms var(--cursor-ease-out);
 }
 
 .custom-cursor-inner.text::before,
@@ -572,9 +627,9 @@ html {
   height: 56px;
   background-color: rgba(0, 0, 0, 0.9);
   border-radius: 50%;
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width 250ms var(--cursor-ease-out),
+              height 250ms var(--cursor-ease-out),
+              background-color 150ms var(--cursor-ease-out);
 }
 
 .custom-cursor-inner.drag::before {
@@ -605,7 +660,11 @@ html {
   height: 64px;
   background-color: rgba(0, 0, 0, 0.9);
   border-radius: 50%;
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: width 250ms var(--cursor-ease-overshoot),
+              height 250ms var(--cursor-ease-overshoot),
+              border-radius 250ms var(--cursor-ease-overshoot),
+              background-color 150ms var(--cursor-ease-out),
+              opacity 150ms var(--cursor-ease-out);
 }
 
 .custom-cursor-inner.expand .cursor-text {
@@ -622,9 +681,9 @@ html {
   height: 100px;
   background-color: rgba(0, 0, 0, 0.95);
   border-radius: 50%;
-  transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-              height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-              background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width 250ms var(--cursor-ease-overshoot),
+              height 250ms var(--cursor-ease-overshoot),
+              background-color 150ms var(--cursor-ease-out);
 }
 
 .custom-cursor-inner.casestudy .cursor-text {
@@ -640,7 +699,8 @@ html {
 /* HIDDEN - Completely invisible */
 .custom-cursor-inner.hidden {
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0);
+  /* Never scale from/to 0; the opacity fade does the work */
+  transform: translate(-50%, -50%) scale(0.95);
 }
 
 /* ============================================
@@ -715,7 +775,13 @@ html {
    ACCESSIBILITY - Respect reduced motion
    ============================================ */
 
+/* GSAP entrances handle reduced motion in JS (gsap.matchMedia, see
+   src/lib/motion.ts): no y, scale or stagger, a 150ms fade only. */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .custom-cursor-inner,
   .custom-cursor-inner::before,
   .custom-cursor-inner::after,
@@ -723,4 +789,22 @@ html {
     animation: none !important;
     transition: none !important;
   }
+
+  .canvas-card_link:hover,
+  .image-card:hover {
+    transform: none;
+  }
+}
+/* SplitText reveal masks. Each mask is exactly one line box tall and clips, so
+   with tight display leading (0.85) descenders (g, y, j) and accents (é) were cut
+   off. Grow the clip area with padding and cancel it with an equal negative
+   margin: the visible shapes are whole and the layout does not move. */
+.char-mask,
+.word-mask,
+.line-mask,
+.split-line-mask {
+  padding-top: 0.12em;
+  padding-bottom: 0.22em;
+  margin-top: -0.12em;
+  margin-bottom: -0.22em;
 }

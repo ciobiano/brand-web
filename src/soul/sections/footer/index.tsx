@@ -64,17 +64,16 @@ const Footer = () => {
 
 			<div
 				ref={footerContainer}
-				className="flex flex-col mt-10 flex-1 px-4 pt-20 pb-8 md:px-8"
+				className="mx-auto flex w-full flex-col mt-10 flex-1 pt-12 md:pt-16 xl:pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] px-4 sm:px-5 lg:px-6 xl:px-8"
 			>
-				<div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
-					<div className="lg:col-span-2">
-						<h1 className="text-8xl md:text-9xl lg:text-[12rem] leading-none relative">
+				<div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-x-4 lg:grid-cols-4 lg:gap-x-6">
+					<div className="min-w-0 sm:col-span-2">
+						<h2 className="text-display font-medium relative">
 							{companyInfo.name}
-
-						</h1>
+						</h2>
 					</div>
 
-					<div className="space-y-4">
+					<div className="flex flex-col items-start gap-4">
 						<Badge
 							variant="outline"
 							size="sm"
@@ -82,18 +81,18 @@ const Footer = () => {
 						>
 							Contact
 						</Badge>
-						<div className="text-sm md:text-2xl font-light">
+						<div className="text-lg md:text-2xl font-normal">
 							<p>{companyInfo.legalName}</p>
 							<p>{companyInfo.address.street}</p>
 							<p>{companyInfo.address.city}</p>
 						</div>
-						<div className="text-base md:text-2xl font-light">
+						<div className="text-lg md:text-2xl font-normal break-words">
 							<p>{companyInfo.contact.phone}</p>
 							<p>{companyInfo.contact.email}</p>
 						</div>
 					</div>
 
-					<div className="space-y-4 ">
+					<div className="flex flex-col gap-4">
 						{footerLinks.map((group, index) => (
 
 							<div key={index}>
@@ -109,12 +108,12 @@ const Footer = () => {
 									</Badge>
 
 								)}
-								<div className="flex flex-col  mt-2 space-y-2">
+								<div className="flex flex-col mt-2 gap-2">
 									{group.items.map((link, linkIndex) => (
 										<AnimatedLink
 											key={linkIndex}
 											href={link.href}
-											className={group.className}
+											className={group.className ?? "hover:text-kainé-highlight"}
 										>
 											{link.text}
 										</AnimatedLink>
@@ -125,12 +124,12 @@ const Footer = () => {
 					</div>
 				</div>
 
-				<div className="mt-auto flex -mb-10  justify-between items-end">
-					<div className="text-base md:text-2xl font-light">
+				<div className="mt-auto flex gap-6 pt-8 md:pt-12 justify-between items-end">
+					<div className="text-lg md:text-2xl font-normal">
 						<p>{companyInfo.tagline.split(' and ')[0]} and</p>
 						<p>{companyInfo.tagline.split(' and ')[1]}</p>
 					</div>
-					<div className="hidden md:flex items-center space-x-2 border border-gray-700 px-3 py-1 rounded-md text-sm text-gray-400">
+					<div className="hidden md:flex items-center gap-2 border border-white/10 px-3 py-1.5 rounded-lg text-sm text-kainé-gray">
 						<svg
 							width="16"
 							height="16"
@@ -144,9 +143,10 @@ const Footer = () => {
 					</div>
 					<button
 						onClick={scrollToTop}
-						className=" border border-gray-500 rounded-full p-2 hover:bg-white hover:text-black transition-colors"
+						aria-label="Back to top"
+						className="flex size-11 shrink-0 items-center justify-center border border-white rounded-full hover:bg-white hover:text-kainé-black transition-colors"
 					>
-						<ArrowUp size={24} />
+						<ArrowUp size={20} strokeWidth={1.5} />
 					</button>
 				</div>
 			</div>

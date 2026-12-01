@@ -1,23 +1,27 @@
 "use client";
 
-import { type RefObject, useEffect } from "react";
+import { type RefObject } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
+import { DURATION, EASE, prefersReducedMotion } from "@/lib/motion";
+
+const FINE_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
 
 /**
  * Unified hover scale animation with automatic event listener management.
  *
  * Applies a smooth scale animation on mouse enter/leave. Automatically
  * handles event listener cleanup and uses `overwrite: "auto"` to prevent
- * animation conflicts.
+ * animation conflicts. Only runs on fine-pointer (hover-capable) devices and
+ * is skipped under prefers-reduced-motion.
  *
  * @param containerRef - Parent element containing hoverable items
  * @param options - Configuration options
  * @param options.selector - CSS selector for items to animate (e.g., "[data-team-card]")
  * @param options.targetSelector - Optional selector for the actual element to scale (nested child)
  * @param options.scale - Scale amount on hover (default: 1.05)
- * @param options.duration - Animation duration in seconds (default: 0.6)
- * @param options.ease - GSAP easing function (default: "power2.out")
+ * @param options.duration - Animation duration in seconds (default: DURATION.ui)
+ * @param options.ease - GSAP easing function (default: EASE.out)
  *
  * @example
  * ```tsx
@@ -27,7 +31,6 @@ import { useGSAP } from "@gsap/react";
  * useHoverScale(gridRef, {
  *   selector: "[data-team-card]",
  *   scale: 1.05,
- *   duration: 0.6
  * });
  *
  * // Scale nested images on card hover
@@ -52,13 +55,14 @@ export function useHoverScale(
     selector,
     targetSelector,
     scale = 1.05,
-    duration = 0.6,
-    ease = "power2.out",
+    duration = DURATION.ui,
+    ease = EASE.out,
   } = options;
 
   useGSAP(
     () => {
       if (!containerRef.current) return;
+      if (!window.matchMedia(FINE_POINTER_QUERY).matches || prefersReducedMotion()) return;
 
       const items = containerRef.current.querySelectorAll(selector);
       const cleanupFunctions: (() => void)[] = [];

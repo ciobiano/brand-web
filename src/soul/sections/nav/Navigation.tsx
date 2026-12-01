@@ -10,6 +10,14 @@ import NavigationBar from "./NavigationBar";
 import DesktopNavMenu from "./DesktopNavMenu";
 import MobileNavMenu from "./MobileNavMenu";
 import NavigationFooter from "./NavigationFooter";
+import {
+	DURATION,
+	EASE,
+	OFFSET,
+	STAGGER,
+	cappedStagger,
+	prefersReducedMotion,
+} from "@/lib/motion";
 
 export default function Navigation() {
 	const router = useTransitionRouter();
@@ -28,46 +36,81 @@ export default function Navigation() {
 
 			gsap.killTweensOf([menuRef.current, ".nav-item"]);
 
+			const navItems = gsap.utils.toArray<HTMLElement>(
+				containerRef.current?.querySelectorAll(".nav-item") ?? []
+			);
+
+			// Reduced motion: the panel and its items crossfade in place.
+			if (prefersReducedMotion()) {
+				if (isOpen) {
+					gsap.set(menuRef.current, { y: "0%", opacity: 0 });
+					gsap.set(navItems, { y: 0, opacity: 1 });
+					gsap.to(menuRef.current, { opacity: 1, duration: DURATION.hover, overwrite: true });
+				} else {
+					gsap.to(menuRef.current, {
+						opacity: 0,
+						duration: DURATION.hover,
+						overwrite: true,
+						onComplete: () => {
+							gsap.set(menuRef.current, { y: "-100%", opacity: 1 });
+						},
+					});
+				}
+				return;
+			}
+
 			if (isOpen) {
-				gsap.set(".nav-item", { y: 50, opacity: 0 });
+				gsap.set(navItems, { y: OFFSET.y, opacity: 0 });
 
 				const openTl = gsap.timeline();
 
 				openTl.to(menuRef.current, {
 					y: "0%",
-					duration: 0.8,
-					ease: "power3.out",
+					duration: DURATION.reveal,
+					ease: EASE.out,
 					overwrite: true,
 				});
 
-				openTl.to(".nav-item", {
+				// Desktop and mobile menus both render .nav-item; only the visible
+				// list is staggered, so hidden items don't delay the visible ones.
+				const visibleItems = navItems.filter((el) => el.getClientRects().length > 0);
+				gsap.set(
+					navItems.filter((el) => !visibleItems.includes(el)),
+					{ y: 0, opacity: 1 }
+				);
+
+				// Items start halfway through the panel's slide (same proportion as before).
+				openTl.to(visibleItems, {
 					y: 0,
 					opacity: 1,
-					duration: 0.6,
-					stagger: 0.08,
-					ease: "power2.out",
+					duration: DURATION.reveal,
+					stagger: cappedStagger(visibleItems.length, STAGGER.items),
+					ease: EASE.out,
 					overwrite: true,
-				}, "-=0.4");
+				}, `-=${DURATION.reveal / 2}`);
 			} else {
+				// Exit is faster than the entrance and uses no `in` curve.
 				const closeTl = gsap.timeline();
 
-				closeTl.to(".nav-item", {
-					y: -30,
+				const visibleItems = navItems.filter((el) => el.getClientRects().length > 0);
+
+				closeTl.to(visibleItems, {
+					y: -OFFSET.y,
 					opacity: 0,
-					duration: 0.2,
-					stagger: 0.02,
-					ease: "power2.in",
+					duration: DURATION.ui,
+					stagger: cappedStagger(visibleItems.length, STAGGER.chars),
+					ease: EASE.out,
 					overwrite: true,
 				});
 
 				closeTl.to(menuRef.current, {
 					y: "-100%",
-					duration: 0.4,
-					ease: "power3.in",
+					duration: DURATION.ui,
+					ease: EASE.inOut,
 					overwrite: true,
-				}, "-=0.2");
+				}, `-=${DURATION.ui * 0.8}`);
 
-				closeTl.set(".nav-item", { y: 50, opacity: 0, delay: 0.6 });
+				closeTl.set(navItems, { y: OFFSET.y, opacity: 0, delay: DURATION.reveal });
 			}
 		},
 		{ scope: containerRef, dependencies: [isOpen] }
@@ -91,12 +134,12 @@ export default function Navigation() {
 	};
 
 	return (
-		<nav ref={containerRef} data-scroll-nav className="fixed top-4 left-0 right-0 z-50 w-full">
+		<nav ref={containerRef} data-scroll-nav className="fixed top-0 left-0 right-0 z-50 w-full">
 			<NavigationBar isOpen={isOpen} toggleMenu={toggleMenu} navItems={navigationItems} />
 
 			<div
 				ref={menuRef}
-				className="fixed inset-0 bg-[#0a0a0a] z-40 flex flex-col justify-center items-center -translate-y-full will-change-transform"
+				className="fixed inset-0 bg-kainé-black text-kainé-white z-40 flex flex-col justify-center items-center -translate-y-full"
 			>
 				<DesktopNavMenu navItems={navigationItems} handleNavClick={handleNavClick} />
 				<MobileNavMenu navItems={navigationItems} handleNavClick={handleNavClick} />

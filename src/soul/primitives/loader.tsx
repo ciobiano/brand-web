@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { DURATION, EASE } from "@/lib/motion";
 
 interface PageLoaderProps {
 	message?: string;
@@ -30,8 +31,8 @@ export default function PageLoader({
 
 			tl.to(messageRef.current, {
 				opacity: 1,
-				duration: 0.3,
-				ease: "power2.out",
+				duration: DURATION.ui,
+				ease: EASE.out,
 			});
 
 			(window as any).animatePageOut = (msg?: string) => {
@@ -43,15 +44,15 @@ export default function PageLoader({
 
 				tl.to(messageRef.current, {
 					opacity: 0,
-					duration: 0.2,
-					ease: "power2.in",
+					duration: DURATION.ui,
+					ease: EASE.out,
 				})
 					.to(
 						loaderRef.current,
 						{
 							yPercent: -100,
-							duration: 0.8,
-							ease: "power3.inOut",
+							duration: DURATION.page,
+							ease: EASE.inOut,
 							onComplete: () => {
 								if (onComplete) onComplete();
 							},
@@ -75,7 +76,7 @@ export default function PageLoader({
 		>
 			<div
 				ref={messageRef}
-				className="text-white font-bold text-2xl opacity-0 justify-start items-start"
+				className="text-white font-extrabold text-2xl opacity-0 justify-start items-start"
 			>
 				{message}
 			</div>

@@ -5,12 +5,14 @@ import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { DURATION, EASE, STAGGER, cappedStagger, withMotionPreference } from "@/lib/motion";
 
 gsap.registerPlugin(SplitText, ScrollTrigger);
 
 /**
  * Unified heading character animation.
  * Uses GSAP SplitText with mask for clean clip reveal.
+ * Defaults: duration-hero (first-load heading), power3.out, chars stagger.
  */
 export function useHeadingCharAnimation(
   headingRef: RefObject<HTMLHeadingElement>,
@@ -22,51 +24,54 @@ export function useHeadingCharAnimation(
     animateOnScroll?: boolean;
   }
 ) {
-  const { 
-    delay = 0, 
-    duration = 1, 
-    stagger = 0.05, 
-    animateOnScroll = false 
+  const {
+    delay = 0,
+    duration = DURATION.hero,
+    stagger = STAGGER.chars,
+    animateOnScroll = false
   } = options ?? {};
 
   useGSAP(
     () => {
-      if (!isReady || !headingRef.current) return;
+      const heading = headingRef.current;
+      if (!isReady || !heading) return;
 
-      const split = SplitText.create(headingRef.current, {
-        type: "chars",
-        mask: "chars",
-        charsClass: "char",
-      });
+      return withMotionPreference((reduce) => {
+        const scrollTrigger = animateOnScroll
+          ? { trigger: heading, start: "top 85%", once: true }
+          : undefined;
 
-      gsap.set(split.chars, { y: "100%" });
+        if (reduce) {
+          gsap.from(heading, {
+            opacity: 0,
+            duration: DURATION.hover,
+            delay,
+            scrollTrigger,
+          });
+          return;
+        }
 
-      const animationProps = {
-        y: "0%",
-        duration,
-        stagger: 0.05,
-        ease: "power4.out",
-        delay,
-      };
-
-      if (animateOnScroll) {
-        gsap.to(split.chars, {
-          ...animationProps,
-          scrollTrigger: {
-            trigger: headingRef.current,
-            start: "top 75%",
-            once: true,
-          },
+        const split = SplitText.create(heading, {
+          type: "chars",
+          mask: "chars",
+          charsClass: "char",
         });
-      } else {
-        gsap.to(split.chars, animationProps);
-      }
 
-      return () => {
-        split.revert();
-      };
+        // Hidden state lives in `from`, so the heading is visible if JS fails.
+        gsap.from(split.chars, {
+          yPercent: 100,
+          duration,
+          stagger: cappedStagger(split.chars.length, stagger),
+          ease: EASE.out,
+          delay,
+          scrollTrigger,
+        });
+
+        return () => {
+          split.revert();
+        };
+      });
     },
     { dependencies: [isReady, delay, duration, stagger, animateOnScroll] }
   );
 }
-

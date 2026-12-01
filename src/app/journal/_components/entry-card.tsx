@@ -15,11 +15,16 @@ export default function JournalCard({ entry }: { entry: JournalEntry }) {
 	return (
 		<Link
 			href={entry.href}
-			onMouseEnter={() => setIsHovered(true)}
-			onMouseLeave={() => setIsHovered(false)}
-			onFocus={() => setIsHovered(true)}
+			// The hover morph (round image, arrow) is for mouse and trackpad only, plus
+			// keyboard focus. Touch taps and holds never trigger it: tapping a link
+			// focuses it, so focus only counts when it is keyboard focus.
+			onPointerEnter={(event) => setIsHovered(event.pointerType === "mouse")}
+			onPointerLeave={() => setIsHovered(false)}
+			onFocus={(event) => setIsHovered(event.currentTarget.matches(":focus-visible"))}
 			onBlur={() => setIsHovered(false)}
-			className="group flex w-full flex-col gap-6 text-kainé-black transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kainé-black"
+			// Touch screens: a long-press neither selects text nor opens the image menu,
+			// so holding a card while swiping leaves it exactly as it is.
+			className="group flex w-full flex-col gap-4 [@media(pointer:coarse)]:select-none [@media(pointer:coarse)]:[-webkit-touch-callout:none] text-kainé-black transition-colors duration-[150ms] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-kainé-black"
 		>
 			<div className="relative flex aspect-square w-full items-center justify-center">
 				<Image
@@ -27,18 +32,19 @@ export default function JournalCard({ entry }: { entry: JournalEntry }) {
 					alt={entry.imageAlt}
 					width={600}
 					height={600}
+					draggable={false}
 					priority
 					className={cn(
-						"h-full w-full object-cover transition-all duration-500 ease-out",
+						"h-full w-full object-cover transition-[transform,border-radius] duration-[250ms] ease-out motion-reduce:transition-none",
 						isHovered
 							? "scale-[1.02] rounded-full"
-							: "rounded-[.5rem]"
+							: "rounded-lg"
 					)}
 				/>
 				{primaryTag && (
 					<span
 						className={cn(
-							"absolute left-5 top-5 inline-flex items-center rounded-full bg-white px-4 py-1 text-sm font-medium tracking-tight text-kainé-black shadow-sm transition-all duration-200 ease-out",
+							"absolute left-4 top-4 inline-flex items-center rounded-full bg-white px-3 py-1.5 text-sm font-medium text-kainé-black transition-opacity duration-[150ms] ease-out",
 							isHovered ? "opacity-0" : "opacity-100"
 						)}
 					>
@@ -46,30 +52,36 @@ export default function JournalCard({ entry }: { entry: JournalEntry }) {
 					</span>
 				)}
 			</div>
-			<div className="flex flex-col gap-3">
-				<h3 className="text-[1.3rem]  leading-[1.25] tracking-tight">
+			<div className="flex min-w-0 flex-col gap-2">
+				<h3 className="text-xl leading-7 tracking-tight text-balance">
 					{entry.title}
 				</h3>
-				<p className="text-[1.125rem] leading-[1.45] text-neutral-600">
+				<p className="text-lg leading-7 text-kainé-ink-muted">
 					{entry.summary}
 				</p>
 			</div>
-			<div
-				className={cn(
-					"relative inline-flex items-center self-start border-b border-current text-lg font-normal leading-tight transition-[padding-left] duration-300 ease-out",
-					isHovered ? "pl-8" : "pl-0"
-				)}
-			>
-				<span className="pointer-events-none absolute inset-y-0 left-0 flex items-center overflow-hidden">
-					<ArrowIcon
+			{/*
+			  "read on": the arrow slides in and the label shifts 32px with transforms
+			  only (was an animated padding-left). The underline is split so it still
+			  runs under the arrow: the arrow's 32px slot carries its own segment.
+			*/}
+			<div className="relative inline-flex items-center self-start text-lg font-normal leading-tight">
+				<span className="pointer-events-none absolute inset-y-0 left-0 flex w-8 overflow-hidden">
+					<span
 						className={cn(
-							"inline-block h-4 w-4 -translate-x-8 transition-transform duration-300 ease-out",
-							isHovered && "translate-x-0"
+							"flex h-full w-full items-center border-b border-current transition-transform duration-[250ms] ease-out motion-reduce:transition-none",
+							isHovered ? "translate-x-0" : "-translate-x-full"
 						)}
-						direction="right"
-					/>
+					>
+						<ArrowIcon className="inline-block h-4 w-4" direction="right" />
+					</span>
 				</span>
-				<span className="pl-0">
+				<span
+					className={cn(
+						"border-b border-current transition-transform duration-[250ms] ease-out motion-reduce:transition-none",
+						isHovered && "translate-x-8"
+					)}
+				>
 					read on
 				</span>
 			</div>

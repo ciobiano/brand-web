@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import { DURATION, EASE } from '@/lib/motion';
 
 type CursorState =
   | 'default'
@@ -26,6 +27,8 @@ export default function CustomCursor() {
     const cursorInner = cursorInnerRef.current;
     if (!cursor || !cursorInner) return;
 
+    // Position stays instant (Motion.md): set every frame, no easing, so the
+    // cursor never lags the pointer. State morphs are CSS (globals.css).
     const xSet = gsap.quickSetter(cursor, 'x', 'px');
     const ySet = gsap.quickSetter(cursor, 'y', 'px');
 
@@ -78,11 +81,11 @@ export default function CustomCursor() {
     };
 
     const handleMouseLeave = () => {
-      gsap.to(cursor, { opacity: 0, duration: 0.2 });
+      gsap.to(cursor, { opacity: 0, duration: DURATION.ui, ease: EASE.out, overwrite: 'auto' });
     };
 
     const handleMouseEnter = () => {
-      gsap.to(cursor, { opacity: 1, duration: 0.2 });
+      gsap.to(cursor, { opacity: 1, duration: DURATION.ui, ease: EASE.out, overwrite: 'auto' });
     };
 
     window.addEventListener('mousemove', handleMouseMove);
@@ -90,7 +93,7 @@ export default function CustomCursor() {
     document.addEventListener('mouseenter', handleMouseEnter);
     document.addEventListener('mouseleave', handleMouseLeave);
 
-    gsap.to(cursor, { opacity: 1, duration: 0.3 });
+    gsap.to(cursor, { opacity: 1, duration: DURATION.ui, ease: EASE.out });
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);

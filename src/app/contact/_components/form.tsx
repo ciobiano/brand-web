@@ -22,12 +22,12 @@ export function InquiryForm() {
     setSelected((prev) => (prev.includes(label) ? prev.filter((x) => x !== label) : [...prev, label]));
 
   const inputBase =
-    "w-full rounded-2xl border border-black px-4 py-1.5 outline-none focus:ring-1 focus:ring-purple-300 ";
+    "w-full min-h-12 rounded-2xl border border-kainé-black bg-white px-4 py-2 text-base text-kainé-black";
 
   return (
-    <form className="w-full space-y-16 rounded-2xl hover:shadow-2xl p-10">
-      <div className="space-y-10">
-        <h3 className="text-3xl font-medium">How can we help?</h3>
+    <form className="w-full space-y-10 lg:space-y-12">
+      <div className="space-y-6">
+        <h3 className="text-2xl md:text-3xl font-medium tracking-tight">How can we help?</h3>
         <div className="flex flex-wrap gap-3">
           {contactFormOptions.map((opt) => (
             <Badge
@@ -36,9 +36,6 @@ export function InquiryForm() {
               interactive
               active={selected.includes(opt)}
               onClick={() => toggle(opt)}
-              className={selected.includes(opt)
-                ? "border-black bg-black text-white px-4 py-6"
-                : "border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-50 px-4 py-6"}
             >
               {opt}
             </Badge>
@@ -47,7 +44,7 @@ export function InquiryForm() {
       </div>
 
       <div className="space-y-3">
-        <h3 className="text-xl font-medium">Tell us more about your project.</h3>
+        <h3 className="text-xl font-medium tracking-tight">Tell us more about your project.</h3>
         <div className="relative">
 
 
@@ -57,30 +54,30 @@ export function InquiryForm() {
           <textarea
             id="about"
             placeholder="Briefly describe your project."
-            className="min-h-[140px] w-full resize-y rounded-2xl border border-black p-4 pr-12 outline-none focus:ring-2 focus:ring-black"
+            className="min-h-[140px] w-full resize-y rounded-2xl border border-kainé-black p-4 text-base"
           />
         </div>
       </div>
 
       <div className="space-y-3">
-        <h3 className="text-xl font-medium">Do you already have a website?</h3>
-        <label htmlFor="domain" className="text-sm text-black">
+        <h3 className="text-xl font-medium tracking-tight">Do you already have a website?</h3>
+        <label htmlFor="domain" className="block text-sm text-kainé-black">
           Domain
         </label>
         <input id="domain" type="text" inputMode="url" placeholder="e.g. example.com" className={inputBase} />
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-xl font-medium">What does your timing look like?</h3>
+        <h3 className="text-xl font-medium tracking-tight">What does your timing look like?</h3>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <label htmlFor="start" className="text-sm text-black">
+            <label htmlFor="start" className="block text-sm text-kainé-black">
               Start
             </label>
             <input id="start" type="month" value={startMonth} onChange={(e) => setStartMonth(e.target.value)} className={inputBase} />
           </div>
           <div className="space-y-2">
-            <label htmlFor="end" className="text-sm text-black">
+            <label htmlFor="end" className="block text-sm text-kainé-black">
               Completion
             </label>
             <input id="end" type="month" value={endMonth} onChange={(e) => setEndMonth(e.target.value)} className={inputBase} />
@@ -89,7 +86,7 @@ export function InquiryForm() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-xl font-medium">What do you plan to invest?</h3>
+        <h3 className="text-xl font-medium tracking-tight">What do you plan to invest?</h3>
         <div className="flex items-center gap-4">
           <input
             aria-label="Budget"
@@ -101,46 +98,46 @@ export function InquiryForm() {
             onChange={(e) => setBudget(Number(e.target.value))}
             className="w-full accent-black"
           />
-          <div className="whitespace-nowrap rounded-full border px-3 py-1 text-sm">${" "}
+          <div className="whitespace-nowrap rounded-full border border-kainé-line px-3 py-1.5 text-sm">${" "}
             {budget.toLocaleString()}
           </div>
         </div>
-        <p className="text-sm text-zinc-500">A ballpark figure is fine.</p>
+        <p className="text-sm text-kainé-ink-subtle">A ballpark figure is fine.</p>
       </div>
 
       <div className="space-y-4 ">
-        <h3 className="text-xl font-medium">Contact details</h3>
+        <h3 className="text-xl font-medium tracking-tight">Contact details</h3>
         <div className="grid grid-cols-1  gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <label htmlFor="first">First name*</label>
+            <label htmlFor="first" className="block text-sm text-kainé-black">First name*</label>
             <input id="first" className={inputBase} placeholder="Your first name" />
           </div>
           <div className="space-y-2">
-            <label htmlFor="last" >Last name*</label>
+            <label htmlFor="last" className="block text-sm text-kainé-black">Last name*</label>
             <input id="last" className={inputBase} placeholder="Your last name" />
           </div>
           <div className="space-y-2">
-            <label htmlFor="email">Email*</label>
+            <label htmlFor="email" className="block text-sm text-kainé-black">Email*</label>
             <input id="email" type="email" className={inputBase} placeholder="you@company.com" />
           </div>
           <div className="space-y-2">
-            <label htmlFor="phone">Phone*</label>
+            <label htmlFor="phone" className="block text-sm text-kainé-black">Phone*</label>
             <input id="phone" type="tel" className={inputBase} placeholder="+1 (555) 000‑0000" />
           </div>
           <div className="space-y-2">
-            <label htmlFor="role" >Position</label>
+            <label htmlFor="role" className="block text-sm text-kainé-black">Position</label>
             <input id="role" className={inputBase} placeholder="Your role" />
           </div>
           <div className="space-y-2">
-            <label htmlFor="company">Company</label>
+            <label htmlFor="company" className="block text-sm text-kainé-black">Company</label>
             <input id="company" className={inputBase} placeholder="Company name" />
           </div>
         </div>
       </div>
 
       <div className="space-y-3">
-        <h3 className="text-xl font-medium">Comments</h3>
-        <textarea className="min-h-[140px] w-full resize-y rounded-2xl border border-zinc-200 p-4 outline-none focus:ring-2 focus:ring-black" />
+        <h3 className="text-xl font-medium tracking-tight">Comments</h3>
+        <textarea aria-label="Comments" className="min-h-[140px] w-full resize-y rounded-2xl border border-kainé-black p-4 text-base" />
       </div>
 
       <div className="space-y-6">
@@ -148,8 +145,8 @@ export function InquiryForm() {
           Send inquiry
         </Button>
 
-        <div className="w-full bg-kainé-gray/30  rounded-2xl border p-5 shadow-sm">
-          <div className="mb-2  text-zinc-500">Your inquiry inbox says:</div>
+        <div className="w-full bg-kainé-muted rounded-xl p-4 md:p-5">
+          <div className="mb-2 text-kainé-ink-muted">Your inquiry inbox says:</div>
           <div className="flex items-center gap-3">
             <div className="relative h-16 w-16 overflow-hidden rounded-xl">
               <Image
@@ -159,7 +156,7 @@ export function InquiryForm() {
                 className="object-cover"
               />
             </div>
-            <p className="text-2xl">We’ll be in touch shortly. See you then 👋</p>
+            <p className="text-xl md:text-2xl">We’ll be in touch shortly. See you then 👋</p>
           </div>
         </div>
       </div>

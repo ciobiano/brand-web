@@ -6,13 +6,14 @@ import { useTransitionRouter } from "next-transition-router";
 type LogoProps = {
 	className?: string; // Parent can pass absolute/fixed etc here if needed
 	href?: string;
-	letter?: string;
+	inverted?: boolean; // white wordmark over kainé-black (open menu, dark pages)
 };
 
+// Plain lowercase wordmark until the custom typeface logo lands.
 const Logo: React.FC<LogoProps> = ({
 	className = "",
 	href = "/",
-	letter = "C",
+	inverted = false,
 }) => {
 	const router = useTransitionRouter();
 
@@ -32,13 +33,16 @@ const Logo: React.FC<LogoProps> = ({
 	};
 
 	return (
-		<div className={`p-6 ${className}`}>
+		<div className={className}>
 			<a
 				href={href}
 				onClick={handleClick}
-				className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center transition-transform hover:scale-105"
+				aria-label="kainé, home"
+				className={`inline-flex min-h-11 items-center font-athletics text-2xl font-medium lowercase leading-none tracking-tight ${
+					inverted ? "text-kainé-white" : "text-kainé-black"
+				}`}
 			>
-				<span className="text-white font-bold text-lg">{letter}</span>
+				kainé
 			</a>
 		</div>
 	);

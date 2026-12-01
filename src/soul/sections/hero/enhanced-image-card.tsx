@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import React, { useState } from "react";
+import React from "react";
 
 type Props = {
 	src: string;
@@ -18,27 +18,19 @@ const EnhancedImageCard: React.FC<Props> = ({
 	priority = false,
 	className = "",
 }) => {
-	const [isHovered, setIsHovered] = useState(false);
-
 	return (
-		<div
-			className={`rounded-lg z-20 ${className}`}
-			onMouseEnter={() => setIsHovered(true)}
-			onMouseLeave={() => setIsHovered(false)}
-		>
+		<div className={`group rounded-lg z-20 ${className}`}>
 			<a href={link} className="block w-full h-full">
-				<div
-					className={`relative w-full h-full transition-all duration-300 ease-out ${isHovered ? "scale-110" : "scale-100"
-						}`}
-				>
+				{/* Hover scale: duration-ui, ease-out, pointer devices only (1.10 -> 1.08, Motion.md canvas hero) */}
+				<div className="relative w-full h-full transition-transform duration-[250ms] ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.08] motion-reduce:transition-none">
 					<Image
 						src={src}
 						alt={alt}
 						fill
-						sizes="(max-width: 768px) 100vw, 50vw"
+						sizes="(max-width: 639px) 40vw, 400px"
 						quality={90}
 						priority={priority}
-						className="object-cover rounded-lg shadow-lg"
+						className="object-cover rounded-lg"
 					/>
 				</div>
 			</a>

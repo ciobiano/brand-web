@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap/all";
 import { ScrollTrigger, ScrollSmoother } from "gsap/all";
 import { usePathname } from "next/navigation";
+import { prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
@@ -27,14 +28,19 @@ export default function ScrollSmootherWrapper({
 					smoother.current.kill();
 				}
 
+				// The site's one smooth-scroll engine. Reduced motion turns the
+				// smoothing off (native scroll); data-speed effects stay in place.
+				const reduce = prefersReducedMotion();
 				smoother.current = ScrollSmoother.create({
 					wrapper: "#smooth-wrapper",
 					content: "#smooth-content",
-					smooth: 2,
+					// 1.2s of smoothing: a soft glide that stays close to the scroll, so pinned
+					// sections don't drift behind it.
+					smooth: reduce ? 0 : 1.2,
 					effects: true,
 					normalizeScroll: false,
 					ignoreMobileResize: true,
-					smoothTouch: 0.1,
+					smoothTouch: reduce ? 0 : 0.1,
 				});
 
 				ScrollTrigger.refresh();

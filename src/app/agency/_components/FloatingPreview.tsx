@@ -5,6 +5,7 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useAccordionActive } from "@/soul/primitives/Accordion";
+import { DURATION, EASE, prefersReducedMotion } from "@/lib/motion";
 
 interface FloatingPreviewProps {
 	items: { image: string; title: string }[];
@@ -13,7 +14,8 @@ interface FloatingPreviewProps {
 
 /**
  * Single floating image preview that follows the mouse across a list.
- * Uses GSAP quickTo() for smooth, performant cursor following with a natural lag effect.
+ * Uses GSAP quickTo() for smooth, performant cursor following with a natural lag effect
+ * (DURATION.reveal: a deliberate trailing follow, shortened from 1.2s; instant under reduced motion).
  */
 export default function FloatingPreview({ items, containerRef }: FloatingPreviewProps) {
 	const previewRef = useRef<HTMLDivElement>(null);
@@ -30,8 +32,9 @@ export default function FloatingPreview({ items, containerRef }: FloatingPreview
 
 	useEffect(() => {
 		if (previewRef.current) {
-			xSetter.current = gsap.quickTo(previewRef.current, "x", { duration: 1.2, ease: "power3.out" });
-			ySetter.current = gsap.quickTo(previewRef.current, "y", { duration: 1.2, ease: "power3.out" });
+			const follow = { duration: prefersReducedMotion() ? 0 : DURATION.reveal, ease: EASE.out };
+			xSetter.current = gsap.quickTo(previewRef.current, "x", follow);
+			ySetter.current = gsap.quickTo(previewRef.current, "y", follow);
 		}
 	}, []);
 
@@ -39,16 +42,16 @@ export default function FloatingPreview({ items, containerRef }: FloatingPreview
 		if (!previewRef.current || activeIndex === null) return;
 		gsap.fromTo(
 			previewRef.current.querySelector("img"),
-			{ scale: 1.08, opacity: 0.6 },
-			{ scale: 1, opacity: 1, duration: 0.3, ease: "power2.out" }
+			{ scale: prefersReducedMotion() ? 1 : 1.08, opacity: 0.6 },
+			{ scale: 1, opacity: 1, duration: DURATION.ui, ease: EASE.out }
 		);
 	}, { dependencies: [activeIndex] });
 
 	useEffect(() => {
 		if (accordionOpen !== null) {
-			gsap.to(previewRef.current, { opacity: 0, duration: 0.25, ease: "power2.out" });
+			gsap.to(previewRef.current, { opacity: 0, duration: DURATION.ui, ease: EASE.out, overwrite: "auto" });
 		} else if (mouseInsideRef.current) {
-			gsap.to(previewRef.current, { opacity: 1, duration: 0.25, ease: "power2.out" });
+			gsap.to(previewRef.current, { opacity: 1, duration: DURATION.ui, ease: EASE.out, overwrite: "auto" });
 		}
 	}, [accordionOpen]);
 
@@ -65,12 +68,12 @@ export default function FloatingPreview({ items, containerRef }: FloatingPreview
 			const y = e.clientY - rect.top - 75;
 
 			gsap.set(previewRef.current, { x, y });
-			gsap.to(previewRef.current, { opacity: 1, duration: 0.25, ease: "power2.out" });
+			gsap.to(previewRef.current, { opacity: 1, duration: DURATION.ui, ease: EASE.out, overwrite: "auto" });
 		};
 
 		const onLeave = () => {
 			mouseInsideRef.current = false;
-			gsap.to(previewRef.current, { opacity: 0, duration: 0.25, ease: "power2.out" });
+			gsap.to(previewRef.current, { opacity: 0, duration: DURATION.ui, ease: EASE.out, overwrite: "auto" });
 		};
 
 		const onMove = (e: MouseEvent) => {
@@ -108,8 +111,7 @@ export default function FloatingPreview({ items, containerRef }: FloatingPreview
 			className="absolute top-0 left-0 pointer-events-none z-10"
 		>
 			<div
-				className="w-full h-full rounded-lg overflow-hidden aspect-square shadow-lg"
-				style={{ backgroundColor: "#E8E0F0" }}
+				className="w-full h-full rounded-lg overflow-hidden aspect-square bg-case-lavender"
 			>
 				{activeIndex !== null && (
 					<Image

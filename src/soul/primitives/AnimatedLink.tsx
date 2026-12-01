@@ -55,12 +55,13 @@ export default function AnimatedLink({
 			onClick={handleClick}
 			className={cn("group hover:transform-none", className)}
 		>
+			{/* Arrow slides in and the label shifts with transforms only (duration-ui, ease-out), pointer devices from md up */}
 			<div className="relative flex items-center overflow-hidden">
 				<ArrowIcon
-					className="pointer-events-none w-4 h-4 absolute left-0 -translate-x-full transition-transform duration-300 ease-out md:group-hover:translate-x-0"
+					className="pointer-events-none w-4 h-4 absolute left-0 -translate-x-full transition-transform duration-[250ms] ease-out motion-reduce:transition-none md:[@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0"
 					direction="right"
 				/>
-				<div className="leading-tight transition-[padding-left] duration-300 ease-out md:group-hover:pl-6">
+				<div className="leading-tight transition-transform duration-[250ms] ease-out motion-reduce:transition-none md:[@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-6">
 					{children}
 				</div>
 			</div>

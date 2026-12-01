@@ -55,32 +55,31 @@ export default function JournalPage() {
 	}, [filteredEntries.length]);
 
 	return (
-		<main className="flex min-h-screen flex-col text-neutral-900">
+		<main className="flex min-h-dvh flex-col text-kainé-black">
 			<div
 				ref={pageRef}
-				className="mb-80 flex flex-1 flex-col gap-10 px-4 pt-24 sm:px-6 "
+				className="mb-80 flex w-full flex-1 flex-col gap-12 md:gap-16 pt-16 md:pt-20 lg:pt-24 px-4 sm:px-5 lg:px-6 xl:px-8"
 			>
-				<section className="grid gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+				<section className="grid gap-y-6 md:gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
 					<h1
 						ref={headingRef}
 						data-journal-hero-heading
-						className="text-[clamp(4.5rem,16vw,14rem)] font-medium leading-[0.85] tracking-tight lg:col-span-2"
+						className="text-display font-medium lg:col-span-2"
 						style={{ perspective: "1000px" }}
 					>
 						Journal
 					</h1>
 					<span aria-hidden className="hidden lg:block" />
-					<div className="flex flex-col gap-10  ">
+					<div className="flex flex-col items-start gap-6 md:gap-8">
 						<p
 							data-body-text
-							className="text-base text-neutral-600 sm:text-lg lg:col-start-2 lg:mt-10 lg:max-w-2xl lg:text-2xl lg:justify-self-start"
+							className="max-w-prose text-lg text-kainé-ink-muted lg:max-w-2xl lg:text-2xl"
 						>
 							Stories and field notes from the studio. Strategy sprints,
 							time-out journals, and the experiments moving our practice
 							forward.
 						</p>
-						<div className="w-full">
-
+						<div>
 							<Button variant="secondary" size="md">
 								Newsletter  sign up
 							</Button>
@@ -89,8 +88,8 @@ export default function JournalPage() {
 				</section>
 
 				<section data-journal-filters className="max-w-5xl">
-					<div className="text-2xl text-neutral-500">Filter</div>
-					<div className="mt-6 flex flex-wrap gap-3">
+					<div className="text-2xl text-kainé-ink-subtle">Filter</div>
+					<div className="mt-4 flex flex-wrap gap-3">
 						{tagsToRender.map((tag) => (
 							<Badge
 								key={tag}
@@ -109,7 +108,7 @@ export default function JournalPage() {
 				<section
 					data-journal-cards
 					className={clsx(
-						"grid gap-3 gap-y-20  overflow-hidden sm:max-w-[90vw] lg:max-w-none lg:grid-cols-[repeat(4,_minmax(0,_60vw))]",
+						"grid grid-cols-1 gap-x-3 gap-y-8 overflow-hidden sm:gap-x-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-12 xl:grid-cols-4",
 						hasEntries ? "" : "min-h-[200px]"
 					)}
 				>
@@ -118,8 +117,8 @@ export default function JournalPage() {
 							<JournalEntryCard key={entry.href} entry={entry} />
 						))
 					) : (
-						<div className="flex flex-col items-center justify-center rounded-xl border border-neutral-200 bg-white p-8 text-center text-neutral-600">
-							<p className="text-lg font-medium text-neutral-900">
+						<div className="col-span-full flex flex-col items-center justify-center rounded-xl border border-kainé-line bg-white p-8 text-center text-kainé-ink-muted">
+							<p className="text-lg font-medium text-kainé-black">
 								No entries found
 							</p>
 							<p className="mt-2 text-sm">
@@ -129,8 +128,8 @@ export default function JournalPage() {
 					)}
 				</section>
 
-				<div className="flex max-w-2xl flex-col gap-4 pt-40">
-					<h2 className="max-w-lg text-xl leading-10 text-kainé-black md:text-[2rem]">
+				<div className="flex max-w-2xl flex-col gap-6 md:gap-8 pt-12 md:pt-16 xl:pt-20">
+					<h2 className="max-w-lg text-2xl md:text-3xl leading-tight tracking-tight text-balance text-kainé-black">
 						Scrolled all the way to the bottom? Then it really starts now. What
 						do you want next?
 					</h2>

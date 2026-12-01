@@ -1,32 +1,41 @@
 "use client";
 
-import { ReactNode, useRef } from "react";
+import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
 import { cva, type VariantProps } from "class-variance-authority";
 
+/*
+ * Motion (Motion.md, "Button bullet"):
+ * - Root: colours at duration-hover (150ms), press feedback scale(0.97) at duration-ui (250ms) ease-out.
+ * - Label: translate-x shift at duration-ui ease-out (no padding/margin animation).
+ * - Bullet: opacity + scale from 0.95, duration-ui, soft overshoot on its transform only.
+ * Hover movement is gated to fine pointers (written out in full so Tailwind
+ * can see the classes); reduced motion drops the hover transitions.
+ */
+
 const buttonVariants = cva(
-	"inline-flex items-center justify-center whitespace-nowrap rounded-[3rem] text-base    disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group transition-all duration-[400ms] ease-[cubic-bezier(0.175,0.885,0.32,1.275)]",
+	// Compact pill on every variant/size. A transparent 1px border keeps filled and outlined
+	// buttons the same height. On touch screens the ::before extends the hit area to 44px
+	// without changing the visual size.
+	"inline-flex items-center justify-center whitespace-nowrap rounded-full border border-transparent text-base disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden before:absolute before:inset-x-0 before:top-1/2 before:h-full before:min-h-11 before:-translate-y-1/2 before:content-[''] [@media(pointer:coarse)]:overflow-visible group [transition:transform_250ms_cubic-bezier(0.23,1,0.32,1),background-color_150ms_ease,color_150ms_ease,border-color_150ms_ease] active:scale-[0.97]",
 	{
 		variants: {
 			variant: {
-				primary: "bg-[#1f2126] text-white hover:bg-[#141618]",
-			
-				secondary: "bg-[#e8ebe9] text-black hover:bg-gray-100",
+				primary: "bg-kainé-charcoal text-white hover:bg-kainé-charcoal-hover",
+				secondary: "bg-kainé-muted text-kainé-black hover:bg-kainé-soft",
 				outline:
-					"border border-white text-white hover:bg-white hover:text-black",
+					"border border-white text-white hover:bg-white hover:text-kainé-black",
 				"outline-dark":
-					"border border-[#1f2126] text-[#1f2126] hover:bg-[#1f2126] hover:text-white",
-				nav: "bg-transparent text-black hover:bg-[#f5f7f6] pl-4 pr-5 py-2",
-				"nav-inverted": "bg-transparent text-white hover:bg-white/10 pl-4 pr-5 py-2",
+					"border border-kainé-charcoal text-kainé-charcoal hover:bg-kainé-charcoal hover:text-white",
+				nav: "bg-transparent text-kainé-black hover:bg-kainé-soft",
+				"nav-inverted": "bg-transparent text-white hover:bg-white/10",
 			},
 			size: {
 				sm: "px-4 py-2 text-sm",
-				md: "px-6 py-4 text-base",
-				lg: "px-8 py-4 text-base",
-				nav: "px-4 py-2 text-base",
+				md: "px-5 py-2.5 text-base",
+				lg: "px-6 py-3 text-base",
+				nav: "pl-4 pr-5 py-2 text-base",
 			},
 		},
 		defaultVariants: {
@@ -55,64 +64,22 @@ export default function Button({
 	disabled = false,
 	href,
 }: ButtonProps) {
-	const ref = useRef<HTMLButtonElement | HTMLAnchorElement>(null);
-	const bulletRef = useRef<HTMLDivElement>(null);
-
-	useGSAP(
-		() => {
-			const el = ref.current;
-			const bullet = bulletRef.current;
-			if (!el) return;
-
-			const handleMouseEnter = () => {
-				if (bullet) {
-					gsap.to(bullet, {
-						opacity: 1,
-						scale: 1,
-						duration: 0.4,
-						ease: "cubic-bezier(0.175, 0.885, 0.32, 1.275)",
-						marginLeft: 4,
-						marginRight: 4,
-					});
-				}
-			};
-
-			const handleMouseLeave = () => {
-				if (bullet) {
-					gsap.to(bullet, {
-						opacity: 0,
-						scale: 0.8,
-						duration: 0.4,
-						ease: "cubic-bezier(0.175, 0.885, 0.32, 1.275)",
-					});
-				}
-			};
-
-			el.addEventListener("mouseenter", handleMouseEnter);
-			el.addEventListener("mouseleave", handleMouseLeave);
-
-			return () => {
-				el.removeEventListener("mouseenter", handleMouseEnter);
-				el.removeEventListener("mouseleave", handleMouseLeave);
-			};
-		},
-		{ scope: ref, dependencies: [variant] }
-	);
-
 	const classes = cn(buttonVariants({ variant, size, className }));
 
 	const bulletPoint = (
 		<div
-			ref={bulletRef}
-			className="absolute left-2 top-1/2 -translate-y-1/2   size-4  bg-purple-400 rounded-full opacity-0 scale-80"
+			aria-hidden="true"
+			className={cn(
+				"absolute left-2 top-1/2 -translate-y-1/2 size-4 bg-kainé-highlight rounded-full opacity-0 scale-95",
+				"[transition:opacity_250ms_cubic-bezier(0.23,1,0.32,1),transform_250ms_cubic-bezier(0.34,1.3,0.64,1)] motion-reduce:transition-none",
+				"[@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-100"
+			)}
 		/>
 	);
 
 	const textShiftClasses = cn(
-		"relative z-10 inline-flex items-center gap-2 transition-all duration-[400ms] ease-[cubic-bezier(0.175,0.885,0.32,1.275)]",
-		variant === "nav"
-			? "pl-0 group-hover:pl-6"
-			: "pl-0 group-hover:pl-3"
+		"relative z-10 inline-flex items-center gap-2 transition-transform duration-[250ms] ease-out motion-reduce:transition-none",
+		"[@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-3"
 	);
 
 	const content = (
@@ -127,7 +94,6 @@ export default function Button({
 			<Link
 				href={href}
 				className={classes}
-				ref={ref as React.RefObject<HTMLAnchorElement>}
 			>
 				{content}
 			</Link>
@@ -140,9 +106,6 @@ export default function Button({
 			onClick={onClick}
 			disabled={disabled}
 			className={classes}
-			ref={ref as React.RefObject<HTMLButtonElement>}
-			
-			
 		>
 			{content}
 		</button>

@@ -10,6 +10,7 @@ import {
 	TRANSITION_STAGGER,
 	TRANSITION_TIMING,
 } from "./constants";
+import { OFFSET, prefersReducedMotion } from "@/lib/motion";
 
 export type TransitionCallback = (
 	next: () => void,
@@ -84,7 +85,20 @@ export function usePageTransition() {
 				gsap.set(textEl, { opacity: 1 });
 			}
 
+			const reduce = prefersReducedMotion();
+
 			await runTimeline((timeline) => {
+				if (reduce) {
+					// Reduced motion: the overlay crossfades in instead of sweeping up.
+					timeline.set(layer, { y: 0, opacity: 0 });
+					timeline.to(layer, {
+						opacity: 1,
+						duration: TRANSITION_DURATION.OVERLAY,
+						ease: TRANSITION_EASE.CROSSFADE,
+					});
+					return;
+				}
+
 				timeline.to(layer, {
 					y: 0,
 					duration: TRANSITION_DURATION.OVERLAY,
@@ -106,6 +120,7 @@ export function usePageTransition() {
 			}
 
 			const textEl = leaveTextRef.current;
+			const reduce = prefersReducedMotion();
 
 			await runTimeline((timeline) => {
 				timeline.set(layer, { y: 0 });
@@ -120,6 +135,17 @@ export function usePageTransition() {
 						},
 						0
 					);
+				}
+
+				if (reduce) {
+					// Reduced motion: crossfade out, then park the overlay below the fold.
+					timeline.to(layer, {
+						opacity: 0,
+						duration: TRANSITION_DURATION.OVERLAY,
+						ease: TRANSITION_EASE.CROSSFADE,
+					});
+					timeline.set(layer, { y: "100%", opacity: 1 });
+					return;
 				}
 
 				timeline.to(layer, {
@@ -168,7 +194,7 @@ export function usePageTransition() {
 
 				tl.fromTo(
 					leaveTextRef.current,
-					{ opacity: 0, y: 20 },
+					{ opacity: 0, y: prefersReducedMotion() ? 0 : OFFSET.y },
 					{
 						opacity: 1,
 						y: 0,

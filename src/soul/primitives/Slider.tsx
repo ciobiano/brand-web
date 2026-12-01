@@ -9,6 +9,7 @@ import {
 	type HorizontalLoopInstance,
 } from "@/lib/gsap/horizontal-loop";
 import { cn } from "@/lib/utils";
+import { DURATION, EASE } from "@/lib/motion";
 import Image from "next/image";
 import ArrowIcon from "@/soul/primitives/icons/ArrowIcon";
 
@@ -29,7 +30,7 @@ const sliderThemeStyles = {
 		buttonText: "text-kainé-black",
 		buttonOutline: "border-kainé-black",
 		captionBadge: "bg-kainé-black text-kainé-white",
-		captionDot: "bg-purple-400",
+		captionDot: "bg-kainé-highlight",
 	} as const,
 } as const;
 
@@ -54,7 +55,7 @@ const SliderButton: React.FC<SliderButtonProps> = ({
 		aria-label={label}
 		data-slider={dataAttribute}
 		className={cn(
-			"slider-button group relative flex h-20 w-20 items-center justify-center rounded-[0.45em] border bg-transparent font-inherit text-current text-lg transition-[transform,opacity] duration-[475ms] ease-[var(--cubic-default)] hover:scale-[0.85]",
+			"slider-button group relative flex h-20 w-20 items-center justify-center rounded-full border bg-transparent font-inherit text-current text-lg transition-[transform,opacity] duration-[250ms] ease-out motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:scale-[0.85]",
 			"group-hover/nav:opacity-40 hover:!opacity-100",
 			themeStyles.buttonText,
 			themeStyles.buttonBorder
@@ -63,7 +64,7 @@ const SliderButton: React.FC<SliderButtonProps> = ({
 		{children}
 		<div
 			className={cn(
-				"button-overlay absolute inset-[-2px] transition-transform duration-[475ms] ease-[var(--cubic-default)] group-hover:scale-[1.3]"
+				"button-overlay absolute inset-[-2px] transition-transform duration-[250ms] ease-out motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.3]"
 			)}
 		>
 			<div
@@ -173,7 +174,7 @@ const Slider: React.FC<SliderProps> = ({ slides, theme = "dark" }) => {
 
 			const slideDisposers = slideElements.map((slide, index) => {
 				const handleClick = () => {
-					loop.toIndex(index - 1, { ease: "power3", duration: 0.725 });
+					loop.toIndex(index - 1, { ease: EASE.out, duration: DURATION.reveal });
 				};
 				slide.addEventListener("click", handleClick);
 				return () => slide.removeEventListener("click", handleClick);
@@ -182,7 +183,7 @@ const Slider: React.FC<SliderProps> = ({ slides, theme = "dark" }) => {
 
 			if (nextButton) {
 				const handleNext = () => {
-					loop.next({ ease: "power3", duration: 0.725 });
+					loop.next({ ease: EASE.out, duration: DURATION.reveal });
 				};
 				nextButton.addEventListener("click", handleNext);
 				cleanupFns.push(() =>
@@ -192,7 +193,7 @@ const Slider: React.FC<SliderProps> = ({ slides, theme = "dark" }) => {
 
 			if (prevButton) {
 				const handlePrev = () => {
-					loop.previous({ ease: "power3", duration: 0.725 });
+					loop.previous({ ease: EASE.out, duration: DURATION.reveal });
 				};
 				prevButton.addEventListener("click", handlePrev);
 				cleanupFns.push(() =>
@@ -219,7 +220,7 @@ const Slider: React.FC<SliderProps> = ({ slides, theme = "dark" }) => {
 		<section
 			ref={sliderRef}
 			className={cn(
-				"relative flex min-h-screen items-center justify-center p-4 text-[1.1vw] ",
+				"relative flex min-h-dvh items-center justify-center p-4 text-[1.1vw]",
 				themeStyles.sectionText
 			)}
 		>
@@ -263,7 +264,7 @@ const Slider: React.FC<SliderProps> = ({ slides, theme = "dark" }) => {
 								key={index}
 								data-slider="slide"
 								data-active="false"
-								className="flex-none px-4 opacity- transition-opacity duration-[400ms] data-[active=true]:opacity-100 w-[85vw] sm:w-[92vw] md:w-[88vw] lg:w-[70vw] xl:w-[70vw] max-w-[1320px]"
+								className="flex-none px-4 opacity- transition-opacity duration-[600ms] ease-out data-[active=true]:opacity-100 w-[85vw] sm:w-[92vw] md:w-[88vw] lg:w-[70vw] xl:w-[70vw] max-w-[1320px]"
 							>
 								{slide.content ? (
 									slide.content
@@ -282,7 +283,7 @@ const Slider: React.FC<SliderProps> = ({ slides, theme = "dark" }) => {
 											data-active="false"
 											className={cn(
 												"absolute left-6 top-6 flex items-center gap-3 whitespace-nowrap rounded-md px-4 py-2 ",
-												"overflow-hidden translate-x-[-25%] opacity-0 transition-transform transition-opacity duration-[525ms] ease-[var(--cubic-default)] data-[active=true]:translate-x-0 data-[active=true]:opacity-100",
+												"overflow-hidden translate-x-[-25%] opacity-0 transition-[transform,opacity] duration-[600ms] ease-out motion-reduce:transition-none data-[active=true]:translate-x-0 data-[active=true]:opacity-100",
 												themeStyles.captionBadge
 											)}
 										>
@@ -292,7 +293,7 @@ const Slider: React.FC<SliderProps> = ({ slides, theme = "dark" }) => {
 													themeStyles.captionDot
 												)}
 											></div>
-											<p className="m-0 text-sm font-[Arial,_sans-serif] ">
+											<p className="m-0 text-sm">
 												{slide.caption}
 											</p>
 										</div>

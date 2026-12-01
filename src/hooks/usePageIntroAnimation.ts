@@ -4,6 +4,14 @@ import { type RefObject } from "react";
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import {
+  DURATION,
+  EASE,
+  OFFSET,
+  STAGGER,
+  cappedStagger,
+  withMotionPreference,
+} from "@/lib/motion";
 
 gsap.registerPlugin(SplitText);
 
@@ -15,7 +23,8 @@ gsap.registerPlugin(SplitText);
  * 2. Filter buttons - Staggered reveal animation
  * 3. Content cards - Staggered reveal animation
  *
- * All elements use a consistent "slide up from behind mask" reveal pattern.
+ * Cards and filters rise from OFFSET.y; body lines slide up from behind a mask.
+ * Under prefers-reduced-motion everything fades in together (DURATION.hover).
  *
  * @param scope - Container ref for scoping animations
  * @param isPageReady - Gate animations until page transition completes
@@ -44,79 +53,86 @@ export function usePageIntroAnimation(
 ) {
   useGSAP(
     () => {
-      if (!isPageReady || !scope.current) return;
+      const root = scope.current;
+      if (!isPageReady || !root) return;
 
-      const bodyTextElement = scope.current.querySelector(selectors.bodyText);
-      let split: SplitText | null = null;
-
-      if (bodyTextElement) {
-        gsap.set(bodyTextElement, { overflow: "hidden" });
-
-        split = new SplitText(bodyTextElement, {
-          type: "lines",
-          linesClass: "split-line",
-        });
-
-        split.lines.forEach((line) => {
-          const wrapper = document.createElement("div");
-          wrapper.style.overflow = "hidden";
-          wrapper.style.display = "block";
-          line.parentNode?.insertBefore(wrapper, line);
-          wrapper.appendChild(line);
-        });
-
-        gsap.set(split.lines, { yPercent: 100 });
-      }
-
-      const filterItems = scope.current.querySelectorAll(`${selectors.filters} > *`);
-      const cardItems = scope.current.querySelectorAll(selectors.cards);
-
-      gsap.set(filterItems, { autoAlpha: 0, yPercent: 50 });
-      gsap.set(cardItems, { autoAlpha: 0, yPercent: 30 });
-
-      const tl = gsap.timeline({
-        defaults: {
-          duration: 0.8,
-          ease: "power3.out",
-        },
-      });
-
-      tl.to(
-        cardItems,
-        {
-          autoAlpha: 1,
-          yPercent: 0,
-          stagger: 0.08,
-        },
-        0
+      const bodyTextElement = root.querySelector<HTMLElement>(selectors.bodyText);
+      const filterItems = gsap.utils.toArray<HTMLElement>(
+        root.querySelectorAll(`${selectors.filters} > *`)
+      );
+      const cardItems = gsap.utils.toArray<HTMLElement>(
+        root.querySelectorAll(selectors.cards)
       );
 
-      tl.to(
-        filterItems,
-        {
-          autoAlpha: 1,
-          yPercent: 0,
-          stagger: 0.04,
-        },
-        0.1
-      );
+      return withMotionPreference((reduce) => {
+        if (reduce) {
+          const targets = [bodyTextElement, ...filterItems, ...cardItems].filter(
+            Boolean
+          ) as HTMLElement[];
+          gsap.from(targets, { autoAlpha: 0, duration: DURATION.hover });
+          return;
+        }
 
-      if (split && split.lines.length > 0) {
-        tl.to(
-          split.lines,
-          {
-            yPercent: 0,
-            duration: 0.9,
-            stagger: 0.15, // Delay between each line
-            ease: "power4.out",
+        // Hidden states live in `from`, so content stays visible if JS fails.
+        // Cards carry CSS hover transitions on `transform`; a CSS transition on a
+        // property GSAP is tweening makes every frame lag, so it is switched off
+        // for the entrance, and the inline transform is cleared afterwards so the
+        // CSS hover lift works again.
+        const blocks = [...cardItems, ...filterItems];
+        gsap.set(blocks, { transition: "none" });
+
+        const tl = gsap.timeline({
+          defaults: {
+            duration: DURATION.reveal,
+            ease: EASE.out,
           },
-          0.2
-        );
-      }
+          onComplete: () => {
+            gsap.set(blocks, { clearProps: "transition,transform,opacity,visibility" });
+          },
+        });
 
-      return () => {
-        split?.revert();
-      };
+        tl.from(
+          cardItems,
+          {
+            autoAlpha: 0,
+            y: OFFSET.y,
+            stagger: cappedStagger(cardItems.length, STAGGER.items),
+          },
+          0
+        );
+
+        tl.from(
+          filterItems,
+          {
+            autoAlpha: 0,
+            y: OFFSET.y,
+            stagger: cappedStagger(filterItems.length, STAGGER.words),
+          },
+          0.1
+        );
+
+        let split: SplitText | null = null;
+        if (bodyTextElement) {
+          split = SplitText.create(bodyTextElement, {
+            type: "lines",
+            linesClass: "split-line",
+            mask: "lines",
+          });
+
+          tl.from(
+            split.lines,
+            {
+              yPercent: 100,
+              stagger: cappedStagger(split.lines.length, STAGGER.items),
+            },
+            0.2
+          );
+        }
+
+        return () => {
+          split?.revert();
+        };
+      });
     },
     { dependencies: [scope, isPageReady], scope }
   );

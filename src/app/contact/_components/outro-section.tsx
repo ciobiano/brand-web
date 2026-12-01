@@ -19,19 +19,16 @@ export function OutroSection() {
   useTextReveal(formIntroRef, {
     isReady: true,
     animateOnScroll: true,
-    start: "top 80%",
   });
 
   useTextReveal(emailBriefingRef, {
     isReady: true,
     animateOnScroll: true,
-    start: "top 80%",
   });
 
   useTextReveal(closingRef, {
     isReady: true,
     animateOnScroll: true,
-    start: "top 80%",
   });
 
   useGSAP(
@@ -46,48 +43,66 @@ export function OutroSection() {
       if (!leftColumn || !largeChild) return;
 
 
-      const getY = () => leftColumn.clientHeight - largeChild.clientHeight;
-
-      ScrollTrigger.create({
-        trigger: leftColumn,
-        endTrigger: largeChild,
-        pin: true,
-        pinSpacing: false,
-        start: "top 20%",
-        end: "bottom 60%",
-
-      });
-
-      gsap.to(largeChild, {
-        y: getY,
-        ease: "none",
-        scrollTrigger: {
+      // Side-by-side columns only from 1024px; below that they stack and the
+      // spacing-less pin would overlap the form.
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        // Hold the request column at 20% of the viewport while the form scrolls
+        // past it; release it when their bottoms line up so both scroll together.
+        const PIN_TOP = 0.2;
+        // Both columns start at the top of the same row. While this column is
+        // held, the other scrolls past it 1px per 1px, so holding it for exactly
+        // (other column height - this column height) makes their bottoms meet at
+        // the release point. offsetHeight is layout height: scroll, transforms and
+        // the pin itself don't change it.
+        ScrollTrigger.create({
           trigger: leftColumn,
-          endTrigger: largeChild,
-          start: "top 20%",
-          end: "bottom 60%",
-          scrub: 1,
+          pin: true,
+          pinSpacing: false,
+          start: `top ${PIN_TOP * 100}%`,
+          end: () => `+=${Math.max(0, largeChild.offsetHeight - leftColumn.offsetHeight)}`,
+          invalidateOnRefresh: true,
+        });
 
-        },
+        // Re-measure only if a column's height really changes after load (late
+        // fonts or images), debounced so it never fires repeatedly mid-scroll.
+        let timer = 0;
+        let last = [leftColumn.offsetHeight, largeChild.offsetHeight];
+        const ro = new ResizeObserver(() => {
+          const now = [leftColumn.offsetHeight, largeChild.offsetHeight];
+          if (Math.abs(now[0] - last[0]) < 2 && Math.abs(now[1] - last[1]) < 2) return;
+          last = now;
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+        });
+        ro.observe(leftColumn);
+        ro.observe(largeChild);
+        return () => {
+          window.clearTimeout(timer);
+          ro.disconnect();
+        };
       });
 
-      const outroTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: outro, 
-          start: "top 100%", 
-          end: "center 100%", 
-          scrub: 1, 
-          
-        },
-      });
-
-      outroTl.to(outro, {
-        marginLeft: 0,
-        marginRight: 0,
-        duration: 1,
-        ease: "none",
-       
-      });
+      // The panel is laid out full width and revealed from the gutter to the
+      // screen edges with clip-path. Animating its margins instead re-wrapped all
+      // the text inside on every frame of scroll, which read as jitter.
+      const inset = () =>
+        parseFloat(getComputedStyle(outro).getPropertyValue("--panel-inset")) || 0;
+      gsap.fromTo(
+        outro,
+        { clipPath: () => `inset(0px ${inset()}px 0px ${inset()}px round 12px 12px 0px 0px)` },
+        {
+          clipPath: "inset(0px 0px 0px 0px round 12px 12px 0px 0px)",
+          ease: "none",
+          scrollTrigger: {
+            trigger: outro,
+            start: "top 100%",
+            end: "center 100%",
+            scrub: 1,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
     },
     { scope: outroRef, dependencies: [] } 
   );
@@ -95,24 +110,24 @@ export function OutroSection() {
   return (
     <section
       ref={outroRef}
-      className="relative  mt-48 mx-20 bg-white text-black rounded-t-xl transition-[padding] duration-500 overflow-hidden"
+      // --panel-inset is the page gutter: the clip starts there and opens to full width.
+      className="relative mt-12 md:mt-16 xl:mt-20 [--panel-inset:16px] sm:[--panel-inset:20px] lg:[--panel-inset:24px] xl:[--panel-inset:32px] [clip-path:inset(0px_var(--panel-inset)_0px_var(--panel-inset)_round_12px_12px_0px_0px)] bg-white text-kainé-black overflow-hidden"
     >
-      <div className="m-20 p-20 overflow-hidden">
-        <div className="vertical-section mx-auto max-w-7xl  ">
-          {" "}
-          <div className="  grid grid-cols-1 gap-16 lg:grid-cols-2">
-            <div className="space-y-10 text-2xl request">
+      <div className="overflow-hidden px-8 sm:px-10 lg:px-12 xl:px-16 py-12 md:py-16 xl:py-20">
+        <div className="vertical-section mx-auto">
+          <div className="grid grid-cols-1 gap-8 md:gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="flex flex-col items-start gap-6 md:gap-8 text-xl md:text-2xl request lg:self-start">
               <Badge variant="outline" size="sm">
                 Request a project
               </Badge>
-              <h1 className="text-[56px] font-medium pb-4">Hello!</h1>
+              <h2 className="text-4xl md:text-5xl font-medium leading-[1.08] tracking-tight">Hello!</h2>
 
-              <p ref={formIntroRef} data-body-text className="max-w-prose text-zinc-700">
+              <p ref={formIntroRef} data-body-text className="max-w-prose text-kainé-ink-muted">
                 Contact form? Yes—this makes it easier for all of us. It makes
                 your inquiry more concrete and gives us the first important
                 reference points for your project.
               </p>
-              <p ref={emailBriefingRef} data-body-text className="max-w-prose text-zinc-700">
+              <p ref={emailBriefingRef} data-body-text className="max-w-prose text-kainé-ink-muted">
                 For more extensive inquiries you can also send us an{" "}
                 <a href="#" className="underline">
                   email
@@ -125,13 +140,13 @@ export function OutroSection() {
                 a thoughtful brief, because good briefs are the foundation for
                 good results.
               </p>
-              <p ref={closingRef} data-body-text className="max-w-prose text-zinc-700">
+              <p ref={closingRef} data-body-text className="max-w-prose text-kainé-ink-muted">
                 Either way, we&apos;re excited about your project and look forward to
                 hearing more.
               </p>
             </div>
 
-            <div className="large-child m-10">
+            <div className="large-child min-w-0">
               <InquiryForm />
             </div>
           </div>

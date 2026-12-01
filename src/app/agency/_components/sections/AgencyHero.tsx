@@ -9,11 +9,12 @@ import { usePageAnimationReady } from "@/soul/primitives/page-transition";
 import { useHeadingCharAnimation } from "@/hooks/useHeadingCharAnimation";
 import { useTextReveal } from "@/hooks/useTextReveal";
 import Button from "@/soul/primitives/Button";
+import { DURATION, EASE, OFFSET, withMotionPreference } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function AgencyHero() {
-	const rootRef = useRef<HTMLElement | null>(null);
+	const rootRef = useRef<HTMLDivElement | null>(null);
 	const heroTitleRef = useRef<HTMLHeadingElement | null>(null);
 	const visualRef = useRef<HTMLDivElement | null>(null);
 	const introPara1Ref = useRef<HTMLParagraphElement | null>(null);
@@ -24,48 +25,49 @@ export default function AgencyHero() {
 
 	useHeadingCharAnimation(heroTitleRef, isPageReady, { delay: 0.1 });
 
+	// Line staggers use the default (STAGGER.items); the delays sequence the two paragraphs.
 	useTextReveal(introPara1Ref, {
 		isReady: isPageReady,
 		delay: 0.3,
-		stagger: 0.12,
 	});
 
 	useTextReveal(introPara2Ref, {
 		isReady: isPageReady,
 		delay: 0.5,
-		stagger: 0.12,
 	});
 
 	useTextReveal(bannerParaRef, {
 		isReady: isPageReady,
 		animateOnScroll: true,
-		start: "top 75%",
 	});
 
 	useGSAP(
 		() => {
 			if (!isPageReady) return;
 
-			const ctx = gsap.context(() => {
-				const tl = gsap.timeline();
-
-				tl.fromTo(visualRef.current,
-					{ opacity: 0, scale: 0.8, y: 50 },
+			return withMotionPreference((reduce) => {
+				// The visual starts at opacity-0 in CSS (kept to avoid a flash before
+				// the page is ready); fromTo takes it from there.
+				gsap.fromTo(
+					visualRef.current,
+					reduce
+						? { opacity: 0 }
+						: { opacity: 0, scale: OFFSET.scaleFrom, y: OFFSET.y },
 					{
 						opacity: 1,
 						scale: 1,
 						y: 0,
-						duration: 1,
-						ease: "power3.out",
-					},
-					0
+						duration: reduce ? DURATION.hover : DURATION.hero,
+						ease: EASE.out,
+					}
 				);
 
+				// Scroll-linked (scrub): no duration token applies.
 				gsap.fromTo("[data-team-banner-wrapper]",
 					{ clipPath: "inset(0% 5% 0% 5% round 2rem 2rem 0 0)" },
 					{
 						clipPath: "inset(0% 0% 0% 0% round 2rem 2rem 0 0)",
-						ease: "power2.inOut",
+						ease: EASE.inOut,
 						scrollTrigger: {
 							trigger: "[data-team-banner-wrapper]",
 							start: "top 90%",
@@ -83,28 +85,32 @@ export default function AgencyHero() {
 					pinSpacing: false,
 				});
 
-				gsap.to("[data-marquee-track]", {
-					xPercent: -50,
-					duration: 15,
-					ease: "none",
-					repeat: -1,
-				});
-
-			}, rootRef);
-
-			return () => ctx.revert();
+				// Constant motion is linear. An endless marquee is skipped under
+				// reduced motion.
+				if (!reduce) {
+					gsap.to("[data-marquee-track]", {
+						xPercent: -50,
+						duration: 15,
+						ease: "none",
+						repeat: -1,
+					});
+				}
+			}, rootRef.current);
 		},
 		{ scope: rootRef, dependencies: [isPageReady] }
 	);
 
 	return (
-		<main ref={rootRef} className="flex flex-col gap-20 bg-kainé-white  pb-20">
-			<section className="px-6 lg:px-12 mb-32">
-				<div className="grid grid-cols-1 lg:grid-cols-2 gap-12 space-y-80 items-start">
-					<div className="relative z-10  ">
+		<div ref={rootRef} className="flex flex-col gap-12 md:gap-16 xl:gap-20 bg-kainé-white pb-12 md:pb-16 xl:pb-20">
+			<section className="mx-auto w-full pt-16 md:pt-20 lg:pt-24 mb-0 lg:mb-20 px-4 sm:px-5 lg:px-6 xl:px-8">
+				{/* Title takes the remaining width and never wraps (its letters are split for
+				    the reveal, so without nowrap it would break mid-word); the image column
+				    is sized to the image. */}
+				<div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-12 items-start">
+					<div className="relative z-10 min-w-0">
 						<h1
 							ref={heroTitleRef}
-							className="text-[clamp(5rem,18vw,14rem)]  font-medium  tracking-tight text-kainé-black"
+							className="text-display font-medium text-kainé-black whitespace-nowrap"
 							style={{ perspective: "1000px" }}
 						>
 							Agency
@@ -113,9 +119,12 @@ export default function AgencyHero() {
 
 					<div
 						ref={visualRef}
-						className="relative w-full mt-20 aspect-square  max-w-[250px] mx-auto lg:ml-auto lg:mr-30 opacity-0"
+						// Phones: centred. Medium: right of centre. Large: under the title's right
+						// half, 28vw in from the right edge, so it keeps that spot at any width.
+						className="relative w-full aspect-square max-w-[250px] mx-auto md:ml-auto md:mr-[15%] lg:mt-64 lg:w-[250px] lg:mr-[28vw] opacity-0"
 					>
-						<div className="w-full h-[400px] shadow-2xl flex items-center justify-center transform  hover:rotate-6 transition-transform duration-500">
+						{/* Rests slightly slanted; hover tilts it further. */}
+						<div className="w-full h-[400px] shadow-2xl flex items-center justify-center transform rotate-[4deg] [@media(hover:hover)_and_(pointer:fine)]:hover:rotate-[8deg] transition-transform duration-[250ms] ease-out motion-reduce:transition-none">
 							<Image
 								src="/assets/agency-art.JPG"
 								alt="Agency Art"
@@ -128,11 +137,11 @@ export default function AgencyHero() {
 				</div>
 			</section>
 
-			<section className="px-6 lg:px-12 mb-40 gap-20 flex flex-col  ">
+			<section className="mx-auto w-full mb-12 md:mb-16 xl:mb-20 gap-8 lg:gap-12 flex flex-col px-4 sm:px-5 lg:px-6 xl:px-8">
 				<p
 					ref={introPara1Ref}
 					data-body-text
-					className="text-[clamp(1.8rem,3.5vw,1.5rem)] leading-[1.2] max-w-4xl  text-kainé-black font-light  text-center lg:text-left"
+					className="text-lead font-normal max-w-4xl text-kainé-black text-center text-balance lg:text-left"
 				>
 					We are digital by nature. We create real connections between brands and people.
 					Unique and authentic connections, the kind that transcend the screen.
@@ -141,7 +150,7 @@ export default function AgencyHero() {
 				<p
 					ref={introPara2Ref}
 					data-body-text
-					className="mt-8 text-xl sm:text-2xl text-kainé-black max-w-2xl md:ml-auto text-center lg:text-left"
+					className="text-xl sm:text-2xl leading-snug text-kainé-black max-w-2xl mx-auto text-center text-balance lg:mr-0 lg:text-left"
 				>
 					Because we know that behind every project there are stories, desires and goals that deserve to come true.
 				</p>
@@ -150,24 +159,25 @@ export default function AgencyHero() {
 
 			<section
 				data-team-banner-wrapper
-				className="relative w-full h-[60vh] sm:h-[80vh] overflow-hidden will-change-[clip-path] bg-kainé-black"
+				data-cursor-invert
+				className="relative w-full min-h-[60svh] sm:min-h-[80svh] overflow-hidden will-change-[clip-path] bg-kainé-black"
 			>
-				<div className="relative w-full h-full mt-28">
-					<div className="flex flex-col w-full h-full mt-20 gap-24">
+				<div className="relative w-full h-full py-12 md:py-16 xl:py-20">
+					<div className="flex flex-col w-full h-full gap-8 lg:gap-12">
 						<div className="w-full overflow-hidden whitespace-nowrap">
 							<div data-marquee-track className="inline-flex gap-8 will-change-transform text-kainé-white">
-								<span className="text-4xl md:text-[clamp(15rem,10vw,10rem)] font-medium md:leading-[130%]">
+								<span className="text-[clamp(3rem,14vw,14rem)] md:max-lg:text-[calc(14vw+5px)] font-medium leading-[1.1] tracking-tight">
 									Create. Build. Launch.
 								</span>
-								<span className="text-4xl md:text-[clamp(15rem,10vw,10rem)] font-medium md:leading-[130%]">
+								<span className="text-[clamp(3rem,14vw,14rem)] md:max-lg:text-[calc(14vw+5px)] font-medium leading-[1.1] tracking-tight">
 									Create. Build. Launch.
 								</span>
 							</div>
 						</div>
-						<div className="grid gap-4 grid-rows-[auto_auto] grid-cols-2 auto-cols-fr">
-							<div className="col-span-1" />
-							<div className="max-w-md space-y-8">
-								<p ref={bannerParaRef} data-body-text className=" md:text-2xl text-gray-300 leading-relaxed ">
+						<div className="mx-auto grid w-full grid-cols-1 gap-4 md:grid-cols-2 px-4 sm:px-5 lg:px-6 xl:px-8">
+							<div className="hidden md:block" />
+							<div className="flex max-w-md flex-col items-start gap-6 md:gap-8">
+								<p ref={bannerParaRef} data-body-text className="text-lg md:text-2xl text-white/80 leading-relaxed text-pretty">
 									In your best interest, for you, for your customers, and last but not least for us, we do everything to ensure our work makes sense.
 								</p>
 								<div>
@@ -182,6 +192,6 @@ export default function AgencyHero() {
 					<div className="absolute inset-0 bg-black/10" />
 				</div>
 			</section>
-		</main>
+		</div>
 	);
 }

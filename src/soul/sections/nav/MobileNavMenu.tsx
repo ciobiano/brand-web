@@ -15,13 +15,13 @@ interface MobileNavMenuProps {
 
 export default function MobileNavMenu({ navItems, handleNavClick }: MobileNavMenuProps) {
 	return (
-		<div className="md:hidden flex flex-col items-center gap-8 w-full px-6">
+		<div className="md:hidden flex flex-col items-center gap-8 w-full px-4 sm:px-5">
 			{navItems.map((item) => (
 				<Link
 					key={item.href}
 					href={item.href}
 					onClick={handleNavClick(item.href)}
-					className="nav-item text-4xl font-light text-[#e0e0e0]"
+					className="nav-item text-4xl font-normal tracking-tight text-white/80"
 				>
 					{item.name}
 				</Link>

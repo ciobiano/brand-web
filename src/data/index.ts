@@ -532,7 +532,7 @@ export const footerLinks: FooterLinkGroup[] = [
 			{ href: "/privacy", text: "Privacy Policy" },
 			{ href: "/terms", text: "Terms and Conditions" },
 		],
-		className: "text-gray-400 hover:text-purple-400",
+		className: "text-kainé-gray hover:text-kainé-highlight",
 	},
 ];
 

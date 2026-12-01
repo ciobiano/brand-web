@@ -9,15 +9,17 @@ import {
 
 export default function AgencyPage() {
 	return (
-		<main className="min-h-screen">
+		<main className="min-h-dvh">
 			<AgencyHero />
 			<AgencyTeam />
 			<AgencyExpertise />
 			<AgencyClientRoster />
-			<section className="mt-40 text-kainé-black   flex flex-col min-h-[50svh] ">
-				<div className="px-4 w-1/2">
-					<div className="max-w-lg ">
-						<p className="text-2xl sm:text-3xl lg:text-4xl pb-8">
+			{/* The footer slides up over the bottom of the page as it reveals; the large
+			    bottom padding keeps this call to action clear of it. */}
+			<section className="pt-12 md:pt-16 xl:pt-20 pb-40 md:pb-48 xl:pb-56 text-kainé-black flex flex-col min-h-[50svh]">
+				<div className="mx-auto w-full px-4 sm:px-5 lg:px-6 xl:px-8">
+					<div className="flex max-w-lg flex-col items-start gap-6 md:gap-8">
+						<p className="text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-tight text-balance">
 							Du möchtest uns auch mal sowas Nettes schreiben? Dann lass uns ein
 							gemeinsames Projekt umsetzen.{" "}
 						</p>
