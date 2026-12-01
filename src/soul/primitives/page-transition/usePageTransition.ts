@@ -20,6 +20,9 @@ export type TransitionCallback = (
 
 const MAX_INIT_ATTEMPTS = 60; // 1 second at 60fps
 
+/** Seconds into the overlay lift at which the page is told to start its intro. */
+const READY_LEAD = 0.1;
+
 export function usePageTransition() {
 	const firstLayerRef = useRef<HTMLDivElement | null>(null);
 	const leaveTextRef = useRef<HTMLDivElement | null>(null);
@@ -144,6 +147,7 @@ export function usePageTransition() {
 						duration: TRANSITION_DURATION.OVERLAY,
 						ease: TRANSITION_EASE.CROSSFADE,
 					});
+					timeline.call(signalReady, undefined, `<${READY_LEAD}`);
 					timeline.set(layer, { y: "100%", opacity: 1 });
 					return;
 				}
@@ -153,11 +157,15 @@ export function usePageTransition() {
 					duration: TRANSITION_DURATION.OVERLAY,
 					ease: TRANSITION_EASE.OVERLAY,
 				});
+				// Let the page start its intro animations just after the overlay begins
+				// to lift, so they play as the loader exits instead of after it is gone.
+				timeline.call(signalReady, undefined, `<${READY_LEAD}`);
 				timeline.set(layer, { y: "100%" });
 			});
 
 			next();
 
+			// Fallback in case the timeline was cut short (signalReady is idempotent).
 			signalReady();
 		},
 		[runTimeline, signalReady]

@@ -29,18 +29,22 @@ export default function ScrollSmootherWrapper({
 				}
 
 				// The site's one smooth-scroll engine. Reduced motion turns the
-				// smoothing off (native scroll); data-speed effects stay in place.
+				// smoothing off (native scroll).
 				const reduce = prefersReducedMotion();
 				smoother.current = ScrollSmoother.create({
 					wrapper: "#smooth-wrapper",
 					content: "#smooth-content",
-					// 1.2s of smoothing: a soft glide that stays close to the scroll, so pinned
-					// sections don't drift behind it.
-					smooth: reduce ? 0 : 1.2,
-					effects: true,
+					// 0.8s: smooth on wheel and trackpad without trailing the input; a
+					// longer glide felt laggy, with pins drifting behind the scroll.
+					smooth: reduce ? 0 : 0.8,
+					// No data-speed / data-lag elements remain, so skip the per-frame
+					// effects scan.
+					effects: false,
 					normalizeScroll: false,
 					ignoreMobileResize: true,
-					smoothTouch: reduce ? 0 : 0.1,
+					// Touch screens keep native momentum scrolling: smoothing a finger
+					// drag makes the page keep moving after the finger stops.
+					smoothTouch: 0,
 				});
 
 				ScrollTrigger.refresh();
