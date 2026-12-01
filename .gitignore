@@ -42,3 +42,6 @@ next-env.d.ts
 .opencode/
 .vscode/
 claude.md
+
+# env file with secrets (set them in Vercel project settings instead)
+.env
