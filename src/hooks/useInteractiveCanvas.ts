@@ -35,6 +35,9 @@ export const useInteractiveCanvas = (
 		const container = containerRef.current;
 		if (!container) return;
 		if (prefersReducedMotion()) return;
+		// Mouse and trackpad only. On touch screens a tap fires a synthetic
+		// mousemove, which shoved the cards around under the finger.
+		if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
 		const cards = Array.from(container.querySelectorAll<HTMLElement>(".canvas-card"));
 		const movers = cards.map((card) => ({

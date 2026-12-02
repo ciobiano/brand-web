@@ -28,8 +28,22 @@ export default function ScrollSmootherWrapper({
 					smoother.current.kill();
 				}
 
-				// The site's one smooth-scroll engine. Reduced motion turns the
-				// smoothing off (native scroll).
+				// Touch screens get native scrolling, no ScrollSmoother at all. Even
+				// with smoothTouch: 0 it moves the whole page with a JS transform
+				// every frame and pins by transform too, which lags behind the
+				// browser's own touch scrolling and reads as jitter. Without it,
+				// ScrollTrigger pins use position: fixed, which the browser keeps steady.
+				const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+				if (!finePointer) {
+					smoother.current = null;
+					// Don't recalculate every pin when the address bar shows or hides.
+					ScrollTrigger.config({ ignoreMobileResize: true });
+					ScrollTrigger.refresh();
+					return;
+				}
+
+				// The site's one smooth-scroll engine on mouse and trackpad. Reduced
+				// motion turns the smoothing off (native scroll).
 				const reduce = prefersReducedMotion();
 				smoother.current = ScrollSmoother.create({
 					wrapper: "#smooth-wrapper",

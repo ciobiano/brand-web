@@ -56,7 +56,10 @@
 body {
   color: rgb(var(--foreground-rgb));
   background-color: #ffffff;
+  /* clip, not hidden: hidden turns body into a scroll container, which
+     fights native touch scrolling and fixed pins on mobile Safari. */
   overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100dvh;
   padding: 0;
   margin: 0;
@@ -338,6 +341,15 @@ html {
   will-change: transform;
   backface-visibility: hidden;
   perspective: 1000px;
+}
+
+/* Touch screens: the cards never follow a pointer there, so don't hold 14
+   large images on their own GPU layers; that made scrolling over the hero slow. */
+@media (hover: none), (pointer: coarse) {
+  .canvas-card {
+    will-change: auto;
+    perspective: none;
+  }
 }
 
 .canvas-card:hover {
