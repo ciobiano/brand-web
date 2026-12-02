@@ -11,6 +11,10 @@ interface UseInteractiveCanvasOptions {
 
 const FORCE_MULTIPLIER = 4;
 const CENTER_DIVISOR = 2;
+/** Touch pushes a third as far as the mouse: a gentle drift, not a shove. */
+const TOUCH_FORCE_SCALE = 0.35;
+/** Touch follow in seconds: slower than the mouse so the drift feels soft. */
+const TOUCH_FOLLOW_DURATION = 0.8;
 
 /**
  * Pointer-follow drift for the canvas hero. Not a vocabulary duration: it is a
@@ -35,22 +39,27 @@ export const useInteractiveCanvas = (
 		const container = containerRef.current;
 		if (!container) return;
 		if (prefersReducedMotion()) return;
-		// Mouse and trackpad only. On touch screens a tap fires a synthetic
-		// mousemove, which shoved the cards around under the finger.
-		if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
 		const cards = Array.from(container.querySelectorAll<HTMLElement>(".canvas-card"));
+		const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+		// Mouse: the original follow. Touch: a third of the push and a slower,
+		// softer follow, so the cards drift away from the finger instead of
+		// jumping, and the page still scrolls normally underneath.
+		const follow = finePointer
+			? { duration: animationDuration, ease }
+			: { duration: TOUCH_FOLLOW_DURATION, ease: EASE.out };
 		const movers = cards.map((card) => ({
-			x: gsap.quickTo(card, "x", { duration: animationDuration, ease }),
-			y: gsap.quickTo(card, "y", { duration: animationDuration, ease }),
+			x: gsap.quickTo(card, "x", follow),
+			y: gsap.quickTo(card, "y", follow),
 		}));
 
-		const force = intensity * FORCE_MULTIPLIER;
+		const force = intensity * FORCE_MULTIPLIER * (finePointer ? 1 : TOUCH_FORCE_SCALE);
 
-		const handleMouseMove = (e: MouseEvent) => {
+		const pushFrom = (clientX: number, clientY: number) => {
 			const rect = container.getBoundingClientRect();
-			const offsetX = e.clientX - rect.left - rect.width / CENTER_DIVISOR;
-			const offsetY = e.clientY - rect.top - rect.height / CENTER_DIVISOR;
+			const offsetX = clientX - rect.left - rect.width / CENTER_DIVISOR;
+			const offsetY = clientY - rect.top - rect.height / CENTER_DIVISOR;
 			const x = -(offsetX / rect.width) * force;
 			const y = -(offsetY / rect.height) * force;
 
@@ -59,6 +68,41 @@ export const useInteractiveCanvas = (
 				mover.y(y);
 			});
 		};
+
+		const settle = () => {
+			movers.forEach((mover) => {
+				mover.x(0);
+				mover.y(0);
+			});
+		};
+
+		if (!finePointer) {
+			// Touch screens. Listen to real touches only: taps also fire a
+			// synthetic mousemove, which used to shove the cards. Passive
+			// listeners never block scrolling.
+			const handleTouch = (e: TouchEvent) => {
+				const touch = e.touches[0];
+				if (touch) pushFrom(touch.clientX, touch.clientY);
+			};
+			const handleTouchEnd = (e: TouchEvent) => {
+				if (e.touches.length === 0) settle();
+			};
+
+			container.addEventListener("touchstart", handleTouch, { passive: true });
+			container.addEventListener("touchmove", handleTouch, { passive: true });
+			container.addEventListener("touchend", handleTouchEnd, { passive: true });
+			container.addEventListener("touchcancel", handleTouchEnd, { passive: true });
+
+			return () => {
+				container.removeEventListener("touchstart", handleTouch);
+				container.removeEventListener("touchmove", handleTouch);
+				container.removeEventListener("touchend", handleTouchEnd);
+				container.removeEventListener("touchcancel", handleTouchEnd);
+				gsap.killTweensOf(cards, "x,y");
+			};
+		}
+
+		const handleMouseMove = (e: MouseEvent) => pushFrom(e.clientX, e.clientY);
 
 		const handleMouseEnter = () => {
 			setIsActive(true);
@@ -69,10 +113,7 @@ export const useInteractiveCanvas = (
 		// displaced and re-entering never jumps.
 		const handleMouseLeave = () => {
 			setIsActive(false);
-			movers.forEach((mover) => {
-				mover.x(0);
-				mover.y(0);
-			});
+			settle();
 		};
 
 		container.addEventListener("mousemove", handleMouseMove);
