@@ -1,6 +1,5 @@
 "use client";
 
-import { MouseEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -12,10 +11,9 @@ interface NavItem {
 
 interface DesktopNavMenuProps {
 	navItems: NavItem[];
-	handleNavClick: (href: string) => (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
-export default function DesktopNavMenu({ navItems, handleNavClick }: DesktopNavMenuProps) {
+export default function DesktopNavMenu({ navItems }: DesktopNavMenuProps) {
 	return (
 		<div className="hidden md:flex w-full h-full flex-col justify-center items-center px-5 lg:px-6 xl:px-8" data-cursor-invert>
 			<div className="flex flex-col w-full">
@@ -26,7 +24,6 @@ export default function DesktopNavMenu({ navItems, handleNavClick }: DesktopNavM
 						<div key={item.href} className="nav-item relative">
 							<Link
 								href={item.href}
-								onClick={handleNavClick(item.href)}
 								className={`group flex items-center justify-center gap-6 py-8 transition-transform duration-[250ms] ease-out motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:scale-105 ${
 									imageOnRight ? 'mr-40' : 'ml-40'
 								}`}

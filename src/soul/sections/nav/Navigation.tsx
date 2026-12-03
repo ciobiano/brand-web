@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, MouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { useTransitionRouter } from "next-transition-router";
 import { navigationItems } from "@/data";
 import NavigationBar from "./NavigationBar";
 import { useNavOverDark } from "@/hooks/useNavOverDark";
@@ -21,7 +20,6 @@ import {
 } from "@/lib/motion";
 
 export default function Navigation() {
-	const router = useTransitionRouter();
 	const [isOpen, setIsOpen] = useState(false);
 	const containerRef = useRef<HTMLDivElement>(null);
 	const menuRef = useRef<HTMLDivElement>(null);
@@ -120,21 +118,6 @@ export default function Navigation() {
 
 	const toggleMenu = () => setIsOpen(!isOpen);
 
-	const isModifiedEvent = (event: MouseEvent<HTMLAnchorElement>) =>
-		event.metaKey ||
-		event.ctrlKey ||
-		event.shiftKey ||
-		event.altKey ||
-		(event.button !== undefined && event.button !== 0);
-
-	const handleNavClick = (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
-		if (isModifiedEvent(event)) {
-			return;
-		}
-		event.preventDefault();
-		router.push(href);
-	};
-
 	return (
 		<nav ref={containerRef} data-scroll-nav className="fixed top-0 left-0 right-0 z-50 w-full">
 			<NavigationBar isOpen={isOpen} overDark={overDark} toggleMenu={toggleMenu} navItems={navigationItems} />
@@ -143,8 +126,8 @@ export default function Navigation() {
 				ref={menuRef}
 				className="fixed inset-0 bg-kainé-black text-kainé-white z-40 flex flex-col justify-center items-center -translate-y-full"
 			>
-				<DesktopNavMenu navItems={navigationItems} handleNavClick={handleNavClick} />
-				<MobileNavMenu navItems={navigationItems} handleNavClick={handleNavClick} />
+				<DesktopNavMenu navItems={navigationItems} />
+				<MobileNavMenu navItems={navigationItems} />
 				<NavigationFooter />
 			</div>
 		</nav>
