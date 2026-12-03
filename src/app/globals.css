@@ -343,8 +343,8 @@ html {
   perspective: 1000px;
 }
 
-/* Touch screens: the cards never follow a pointer there, so don't hold 14
-   large images on their own GPU layers; that made scrolling over the hero slow. */
+/* Touch screens: the cards only move while dragged, so don't hold 14 large
+   images on their own GPU layers; that made scrolling over the hero slow. */
 @media (hover: none), (pointer: coarse) {
   .canvas-card {
     will-change: auto;

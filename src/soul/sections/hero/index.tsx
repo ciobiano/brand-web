@@ -119,7 +119,8 @@ const Hero: React.FC<HeroProps> = ({
 					</h1>
 				</div>
 
-				<div ref={heroRef} className="absolute inset-0">
+				{/* Touch: up/down swipes scroll the page, sideways ones drag the cards (useInteractiveCanvas). */}
+				<div ref={heroRef} className="absolute inset-0 touch-pan-y touch-pinch-zoom [-webkit-touch-callout:none] select-none">
 					<div className="canvas-hero">
 						{heroImages.map((image, index) => (
 							<div key={index} className="canvas-card">
