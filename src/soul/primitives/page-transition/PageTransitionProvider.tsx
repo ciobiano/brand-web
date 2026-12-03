@@ -23,7 +23,8 @@ function PageTransitionInner({ children }: PropsWithChildren) {
 
 
 	useTextReveal(wordRevealRef as RefObject<HTMLElement>, {
-		isReady: true,
+		// 0 is the server-rendered placeholder word, never shown.
+		isReady: wordRevealKey > 0,
 		animateOnScroll: false,
 		triggerKey: wordRevealKey,
 		delay: TRANSITION_TIMING.WORD_REVEAL_DELAY,
@@ -37,18 +38,19 @@ function PageTransitionInner({ children }: PropsWithChildren) {
 
 			<div
 				ref={firstLayerRef}
-				className="pointer-events-none cursor-none fixed inset-0 z-[99] translate-y-0 bg-kainé-black text-white flex items-center px-6 sm:px-10"
+				className="pointer-events-none cursor-none fixed inset-0 z-[99] translate-y-0 bg-kainé-black text-white flex items-center justify-center px-6 sm:px-10"
 			>
-				<div className="w-full max-w-4xl mx-auto flex justify-start">
-					<div
-						ref={leaveTextRef}
-						className="flex items-end gap-3 sm:gap-4 text-4xl sm:text-5xl font-normal leading-tight sm:leading-snug tracking-tight opacity-0"
-					>
-						<span className="text-balance">kainé</span>
-						<span ref={wordRevealRef} className="inline-block opacity-0">
-							{currentWord}
-						</span>
-					</div>
+				{/* One centred line at every width: 7vw fits the longest phrase on a 320px phone. */}
+				<div
+					ref={leaveTextRef}
+					className="flex items-baseline gap-[0.3em] whitespace-nowrap text-[min(7vw,3rem)] font-normal leading-snug tracking-tight opacity-0"
+				>
+					<span>kainé</span>
+					{/* A new element per word, so an earlier word's SplitText can't re-split
+					    (on font load or resize) and put its own text back. */}
+					<span key={wordRevealKey} ref={wordRevealRef} className="inline-block opacity-0">
+						{currentWord}
+					</span>
 				</div>
 			</div>
 		</TransitionRouter>

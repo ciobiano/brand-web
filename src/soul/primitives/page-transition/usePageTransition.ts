@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { usePageAnimationContext } from "./PageAnimationContext";
 import { transitionWords } from "@/data";
+import { nextTransitionWord } from "./shuffledWords";
 import {
 	TRANSITION_DURATION,
 	TRANSITION_EASE,
@@ -26,20 +27,19 @@ const READY_LEAD = 0.1;
 export function usePageTransition() {
 	const firstLayerRef = useRef<HTMLDivElement | null>(null);
 	const leaveTextRef = useRef<HTMLDivElement | null>(null);
-	const wordIndexRef = useRef(0);
 	const hasRunInitialEnterRef = useRef(false);
+	const hasDealtFirstWordRef = useRef(false);
 	const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
+	// The server and first client render must match, so they share the first word;
+	// it is hidden, and swapped for a shuffled one before the overlay text shows.
 	const [currentWord, setCurrentWord] = useState<string>(transitionWords[0]);
 	const [wordRevealKey, setWordRevealKey] = useState(0);
 
 	const { signalReady, reset } = usePageAnimationContext();
 
 	const cycleWord = useCallback(() => {
-		const nextIndex = (wordIndexRef.current + 1) % transitionWords.length;
-		wordIndexRef.current = nextIndex;
-		const nextWord = transitionWords[nextIndex];
-		setCurrentWord(nextWord);
+		setCurrentWord(nextTransitionWord());
 		setWordRevealKey((key) => key + 1);
 	}, []);
 
@@ -176,6 +176,12 @@ export function usePageTransition() {
 			return;
 		}
 
+		// Deal once per load (React's dev mode runs effects twice).
+		if (!hasDealtFirstWordRef.current) {
+			hasDealtFirstWordRef.current = true;
+			cycleWord();
+		}
+
 		let rafId = 0;
 		let attempts = 0;
 
@@ -230,7 +236,7 @@ export function usePageTransition() {
 		return () => {
 			cancelAnimationFrame(rafId);
 		};
-	}, [handleEnter, signalReady]);
+	}, [handleEnter, signalReady, cycleWord]);
 
 	return {
 		firstLayerRef,
