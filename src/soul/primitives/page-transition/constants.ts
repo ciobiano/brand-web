@@ -14,8 +14,8 @@ export const TRANSITION_DURATION = {
 	CHAR_ANIMATION: DURATION.ui,
 	/** Initial page load text animation */
 	INITIAL_LOAD: DURATION.reveal,
-	/** Word reveal on the overlay */
-	WORD_REVEAL: DURATION.reveal,
+	/** Word rising out of its mask: the overlay's one moment, so duration-hero */
+	WORD_REVEAL: DURATION.hero,
 	/**
 	 * Hold before the first-load overlay lifts. A pause for reading the
 	 * wordmark, not an animation duration, so it stays off the vocabulary.
@@ -44,6 +44,11 @@ export const TRANSITION_TIMING = {
 	CHAR_OVERLAP: -0.45,
 	/** Text fade starts this much before overlay ends */
 	TEXT_FADE_OVERLAP: -0.2,
-	/** Word reveal starts this long after the overlay starts to cover */
-	WORD_REVEAL_DELAY: 0.3,
+	/**
+	 * Word reveal starts this long after the overlay starts to cover: when it has
+	 * all but covered the screen (OVERLAY is 0.7), so the rise is actually seen.
+	 */
+	WORD_REVEAL_DELAY: 0.55,
+	/** The phrase stays at rest at least this long after its reveal, to be read */
+	READING_TIME: 0.6,
 } as const;

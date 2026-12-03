@@ -21,6 +21,12 @@ export type TransitionCallback = (
 
 const MAX_INIT_ATTEMPTS = 60; // 1 second at 60fps
 
+/** Seconds from dealing a word until it has been revealed and read. */
+const WORD_ON_SCREEN =
+	TRANSITION_TIMING.WORD_REVEAL_DELAY +
+	TRANSITION_DURATION.WORD_REVEAL +
+	TRANSITION_TIMING.READING_TIME;
+
 /** Seconds into the overlay lift at which the page is told to start its intro. */
 const READY_LEAD = 0.1;
 
@@ -28,6 +34,7 @@ export function usePageTransition() {
 	const firstLayerRef = useRef<HTMLDivElement | null>(null);
 	const leaveTextRef = useRef<HTMLDivElement | null>(null);
 	const hasRunInitialEnterRef = useRef(false);
+	const wordDealtAtRef = useRef(0);
 	const hasDealtFirstWordRef = useRef(false);
 	const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
@@ -39,6 +46,7 @@ export function usePageTransition() {
 	const { signalReady, reset } = usePageAnimationContext();
 
 	const cycleWord = useCallback(() => {
+		wordDealtAtRef.current = performance.now();
 		setCurrentWord(nextTransitionWord());
 		setWordRevealKey((key) => key + 1);
 	}, []);
@@ -124,6 +132,9 @@ export function usePageTransition() {
 
 			const textEl = leaveTextRef.current;
 			const reduce = prefersReducedMotion();
+			// Only what is left of the reading time: a slow page has used it up already.
+			const elapsed = (performance.now() - wordDealtAtRef.current) / 1000;
+			const hold = Math.max(0, WORD_ON_SCREEN - elapsed);
 
 			await runTimeline((timeline) => {
 				timeline.set(layer, { y: 0 });
@@ -136,7 +147,7 @@ export function usePageTransition() {
 							duration: TRANSITION_DURATION.TEXT_FADE,
 							ease: TRANSITION_EASE.TEXT,
 						},
-						0
+						hold
 					);
 				}
 
