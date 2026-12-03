@@ -14,7 +14,7 @@ export default function NavigationFooter() {
 					{companyInfo.contact.email}
 				</a>
 				<br />
-				{companyInfo.contact.phone}
+				<a href={`tel:${companyInfo.contact.phone.replace(/\s/g, "")}`} className="hover:text-white">{companyInfo.contact.phone}</a>
 			</div>
 		</div>
 	);

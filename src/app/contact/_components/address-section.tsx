@@ -177,7 +177,7 @@ export function AddressSection() {
                 </p>
                 <p ref={contactDetailsRef} data-body-text className="text-2xl md:text-3xl tracking-tight flex flex-col gap-4 break-words">
                   <a href={`mailto:${companyInfo.contact.email}`} className="hover:text-kainé-highlight">{companyInfo.contact.email}</a>
-                  <span>{companyInfo.contact.phone}</span>
+                  <a href={`tel:${companyInfo.contact.phone.replace(/\s/g, "")}`} className="hover:text-kainé-highlight">{companyInfo.contact.phone}</a>
                 </p>
               </div>
 

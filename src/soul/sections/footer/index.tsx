@@ -86,7 +86,7 @@ const Footer = () => {
 						</div>
 						<div className="text-lg md:text-2xl font-normal break-words">
 							<p><a href={`mailto:${companyInfo.contact.email}`} className="hover:text-kainé-highlight">{companyInfo.contact.email}</a></p>
-							<p>{companyInfo.contact.phone}</p>
+							<p><a href={`tel:${companyInfo.contact.phone.replace(/\s/g, "")}`} className="hover:text-kainé-highlight">{companyInfo.contact.phone}</a></p>
 						</div>
 					</div>
 
