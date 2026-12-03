@@ -59,7 +59,7 @@ const Footer = () => {
 			data-cursor-invert
 		>
 			{/* The page's rounded bottom edge. Above the contents, so they emerge from under it. */}
-			<div aria-hidden className="relative z-10 h-12 shrink-0 rounded-b-xl bg-kainé-white md:h-16" />
+			<div aria-hidden data-nav-light className="relative z-10 h-12 shrink-0 rounded-b-xl bg-kainé-white md:h-16" />
 
 			<div
 				ref={footerContainer}

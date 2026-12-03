@@ -38,7 +38,7 @@ const Logo: React.FC<LogoProps> = ({
 				href={href}
 				onClick={handleClick}
 				aria-label="kainé, home"
-				className={`inline-flex min-h-11 items-center font-athletics text-2xl font-medium lowercase leading-none tracking-tight ${
+				className={`inline-flex min-h-11 items-center font-athletics text-2xl font-medium lowercase leading-none tracking-tight transition-colors duration-[250ms] ease-out ${
 					inverted ? "text-kainé-white" : "text-kainé-black"
 				}`}
 			>

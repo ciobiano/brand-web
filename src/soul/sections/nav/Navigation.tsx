@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { useTransitionRouter } from "next-transition-router";
 import { navigationItems } from "@/data";
 import NavigationBar from "./NavigationBar";
+import { useNavOverDark } from "@/hooks/useNavOverDark";
 import DesktopNavMenu from "./DesktopNavMenu";
 import MobileNavMenu from "./MobileNavMenu";
 import NavigationFooter from "./NavigationFooter";
@@ -25,6 +26,7 @@ export default function Navigation() {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const menuRef = useRef<HTMLDivElement>(null);
 	const pathname = usePathname();
+	const overDark = useNavOverDark(containerRef, pathname);
 
 	useEffect(() => {
 		setIsOpen(false);
@@ -135,7 +137,7 @@ export default function Navigation() {
 
 	return (
 		<nav ref={containerRef} data-scroll-nav className="fixed top-0 left-0 right-0 z-50 w-full">
-			<NavigationBar isOpen={isOpen} toggleMenu={toggleMenu} navItems={navigationItems} />
+			<NavigationBar isOpen={isOpen} overDark={overDark} toggleMenu={toggleMenu} navItems={navigationItems} />
 
 			<div
 				ref={menuRef}
