@@ -27,6 +27,12 @@ export function InquiryForm() {
   const inputBase =
     "w-full min-h-12 rounded-2xl border border-kainé-black bg-white px-4 py-2 text-base text-kainé-black";
 
+  // iOS Safari gives month inputs their own fixed width and centres the value, so
+  // they spilled past the other fields. Without the native appearance they fill
+  // the column and read from the left like the rest. iOS only (the @supports
+  // check): elsewhere it would pull the calendar icon off the right edge.
+  const monthInput = `${inputBase} min-w-0 supports-[-webkit-touch-callout:none]:flex supports-[-webkit-touch-callout:none]:appearance-none items-center [&::-webkit-date-and-time-value]:m-0 [&::-webkit-date-and-time-value]:text-left`;
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -99,13 +105,13 @@ export function InquiryForm() {
             <label htmlFor="start" className="block text-sm text-kainé-black">
               Start
             </label>
-            <input id="start" type="month" value={startMonth} onChange={(e) => setStartMonth(e.target.value)} className={inputBase} />
+            <input id="start" type="month" value={startMonth} onChange={(e) => setStartMonth(e.target.value)} className={monthInput} />
           </div>
           <div className="space-y-2">
             <label htmlFor="end" className="block text-sm text-kainé-black">
               Launch
             </label>
-            <input id="end" type="month" value={endMonth} onChange={(e) => setEndMonth(e.target.value)} className={inputBase} />
+            <input id="end" type="month" value={endMonth} onChange={(e) => setEndMonth(e.target.value)} className={monthInput} />
           </div>
         </div>
       </div>
