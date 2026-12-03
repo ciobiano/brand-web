@@ -106,7 +106,7 @@ const JournalSection = () => {
 					</div>
 				</div>
 			</section>
-			<section ref={containerRef} className="relative bg-kainé-white z-20 md:mb-64">
+			<section ref={containerRef} className="relative bg-kainé-white z-20">
 				<div className="absolute inset-0 rounded-t-2xl translate-y-[-97.5%] bg-kainé-white h-4" />
 
 				<div className="flex flex-col items-start gap-6 md:gap-8 mx-auto pt-12 pb-16 md:pt-16 md:pb-20 xl:pt-20 px-4 sm:px-5 lg:px-6 xl:px-8">

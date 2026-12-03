@@ -58,7 +58,7 @@ export default function JournalPage() {
 		<main className="flex min-h-dvh flex-col text-kainé-black">
 			<div
 				ref={pageRef}
-				className="mb-80 flex w-full flex-1 flex-col gap-12 md:gap-16 pt-16 md:pt-20 lg:pt-24 px-4 sm:px-5 lg:px-6 xl:px-8"
+				className="flex w-full flex-1 flex-col gap-12 md:gap-16 pt-16 md:pt-20 lg:pt-24 pb-12 md:pb-16 xl:pb-20 px-4 sm:px-5 lg:px-6 xl:px-8"
 			>
 				<section className="grid gap-y-6 md:gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
 					<h1

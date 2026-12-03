@@ -15,36 +15,31 @@ const Footer = () => {
 	const footerRef = useRef<HTMLElement>(null);
 	const footerContainer = useRef<HTMLDivElement>(null);
 
+	// The footer box itself never moves, so it can't cover the page above it. On
+	// mouse and trackpad its contents drift into place while it scrolls in, clipped
+	// by the footer's own overflow. Touch screens scroll natively, and a JS drift
+	// always trails the finger there (it read as jitter), so they get none.
 	useGSAP(() => {
-		if (!footerRef.current) return;
-		if (!footerContainer.current) return;
-
-		gsap.set(footerRef.current, {
-			yPercent: -20,
-		});
-		const uncover = gsap.timeline({ paused: true });
-
-		uncover.to(footerRef.current, { yPercent: 0, ease: "none" });
-
-		ScrollTrigger.create({
-			trigger: ".scroll-trigger",
-			start: "bottom bottom",
-			end: "+=50%",
-			animation: uncover,
-			scrub: true,
-		});
-		gsap.from(footerContainer.current, {
-			yPercent: -50,
-			ease: "none",
-			scrollTrigger: {
-				trigger: ".scroll-trigger",
-				start: "bottom bottom",
-				end: "+=70%",
-				scrub: true,
-			},
-		});
-
-		ScrollTrigger.refresh();
+		const mm = gsap.matchMedia();
+		mm.add(
+			"(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+			() => {
+				gsap.fromTo(
+					footerContainer.current,
+					{ yPercent: -30 },
+					{
+						yPercent: 0,
+						ease: "none",
+						scrollTrigger: {
+							trigger: footerRef.current,
+							start: "top bottom",
+							end: "bottom bottom",
+							scrub: true,
+						},
+					}
+				);
+			}
+		);
 	}, []);
 
 	const scrollToTop = () => {
@@ -57,14 +52,18 @@ const Footer = () => {
 	return (
 		<footer
 			ref={footerRef}
-			className="bg-kainé-black text-white relative min-h-[60svh] flex flex-col"
+			// z-30: above the pinned panels of the page, which can run past its end.
+			// The first 24px are white (under the white strip): a black edge there shows
+			// as a hairline against the page at fractional pixel positions.
+			className="relative z-30 -mt-px flex min-h-[60svh] flex-col overflow-hidden bg-[linear-gradient(#ffffff_24px,#101114_24px)] text-white"
 			data-cursor-invert
 		>
-			<div className="scroll-trigger relative z-50 h-20 bg-kainé-black before:absolute before:z-10 before:w-full before:h-[calc(100%+0.5rem)] before:mb-[-5px] before:-translate-y-2 before:rounded-b-xl before:bg-kainé-white after:absolute after:top-[2px] after:left-0 after:right-0 after:h-8 after:bg-gradient-to-b after:from-kainé-black after:to-transparent after:opacity-20"/>
+			{/* The page's rounded bottom edge. Above the contents, so they emerge from under it. */}
+			<div aria-hidden className="relative z-10 h-12 shrink-0 rounded-b-xl bg-kainé-white md:h-16" />
 
 			<div
 				ref={footerContainer}
-				className="mx-auto flex w-full flex-col mt-10 flex-1 pt-12 md:pt-16 xl:pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] px-4 sm:px-5 lg:px-6 xl:px-8"
+				className="mx-auto flex w-full flex-col flex-1 pt-12 md:pt-16 xl:pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] px-4 sm:px-5 lg:px-6 xl:px-8"
 			>
 				<div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-x-4 lg:grid-cols-4 lg:gap-x-6">
 					<div className="min-w-0 sm:col-span-2">
