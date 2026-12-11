@@ -124,7 +124,7 @@ export function OutroSection() {
                 is the fastest way.
               </p>
               <p ref={emailBriefingRef} data-body-text className="max-w-prose text-kainé-ink-muted">
-                Hiring for a role? Same email — I’ll send the CV.
+                Hiring for a role? Same email, I’ll send the CV.
               </p>
             </div>
 

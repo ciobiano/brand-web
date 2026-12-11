@@ -506,16 +506,15 @@ export const companyInfo: CompanyInfo = {
 	shortName: "Raph",
 	handle: "sirr.raph",
 	legalName: "Chukwuemeka Israel Obiano",
-	// Location is hidden everywhere while city/full are empty (still to confirm
-	// Abuja or Lagos). Fill both in to show it in the footer, menu and contact page.
+	// Leave city/full empty to hide the location in the footer, menu and contact page.
 	address: {
 		street: "",
-		city: "",
+		city: "Abuja, Nigeria",
 		country: "Nigeria",
-		full: "",
+		full: "Abuja, Nigeria",
 	},
 	contact: {
-		email: "hello.kaine@outlook.com",
+		email: "israelobiano@yahoo.com",
 		phone: "+234 903 843 2630",
 	},
 	social: socialLinks,
@@ -590,9 +589,9 @@ export const contactFormOptions: string[] = [
 ];
 
 export const mapConfig: MapConfig = {
-	// Lagos, Nigeria
-	longitude: 3.3792,
-	latitude: 6.5244,
+	// Abuja, Nigeria
+	longitude: 7.4951,
+	latitude: 9.0579,
 	zoom: 11,
 };
 

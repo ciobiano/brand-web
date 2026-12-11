@@ -95,7 +95,7 @@ export default function AgencyExpertise() {
 
 							<div className="max-w-lg">
 								<p className="text-base md:text-lg leading-relaxed font-normal">
-									Email is fastest. Hiring? Same address — I&apos;ll send the CV.
+									Email is fastest. Hiring? Same address, I&apos;ll send the CV.
 								</p>
 							</div>
 						</div>
