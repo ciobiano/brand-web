@@ -41,9 +41,11 @@ export type ProjectTag =
 	| "Management"
 	| "Web"
 	| "Product"
-	| "Experiment";
+	| "Experiment"
+	| "AI"
+	| "Audio";
 
-export type CaseCardAccent = "accent-1" | "accent-2" | "accent-3" | "accent-4";
+export type CaseCardAccent = "ordio" | "accent-1" | "accent-2" | "accent-3" | "accent-4";
 
 export interface Project {
 	id: string;
@@ -57,6 +59,8 @@ export interface Project {
 	imageAlt: string;
 	href: string;
 	badge?: ProjectBadge;
+	/** Placeholder work: kept in the data, never shown on the site. */
+	sample?: boolean;
 }
 
 export type ProjectTagFilter = "Show all" | ProjectTag;
@@ -92,7 +96,8 @@ export interface JournalCardPreview {
 export interface HeroImage {
 	src: string;
 	alt: string;
-	link: string;
+	/** Only set when a real page exists; cards without one are not links. */
+	link?: string;
 }
 
 export interface NavigationItem {

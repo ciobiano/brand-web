@@ -44,6 +44,18 @@ const config: Config = {
 				"case-butter": "#fedd93",
 				"case-teal": "#81b7bf",
 				"case-lavender": "#e8e0f0",
+				// Ordio's own brand (ordio-v1 DESIGN.md, "ACID"): one ink, one paper,
+				// one lime. Lime marks the chosen value or the one commit, nothing else.
+				ordio: {
+					ink: "#0a0b0a",
+					subtle: "#101110",
+					"surface-1": "#141517",
+					"surface-2": "#1c1d20",
+					"surface-3": "#26282b",
+					paper: "#f4f5ef",
+					lime: "#c6ff3d",
+					info: "#6be0ff",
+				},
 			},
 			animation: {
 				"scroll-hint": "scroll 2s ease-in-out infinite",

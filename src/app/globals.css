@@ -42,6 +42,12 @@
   --kainé-red: 221 47 32;
 }
 
+/* A page with its own ground (the Ordio case study) sets it here, so the
+   footer's rounded page edge matches the page instead of showing a white band. */
+html:has(main[data-page-ground="ordio"]) {
+  --page-ground: #0a0b0a;
+}
+
 /* ScrollSmoother Layout Fixes */
 
 
