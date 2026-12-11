@@ -206,11 +206,12 @@ export default function OrdioCaseStudy() {
 						<p className={`max-w-3xl text-lg lg:text-2xl ${ink2}`}>{cs.accuracy.intro}</p>
 						<dl className="grid gap-3 sm:grid-cols-3">
 							{cs.accuracy.stats.map((stat) => (
-								<div key={stat.label} className="rounded-2xl bg-ordio-surface-1 p-6">
+								// dt must come before dd; flex-col-reverse keeps the number on top.
+								<div key={stat.label} className="flex flex-col-reverse gap-3 rounded-2xl bg-ordio-surface-1 p-6">
+									<dt className={`text-lg ${ink2}`}>{stat.label}</dt>
 									<dd className="text-5xl md:text-6xl font-medium leading-none tracking-tight">
 										{stat.value}
 									</dd>
-									<dt className={`mt-3 text-lg ${ink2}`}>{stat.label}</dt>
 								</div>
 							))}
 						</dl>
