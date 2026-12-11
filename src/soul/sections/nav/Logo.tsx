@@ -2,6 +2,7 @@
 
 import React from "react";
 import { companyInfo } from "@/data";
+import HandleMark from "@/soul/primitives/HandleMark";
 
 type LogoProps = {
 	className?: string; // Parent can pass absolute/fixed etc here if needed
@@ -25,7 +26,7 @@ const Logo: React.FC<LogoProps> = ({
 					inverted ? "text-kainé-white" : "text-kainé-black"
 				}`}
 			>
-				{companyInfo.monogram}
+				<HandleMark handle={companyInfo.handle} short />
 			</a>
 		</div>
 	);

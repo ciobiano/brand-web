@@ -169,7 +169,6 @@ export interface CompanyInfo {
 	name: string;
 	shortName: string;
 	handle: string;
-	monogram: string;
 	legalName: string;
 	address: {
 		street: string;

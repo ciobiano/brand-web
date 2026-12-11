@@ -477,13 +477,12 @@ const socialLinks: SocialLink[] = [
 ];
 
 export const companyInfo: CompanyInfo = {
-	// name: full display name. shortName: the hero's first word and the preloader.
-	// handle: what the hero morphs into, and the social username.
-	// monogram: the nav wordmark.
+	// name: full display name. shortName: the preloader and map pin.
+	// handle: the hero word and nav logo (set as "sirr" + red dot + muted "raph"),
+	// and the social username.
 	name: "Ralph Obiano",
 	shortName: "Ralph",
 	handle: "sirr.raph",
-	monogram: "s.r",
 	legalName: "Chukwuemeka Israel Obiano",
 	address: {
 		street: "",
