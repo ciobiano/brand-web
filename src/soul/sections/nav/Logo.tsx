@@ -20,12 +20,12 @@ const Logo: React.FC<LogoProps> = ({
 		<div className={className}>
 			<a
 				href={href}
-				aria-label={`${companyInfo.shortName}, home`}
+				aria-label={`${companyInfo.handle}, home`}
 				className={`inline-flex min-h-11 items-center font-athletics text-2xl font-medium lowercase leading-none tracking-tight transition-colors duration-[250ms] ease-out ${
 					inverted ? "text-kainé-white" : "text-kainé-black"
 				}`}
 			>
-				{companyInfo.shortName}
+				{companyInfo.monogram}
 			</a>
 		</div>
 	);

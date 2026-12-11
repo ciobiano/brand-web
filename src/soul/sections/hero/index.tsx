@@ -19,15 +19,44 @@ import {
 
 type HeroProps = {
 	title?: string;
+	/** Optional second word: after the intro, the title's letters shuffle into it. */
+	morphTo?: string;
 	cta_text?: string;
 };
+
+const SCRAMBLE_CHARS = "abcdefghijklmnopqrstuvwxyz.";
+// The morph waits this long after the title lands, so "Ralph" reads first.
+const MORPH_HOLD = 1.1;
+
+/**
+ * Text at `progress` (0..1) of a scramble from `from` to `to`: letters settle
+ * left to right, the ones still unsettled show a random letter, and the length
+ * grows (or shrinks) along the way. `tick` picks the random letters, so they
+ * only change when it does, not on every frame.
+ */
+function scrambleText(from: string, to: string, progress: number, tick: number): string {
+	const length = Math.round(from.length + (to.length - from.length) * Math.min(1, progress * 1.6));
+	let out = "";
+	for (let i = 0; i < length; i += 1) {
+		const settleAt = 0.35 + (0.6 * i) / Math.max(1, to.length - 1);
+		if (progress >= settleAt) {
+			out += to[i] ?? "";
+		} else {
+			const seed = Math.sin((i + 1) * 12.9898 + tick * 78.233) * 43758.5453;
+			out += SCRAMBLE_CHARS[Math.floor((seed - Math.floor(seed)) * SCRAMBLE_CHARS.length)];
+		}
+	}
+	return out;
+}
 gsap.registerPlugin(SplitText);
 
 const Hero: React.FC<HeroProps> = ({
 	title = "Ralph",
+	morphTo,
 	cta_text = "Scroll",
 }) => {
 	const titleRef = useRef<HTMLHeadingElement>(null);
+	const wordRef = useRef<HTMLSpanElement>(null);
 	const heroRef = useRef<HTMLDivElement>(null);
 
 	const isPageReady = usePageAnimationReady();
@@ -43,23 +72,28 @@ const Hero: React.FC<HeroProps> = ({
 	useGSAP(
 		() => {
 			if (!isPageReady) return;
-			if (!titleRef.current || !heroRef.current) return;
+			if (!titleRef.current || !wordRef.current || !heroRef.current) return;
 
-			const title = titleRef.current;
+			const titleEl = titleRef.current;
+			const word = wordRef.current;
 			const cards = heroRef.current.querySelectorAll(".canvas-card");
 
 			return withMotionPreference((reduce) => {
 				if (reduce) {
-					gsap.from([title, ...Array.from(cards)], {
+					// No shuffle: show where the morph ends up.
+					if (morphTo) word.textContent = morphTo;
+					gsap.from([titleEl, ...Array.from(cards)], {
 						autoAlpha: 0,
 						duration: DURATION.hover,
 					});
-					return;
+					return () => {
+						word.textContent = title;
+					};
 				}
 
 				const tl = gsap.timeline();
 
-				const typeSplit = SplitText.create(title, {
+				const typeSplit = SplitText.create(word, {
 					type: "chars",
 					tagName: "span",
 				});
@@ -92,12 +126,33 @@ const Hero: React.FC<HeroProps> = ({
 					0.1
 				);
 
+				if (morphTo && morphTo !== title) {
+					const morph = { progress: 0 };
+					// Back to plain text first, so the scramble can rewrite it freely.
+					tl.call(() => typeSplit.revert(), undefined, `+=${MORPH_HOLD}`);
+					tl.to(morph, {
+						progress: 1,
+						duration: DURATION.hero,
+						ease: "none",
+						onUpdate: () => {
+							// New random letters about 20 times a second.
+							const tick = Math.floor(morph.progress * DURATION.hero * 20);
+							word.textContent = scrambleText(title, morphTo, morph.progress, tick);
+						},
+						onComplete: () => {
+							word.textContent = morphTo;
+						},
+					});
+				}
+
 				return () => {
+					tl.kill();
 					typeSplit.revert();
+					word.textContent = title;
 				};
 			});
 		},
-		{ dependencies: [isPageReady] }
+		{ dependencies: [isPageReady, title, morphTo] }
 	);
 
 	return (
@@ -107,15 +162,16 @@ const Hero: React.FC<HeroProps> = ({
 			<div className="relative w-full h-svh overflow-hidden">
 
 				<div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
+					{/* Screen readers get both names once; the animated word is decoration.
+					    GSAP owns the word's text (split, then scrambled), so React renders it as a plain string. */}
 					<h1
 						ref={titleRef}
-						className="text-kainé-hero font-normal text-kainé-black select-none"
+						aria-label={morphTo ? `${title}, ${morphTo}` : title}
+						className="text-kainé-hero font-normal text-kainé-black select-none whitespace-nowrap"
 					>
-						{title.split("").map((letter, index) => (
-							<span key={index} className="inline-block">
-								{letter}
-							</span>
-						))}
+						<span ref={wordRef} aria-hidden="true" className="inline-block">
+							{title}
+						</span>
 					</h1>
 				</div>
 

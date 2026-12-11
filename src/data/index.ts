@@ -468,7 +468,7 @@ export const navigationItems: NavigationItem[] = [
 // Every social profile the site can show. Leave a URL empty to hide it; the
 // footer lists only the ones that are filled in.
 const socialLinks: SocialLink[] = [
-	{ id: "tiktok", label: "TikTok", href: "" },
+	{ id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@sirr.raph" },
 	{ id: "youtube", label: "YouTube", href: "" },
 	{ id: "github", label: "GitHub", href: "https://github.com/ciobiano" },
 	{ id: "x", label: "X", href: "" },
@@ -477,9 +477,13 @@ const socialLinks: SocialLink[] = [
 ];
 
 export const companyInfo: CompanyInfo = {
-	// name: full display name. shortName: the wordmark, hero title and preloader.
+	// name: full display name. shortName: the hero's first word and the preloader.
+	// handle: what the hero morphs into, and the social username.
+	// monogram: the nav wordmark.
 	name: "Ralph Obiano",
 	shortName: "Ralph",
+	handle: "sirr.raph",
+	monogram: "s.r",
 	legalName: "Chukwuemeka Israel Obiano",
 	address: {
 		street: "",

@@ -6,7 +6,7 @@ import { companyInfo } from "@/data";
 export default function Page() {
 	return (
 		<>
-			<Hero title={companyInfo.shortName} cta_text="Scroll" />
+			<Hero title={companyInfo.shortName} morphTo={companyInfo.handle} cta_text="Scroll" />
 			<Cases />
 			<Journal />
 		</>
