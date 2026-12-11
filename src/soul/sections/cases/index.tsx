@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Card from "./Card";
-import { projectsData } from "@/data";
+import { publishedProjects } from "@/data";
 import { useGSAP } from "@gsap/react";
 import { usePinDrift } from "@/hooks/usePinDrift";
 import { useTextReveal } from "@/hooks/useTextReveal";
@@ -112,7 +112,7 @@ export default function Cases() {
 				);
 			}
 		},
-		{ scope: containerRef, dependencies: [projectsData.length] }
+		{ scope: containerRef, dependencies: [publishedProjects.length] }
 	);
 
 	return (
@@ -159,12 +159,12 @@ export default function Cases() {
 							Selected work
 						</Badge>
 						<h2 className="text-2xl md:text-3xl font-normal leading-tight tracking-tight text-balance">
-							Sample projects for now. Full case studies are on the way.
+							Things I’ve designed and built, starting with Ordio.
 						</h2>
 					</div>
 				</div>
 
-				{projectsData.slice(1, 5).map((project) => (
+				{publishedProjects.slice(0, 4).map((project) => (
 					<Card
 						key={project.id}
 						project={project}

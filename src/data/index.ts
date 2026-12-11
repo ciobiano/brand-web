@@ -21,75 +21,66 @@ const HERO_IMAGE_LIMIT = 15;
 
 const heroImagePool: readonly HeroImage[] = [
 	{
+		src: "/assets/ordio/ordio-cover.jpg",
+		alt: "Ordio: an audio waveform with one highlighted moment and a caption",
+		link: "/projects/ordio",
+	},
+	{
 		src: "/assets/tote-bag-mockup.jpg",
 		alt: "Minimalist tote bag mockup with geometric shapes",
-		link: "/projects/tote-bag-design",
 	},
 	{
 		src: "/assets/pottery-workshop-moodboard.jpg",
 		alt: "Moodboard for a pottery workshop with earthy tones",
-		link: "/projects/pottery-studio",
 	},
 	{
 		src: "/assets/archiving-history-collage.jpg",
 		alt: "Collage of historical archiving documents and photos",
-		link: "/projects/archiving-project",
 	},
 	{
 		src: "/assets/photography-education-magazine.jpg",
 		alt: "Open magazine layout featuring photography education",
-		link: "/projects/education-magazine",
 	},
 	{
 		src: "/assets/solar-energy-dashboard-ui.jpeg",
 		alt: "Clean solar energy monitoring dashboard UI",
-		link: "/projects/solar-energy",
 	},
 	{
 		src: "/assets/lagos-street-vibe.jpg",
 		alt: "Vibrant street scene from Lagos with local life",
-		link: "/projects/lagos-exploration",
 	},
 	{
 		src: "/assets/red-macrame-bag.jpg",
 		alt: "Close-up of a handcrafted red macrame bag",
-		link: "/projects/macrame-handicraft",
 	},
 	{
 		src: "/assets/street-fashion-orange.jpg",
 		alt: "Modern street fashion photography in bright orange",
-		link: "/projects/fashion-editorial",
 	},
 	{
 		src: "/assets/caribou-coffee-branding.jpg",
 		alt: "Coffee packaging and brand materials",
-		link: "/projects/coffee-branding",
 	},
 	{
 		src: "/assets/cultural-procession-costumes.jpg",
 		alt: "Traditional costumes at a cultural procession",
-		link: "/projects/cultural-identity",
 	},
 	{
 		src: "/assets/minimal-app-ui-showcase.jpg",
 		alt: "Showcase of a minimalist app user interface",
-		link: "/projects/app-showcase",
 	},
 	
 	{
 		src: "/assets/aesthetic-collage-moodboard.jpg",
 		alt: "Curated aesthetic moodboard with various textures",
-		link: "/projects/aesthetic-direction",
 	},
 	{
 		src: "/assets/digital-designer-portfolio-ui.jpg",
 		alt: "Clean portfolio UI for a digital designer",
-		link: "/projects/portfolio-design",
 	},
 	{
 		src: "/assets/mighty-killers-hoodie-mockup.jpg",
 		alt: "Printed streetwear hoodie mockup",
-		link: "/projects/streetwear-branding",
 	},
 ];
 
@@ -121,6 +112,19 @@ export const getHeroImages = (count: number = HERO_IMAGE_LIMIT): HeroImage[] =>
 	deterministicShuffle(heroImagePool, HERO_IMAGE_SEED).slice(0, count);
 
 export const projectsData: Project[] = [
+	{
+		id: "ordio",
+		accentColor: "accent-1",
+		title: "Ordio",
+		subtitle: "Podcasts and voice notes into captioned clips",
+		info: "An AI tool that finds the clips worth posting",
+		description:
+			"Ordio turns podcasts and voice recordings into short captioned clips. It transcribes the episode, finds the moments that stand on their own, and hands them back ready to post.",
+		tags: ["Product", "AI", "Audio"],
+		imageSrc: "/assets/ordio/ordio-cover.jpg",
+		imageAlt: "Audio waveform with one highlighted moment and a caption under it",
+		href: "/projects/ordio",
+	},
 	// Sample projects: placeholders until real case studies are added. Names are
 	// generic on purpose so none of them reads as real client work.
 	{
@@ -128,6 +132,7 @@ export const projectsData: Project[] = [
 		accentColor: "accent-1",
 		title: "Coffee Roaster Identity",
 		subtitle: "Sample project",
+		sample: true,
 		info: "Packaging and identity for a small-batch roaster",
 		description:
 			"A placeholder for a brand case study: logo, packaging and a colour system built around the brewing ritual.",
@@ -141,6 +146,7 @@ export const projectsData: Project[] = [
 		accentColor: "accent-2",
 		title: "Solar Energy Dashboard",
 		subtitle: "Sample project",
+		sample: true,
 		info: "Turning solar output data into a readable dashboard",
 		description:
 			"A placeholder for a product case study: charts and status views that make energy data quick to scan.",
@@ -154,6 +160,7 @@ export const projectsData: Project[] = [
 		accentColor: "accent-3",
 		title: "Streetwear Label",
 		subtitle: "Sample project",
+		sample: true,
 		info: "Visual direction for an independent clothing label",
 		description:
 			"A placeholder for a graphic design case study: merch, type and imagery for a community-led label.",
@@ -167,6 +174,7 @@ export const projectsData: Project[] = [
 		accentColor: "accent-4",
 		title: "Design Education Magazine",
 		subtitle: "Sample project",
+		sample: true,
 		info: "An editorial layout about learning to see",
 		description:
 			"A placeholder for an editorial case study: a quiet grid that lets photography carry the pages.",
@@ -180,6 +188,7 @@ export const projectsData: Project[] = [
 		accentColor: "accent-1",
 		title: "Skincare Social Content",
 		subtitle: "Sample project",
+		sample: true,
 		info: "Mobile-first content for a natural skincare brand",
 		description:
 			"A placeholder for a content case study: short, unscripted posts designed for the phone screen.",
@@ -193,6 +202,7 @@ export const projectsData: Project[] = [
 		accentColor: "accent-2",
 		title: "Lagos Living",
 		subtitle: "Sample project",
+		sample: true,
 		info: "A photo essay about the city's daily rhythm",
 		description:
 			"A placeholder for a storytelling case study: street photography and texture from Lagos, Nigeria, as an interactive essay.",
@@ -206,6 +216,7 @@ export const projectsData: Project[] = [
 		accentColor: "accent-3",
 		title: "Heritage Archive",
 		subtitle: "Sample project",
+		sample: true,
 		info: "An identity system for a digital archive",
 		description:
 			"A placeholder for an identity case study: a modular system for organising historical documents online.",
@@ -219,6 +230,7 @@ export const projectsData: Project[] = [
 		accentColor: "accent-4",
 		title: "Arts Festival Identity",
 		subtitle: "Sample project",
+		sample: true,
 		info: "A geometric identity for a regional arts festival",
 		description:
 			"A placeholder for a branding case study: a visual language built from local architectural patterns.",
@@ -232,6 +244,7 @@ export const projectsData: Project[] = [
 		accentColor: "accent-1",
 		title: "Studio Planner",
 		subtitle: "Sample project",
+		sample: true,
 		info: "A project tool for small creative teams",
 		description:
 			"A placeholder for a product case study: planning, status and handoff in one calm interface.",
@@ -245,6 +258,7 @@ export const projectsData: Project[] = [
 		accentColor: "accent-2",
 		title: "Layout Editor",
 		subtitle: "Sample project",
+		sample: true,
 		info: "A fast editor for precise layouts",
 		description:
 			"A placeholder for a product case study: fine control over layout without slowing the browser down.",
@@ -255,8 +269,15 @@ export const projectsData: Project[] = [
 	},
 ];
 
+/** Real work only. Sample projects stay in projectsData but are never shown. */
+export const publishedProjects: Project[] = projectsData.filter(
+	(project) => !project.sample
+);
+
 export const projectTags = [
 	"Show all",
+	"AI",
+	"Audio",
 	"Branding",
 	"Graphic Design",
 	"Editorial",

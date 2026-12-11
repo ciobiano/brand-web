@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import Badge from "../../primitives/Badge";
 import { Project } from "@/data/types";
 
@@ -16,7 +17,8 @@ const accentBg = {
 };
 
 export default function Card({ project }: CardProps) {
-	const { id, accentColor = "accent-1", info, title, description, imageSrc, imageAlt, tags } = project;
+	const { id, accentColor = "accent-1", title, imageSrc, imageAlt, tags, href } = project;
+	const hasPage = Boolean(href) && href !== "#";
 
 	// Below 1024px the card is only as tall as its content (title + circle): a 5:7
 	// card, capped at 85% of the screen. From 1024px it is 85% of the screen with
@@ -71,6 +73,15 @@ export default function Card({ project }: CardProps) {
 						</span>
 					</a>
 				</div>  */}
+
+				{hasPage && (
+					// Whole card is the link; the title stays the accessible name.
+					<Link
+						href={href}
+						aria-label={`${title} case study`}
+						className="absolute inset-0 z-20 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-kainé-black"
+					/>
+				)}
 
 				<div className="absolute inset-0 bg-kainé-black opacity-0 will-change-opacity pointer-events-none z-30" />
 			</div>

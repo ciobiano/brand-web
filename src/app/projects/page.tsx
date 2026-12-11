@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
 
-import { projectTags, projectsData, ProjectTag } from "@/data";
+import { projectTags, publishedProjects as projectsData, ProjectTag } from "@/data";
 import ProjectCard from "./_components/cards";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -73,10 +73,12 @@ export default function ProjectsPage() {
 						data-body-text
 						className="max-w-prose text-lg lg:text-2xl text-kainé-ink-muted lg:col-start-2 lg:max-w-2xl lg:justify-self-start"
 					>
-						Work I’ve designed and built. These are sample projects for now, while I put together the full case studies.
+						Things I’ve designed and built. More case studies are on the way.
 					</p>
 				</section>
 
+				{/* Filters only help once there's more than one kind of project. */}
+				{tagsToRender.length > 2 && projectsData.length > 1 && (
 				<section data-projects-filters className="max-w-5xl">
 					<div className="text-2xl text-kainé-ink-subtle">
 						Filter
@@ -96,6 +98,7 @@ export default function ProjectsPage() {
 						))}
 					</div>
 				</section>
+				)}
 
 				<section
 					data-projects-cards
