@@ -23,12 +23,6 @@ const gutter = "px-4 sm:px-5 lg:px-6 xl:px-8";
 const ink2 = "text-sharpener-ink/75";
 const ink3 = "text-sharpener-ink/70";
 
-// The app's canvas dots, as a background.
-const dots =
-	"bg-[radial-gradient(circle,theme(colors.sharpener.dots)_1.5px,transparent_2px)] [background-size:24px_24px]";
-const dotsOnBlue =
-	"bg-[radial-gradient(circle,rgba(255,255,255,0.18)_1.5px,transparent_2px)] [background-size:24px_24px]";
-
 const focus =
 	"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sharpener-blue focus-visible:ring-offset-2 focus-visible:ring-offset-sharpener-paper";
 
@@ -64,7 +58,7 @@ export default function SharpenerCaseStudy() {
 
 	return (
 		<main
-			className={`-mt-16 flex min-h-dvh flex-col bg-sharpener-paper text-sharpener-ink ${dots}`}
+			className={`-mt-16 flex min-h-dvh flex-col bg-sharpener-paper text-sharpener-ink`}
 			data-page-ground="sharpener"
 		>
 			<div
@@ -131,7 +125,7 @@ export default function SharpenerCaseStudy() {
 
 				{/* Demo: a real recording, on a blue stage with the pink guide. */}
 				<section data-case-cover aria-label="Demo recording">
-					<div className={`relative overflow-hidden rounded-3xl bg-sharpener-blue p-3 sm:p-6 md:p-10 lg:p-14 ${dotsOnBlue}`}>
+					<div className={`relative overflow-hidden rounded-3xl bg-sharpener-blue p-3 sm:p-6 md:p-10 lg:p-14`}>
 						<span
 							aria-hidden
 							className="pointer-events-none absolute -top-10 left-[62%] h-[140%] w-1 origin-top rotate-[20.56deg] bg-sharpener-pink"
@@ -212,7 +206,7 @@ export default function SharpenerCaseStudy() {
 						{cs.stats.map((stat) => (
 							<div
 								key={stat.label}
-								className={`flex flex-col-reverse gap-3 rounded-2xl bg-sharpener-blue p-6 text-white ${dotsOnBlue}`}
+								className={`flex flex-col-reverse gap-3 rounded-2xl bg-sharpener-blue p-6 text-white`}
 							>
 								<dt className="text-lg text-white/80">{stat.label}</dt>
 								<dd className="text-5xl md:text-6xl font-medium leading-none tracking-tight">
