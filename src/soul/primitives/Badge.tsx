@@ -58,6 +58,8 @@ export default function Badge({
 			<button
 				type="button"
 				onClick={onClick}
+				// Filter chips are toggles: say whether each one is on.
+				aria-pressed={isFilter ? active : undefined}
 				className={cn(
 					baseClasses,
 					"focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kainé-black"

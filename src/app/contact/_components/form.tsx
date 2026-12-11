@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import Badge from "@/soul/primitives/Badge";
 import Button from "@/soul/primitives/Button";
 import { companyInfo, contactFormOptions } from "@/data";
@@ -9,6 +9,27 @@ const DEFAULT_BUDGET = 15000;
 const MIN_BUDGET = 0;
 const MAX_BUDGET = 100000;
 const BUDGET_STEP = 500;
+
+type FieldName = "name" | "email";
+type Errors = Partial<Record<FieldName, string>>;
+
+/**
+ * Hand-off states. "idle": nothing sent yet. "handedOff": the mailto link has
+ * fired; we can't know if an email app opened, so the panel says what should
+ * have happened and offers a copy fallback. "copied" / "copyFailed" are the
+ * fallback's own results.
+ */
+type SendState = "idle" | "handedOff" | "copied" | "copyFailed";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validate(name: string, email: string): Errors {
+  const errors: Errors = {};
+  if (!name) errors.name = "Add your name so I know who's writing.";
+  if (!email) errors.email = "Add your email so I can reply.";
+  else if (!EMAIL_PATTERN.test(email)) errors.email = "That email looks incomplete. Check the @ and the domain.";
+  return errors;
+}
 
 /**
  * Project inquiry. There is no backend: sending opens the visitor's email app
@@ -20,12 +41,37 @@ export function InquiryForm() {
   const [startMonth, setStartMonth] = useState("");
   const [endMonth, setEndMonth] = useState("");
   const [budget, setBudget] = useState(DEFAULT_BUDGET);
+  const [errors, setErrors] = useState<Errors>({});
+  const [sendState, setSendState] = useState<SendState>("idle");
+  const [message, setMessage] = useState({ subject: "", body: "" });
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Once a field has an error, re-check it as the visitor types so the
+  // message clears the moment it's fixed (never shown before the first send).
+  const recheck = (field: FieldName) => {
+    if (!errors[field] || !formRef.current) return;
+    const data = new FormData(formRef.current);
+    const next = validate(String(data.get("name") ?? "").trim(), String(data.get("email") ?? "").trim());
+    setErrors((prev) => ({ ...prev, [field]: next[field] }));
+  };
+
+  const copyMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(`${message.subject}\n\n${message.body}`);
+      setSendState("copied");
+    } catch {
+      setSendState("copyFailed");
+    }
+  };
 
   const toggle = (label: string) =>
     setSelected((prev) => (prev.includes(label) ? prev.filter((x) => x !== label) : [...prev, label]));
 
   const inputBase =
     "w-full min-h-12 rounded-2xl border border-kainé-black bg-white px-4 py-2 text-base text-kainé-black";
+
+  const errorRing = "border-red-700 ring-1 ring-red-700";
+  const errorText = "text-sm text-red-700";
 
   // iOS Safari gives month inputs their own fixed width and centres the value, so
   // they spilled past the other fields. Without the native appearance they fill
@@ -38,6 +84,15 @@ export function InquiryForm() {
     const data = new FormData(event.currentTarget);
     const field = (name: string) => String(data.get(name) ?? "").trim();
     const name = field("name");
+
+    const found = validate(name, field("email"));
+    setErrors(found);
+    const firstInvalid = (["name", "email"] as const).find((key) => found[key]);
+    if (firstInvalid) {
+      event.currentTarget.querySelector<HTMLInputElement>(`#${firstInvalid}`)?.focus();
+      setSendState("idle");
+      return;
+    }
 
     const lines = [
       `Name: ${name}`,
@@ -53,13 +108,16 @@ export function InquiryForm() {
     ].filter((line): line is string => line !== false && line !== "");
 
     const subject = `Project inquiry from ${name}`;
+    const body = lines.join("\n");
+    setMessage({ subject, body });
+    setSendState("handedOff");
     window.location.href = `mailto:${companyInfo.contact.email}?subject=${encodeURIComponent(
       subject
-    )}&body=${encodeURIComponent(lines.join("\n"))}`;
+    )}&body=${encodeURIComponent(body)}`;
   };
 
   return (
-    <form className="w-full space-y-10 lg:space-y-12" onSubmit={handleSubmit}>
+    <form ref={formRef} noValidate className="w-full space-y-10 lg:space-y-12" onSubmit={handleSubmit}>
       <div className="space-y-6">
         <h3 className="text-2xl md:text-3xl font-medium tracking-tight">What can I help with?</h3>
         <div className="flex flex-wrap gap-3">
@@ -105,13 +163,18 @@ export function InquiryForm() {
             <label htmlFor="start" className="block text-sm text-kainé-black">
               Start
             </label>
-            <input id="start" type="month" value={startMonth} onChange={(e) => setStartMonth(e.target.value)} className={monthInput} />
+            <input id="start" type="month" value={startMonth} onChange={(e) => {
+                const value = e.target.value;
+                setStartMonth(value);
+                // Launch can't come before the start; clear it rather than keep an impossible range.
+                if (value && endMonth && endMonth < value) setEndMonth("");
+              }} className={monthInput} />
           </div>
           <div className="space-y-2">
             <label htmlFor="end" className="block text-sm text-kainé-black">
               Launch
             </label>
-            <input id="end" type="month" value={endMonth} onChange={(e) => setEndMonth(e.target.value)} className={monthInput} />
+            <input id="end" type="month" min={startMonth || undefined} value={endMonth} onChange={(e) => setEndMonth(e.target.value)} className={monthInput} />
           </div>
         </div>
       </div>
@@ -141,11 +204,34 @@ export function InquiryForm() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <label htmlFor="name" className="block text-sm text-kainé-black">Name</label>
-            <input id="name" name="name" required autoComplete="name" className={inputBase} placeholder="Your name" />
+            <input
+              id="name"
+              name="name"
+              required
+              autoComplete="name"
+              className={`${inputBase} ${errors.name ? errorRing : ""}`}
+              placeholder="Your name"
+              aria-invalid={errors.name ? true : undefined}
+              aria-describedby={errors.name ? "name-error" : undefined}
+              onChange={() => recheck("name")}
+            />
+            {errors.name && <p id="name-error" className={errorText}>{errors.name}</p>}
           </div>
           <div className="space-y-2">
             <label htmlFor="email" className="block text-sm text-kainé-black">Email</label>
-            <input id="email" name="email" type="email" required autoComplete="email" className={inputBase} placeholder="you@example.com" />
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              className={`${inputBase} ${errors.email ? errorRing : ""}`}
+              placeholder="you@example.com"
+              aria-invalid={errors.email ? true : undefined}
+              aria-describedby={errors.email ? "email-error" : undefined}
+              onChange={() => recheck("email")}
+            />
+            {errors.email && <p id="email-error" className={errorText}>{errors.email}</p>}
           </div>
           <div className="space-y-2">
             <label htmlFor="company" className="block text-sm text-kainé-black">Company (optional)</label>
@@ -170,6 +256,33 @@ export function InquiryForm() {
           </a>
           .
         </p>
+
+        {/* Polite live region: announces the hand-off without stealing focus. */}
+        <div aria-live="polite" className="max-w-prose">
+          {sendState !== "idle" && (
+            <div className="space-y-3 rounded-2xl border border-kainé-black p-4">
+              <p className="text-base text-kainé-black">
+                Your email app should now be open with your message filled in. Press send there
+                and it comes straight to me.
+              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-kainé-ink-muted">
+                <span>Nothing opened?</span>
+                <button
+                  type="button"
+                  onClick={copyMessage}
+                  className="underline underline-offset-2 text-kainé-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kainé-black"
+                >
+                  {sendState === "copied" ? "Copied" : "Copy your message"}
+                </button>
+                <span>
+                  {sendState === "copyFailed"
+                    ? `Copying didn't work here. Email ${companyInfo.contact.email} directly.`
+                    : `and paste it into an email to ${companyInfo.contact.email}.`}
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </form>
   );
