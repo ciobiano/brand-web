@@ -79,9 +79,8 @@ export const sharpenerCaseStudy: SharpenerCaseStudy = {
 	demoVideoSrc: "/assets/sharpener/sharpener-demo.mp4",
 	demoPoster: "/assets/sharpener/sharpener-demo-poster.jpg",
 	iconSrc: "/assets/sharpener/sharpener-icon.svg",
-	primaryLink: {
-		label: "Download for Mac",
-		href: "https://github.com/ciobiano/sharpener/releases/download/v1.0.0/Sharpener.dmg",
-	},
-	links: [{ label: "Code on GitHub", href: "https://github.com/ciobiano/sharpener" }],
+	// Points at the repo until Sharpener's own site has an address. Then this
+	// becomes { label: "Get Sharpener", href: <site> } and the repo moves to links.
+	primaryLink: { label: "Code on GitHub", href: "https://github.com/ciobiano/sharpener" },
+	links: [],
 };

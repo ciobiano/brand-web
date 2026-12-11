@@ -15,7 +15,7 @@ import Badge from "@/soul/primitives/Badge";
  * portfolio's own type: Athletics and the site's type scale stay.
  * - A light page, like the app's canvas: paper ground, ink type.
  * - Sharpener blue carries the colour: the demo stage, the stats and the one
- *   commit (Download for Mac).
+ *   commit (the Sharpener site, or the repo until it exists).
  * - Pink only marks a cut or a guide: the guide line on the demo stage.
  */
 
@@ -90,6 +90,8 @@ export default function SharpenerCaseStudy() {
 							<div className="flex flex-wrap items-center gap-4">
 								<a
 									href={cs.primaryLink.href}
+									target="_blank"
+									rel="noreferrer"
 									className={`inline-flex min-h-11 items-center rounded-full bg-sharpener-blue px-5 py-2.5 text-base text-white transition-transform duration-[90ms] active:scale-[0.97] ${focus}`}
 								>
 									{cs.primaryLink.label}
