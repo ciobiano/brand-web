@@ -10,17 +10,18 @@ interface CardProps {
 }
 
 const accentBg = {
-	// The site's brand colour (kainé-highlight), kept for featured work.
-	brand: "bg-kainé-highlight",
-	"accent-1": "bg-case-coral",
-	"accent-2": "bg-case-blush",
-	"accent-3": "bg-case-butter",
-	"accent-4": "bg-case-teal",
+	// Ordio's own ground: its ink, with paper type (ordio-v1 DESIGN.md).
+	ordio: "bg-ordio-ink text-ordio-paper",
+	"accent-1": "bg-case-coral text-kainé-black",
+	"accent-2": "bg-case-blush text-kainé-black",
+	"accent-3": "bg-case-butter text-kainé-black",
+	"accent-4": "bg-case-teal text-kainé-black",
 };
 
 export default function Card({ project }: CardProps) {
 	const { id, accentColor = "accent-1", title, imageSrc, imageAlt, tags, href } = project;
 	const hasPage = Boolean(href) && href !== "#";
+	const isDark = accentColor === "ordio";
 
 	// Below 1024px the card is only as tall as its content (title + circle): a 5:7
 	// card, capped at 85% of the screen. From 1024px it is 85% of the screen with
@@ -28,7 +29,7 @@ export default function Card({ project }: CardProps) {
 	return (
 		<div className="card w-full lg:h-[85svh] px-4 sm:px-5 lg:px-6 xl:px-8" id={id}>
 			<div
-				className={`relative w-full rounded-2xl aspect-[5/7] max-h-[85svh] lg:aspect-auto lg:h-full lg:max-h-none overflow-hidden [will-change:transform,opacity] text-kainé-black ${accentBg[accentColor]}`}
+				className={`relative w-full rounded-2xl aspect-[5/7] max-h-[85svh] lg:aspect-auto lg:h-full lg:max-h-none overflow-hidden [will-change:transform,opacity] ${accentBg[accentColor]}`}
 				data-cursor="casestudy"
 				data-cursor-text="CASE STUDY"
 			>
@@ -53,7 +54,12 @@ export default function Card({ project }: CardProps) {
 					</h3>
 					<div className="flex flex-wrap gap-2">
 						{tags.map((tag, i) => (
-							<Badge key={i} variant="outline" size="sm">
+							<Badge
+								key={i}
+								variant="outline"
+								size="sm"
+								className={isDark ? "!border-ordio-paper/40 !text-ordio-paper" : undefined}
+							>
 								{tag}
 							</Badge>
 						))}
@@ -81,7 +87,7 @@ export default function Card({ project }: CardProps) {
 					<Link
 						href={href}
 						aria-label={`${title} case study`}
-						className="absolute inset-0 z-20 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-kainé-black"
+						className="absolute inset-0 z-20 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-current"
 					/>
 				)}
 

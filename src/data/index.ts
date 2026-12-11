@@ -22,7 +22,7 @@ const HERO_IMAGE_LIMIT = 15;
 const heroImagePool: readonly HeroImage[] = [
 	{
 		src: "/assets/ordio/ordio-cover.jpg",
-		alt: "Ordio: an audio waveform with one highlighted moment and a caption",
+		alt: "Ordio: an audio waveform with one chosen clip highlighted and a caption",
 		link: "/projects/ordio",
 	},
 	{
@@ -114,15 +114,15 @@ export const getHeroImages = (count: number = HERO_IMAGE_LIMIT): HeroImage[] =>
 export const projectsData: Project[] = [
 	{
 		id: "ordio",
-		accentColor: "brand",
+		accentColor: "ordio",
 		title: "Ordio",
-		subtitle: "Podcasts and voice notes into captioned clips",
-		info: "An AI tool that finds the clips worth posting",
+		subtitle: "Recordings into captioned videos",
+		info: "Captions timed word by word, and an AI Clip Finder for long episodes",
 		description:
-			"Ordio turns podcasts and voice recordings into short captioned clips. It transcribes the episode, finds the moments that stand on their own, and hands them back ready to post.",
+			"Ordio turns voice recordings and podcast episodes into captioned videos timed word by word. For long episodes, it finds the moments worth posting.",
 		tags: ["Product", "AI", "Audio"],
 		imageSrc: "/assets/ordio/ordio-cover.jpg",
-		imageAlt: "Audio waveform with one highlighted moment and a caption under it",
+		imageAlt: "Audio waveform with one chosen clip highlighted and a caption under it",
 		href: "/projects/ordio",
 	},
 	// Sample projects: placeholders until real case studies are added. Names are

@@ -55,11 +55,11 @@ const Footer = () => {
 			// z-30: above the pinned panels of the page, which can run past its end.
 			// The first 24px are white (under the white strip): a black edge there shows
 			// as a hairline against the page at fractional pixel positions.
-			className="relative z-30 -mt-px flex min-h-[60svh] flex-col overflow-hidden bg-[linear-gradient(#ffffff_24px,#101114_24px)] text-white"
+			className="relative z-30 -mt-px flex min-h-[60svh] flex-col overflow-hidden bg-[linear-gradient(var(--page-ground,#ffffff)_24px,#101114_24px)] text-white"
 			data-cursor-invert
 		>
 			{/* The page's rounded bottom edge. Above the contents, so they emerge from under it. */}
-			<div aria-hidden data-nav-light className="relative z-10 h-12 shrink-0 rounded-b-xl bg-kainé-white md:h-16" />
+			<div aria-hidden data-nav-light className="relative z-10 h-12 shrink-0 rounded-b-xl bg-[var(--page-ground,#ffffff)] md:h-16" />
 
 			<div
 				ref={footerContainer}
