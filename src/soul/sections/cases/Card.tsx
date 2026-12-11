@@ -12,6 +12,8 @@ interface CardProps {
 const accentBg = {
 	// Ordio's own ground: its ink, with paper type (ordio-v1 DESIGN.md).
 	ordio: "bg-ordio-ink text-ordio-paper",
+	// Sharpener's own blue, with white type (Sharpener brand rules).
+	sharpener: "bg-sharpener-blue text-white",
 	"accent-1": "bg-case-coral text-kainé-black",
 	"accent-2": "bg-case-blush text-kainé-black",
 	"accent-3": "bg-case-butter text-kainé-black",
@@ -21,7 +23,7 @@ const accentBg = {
 export default function Card({ project }: CardProps) {
 	const { id, accentColor = "accent-1", title, imageSrc, imageAlt, tags, href } = project;
 	const hasPage = Boolean(href) && href !== "#";
-	const isDark = accentColor === "ordio";
+	const isDark = accentColor === "ordio" || accentColor === "sharpener";
 
 	// Below 1024px the card is only as tall as its content (title + circle): a 5:7
 	// card, capped at 85% of the screen. From 1024px it is 85% of the screen with

@@ -18,7 +18,7 @@ import {
 } from "./types";
 
 const HERO_IMAGE_SEED = 42;
-const HERO_IMAGE_LIMIT = 15;
+const HERO_IMAGE_LIMIT = 16;
 
 const heroImagePool: readonly HeroImage[] = [
 	{
@@ -26,6 +26,12 @@ const heroImagePool: readonly HeroImage[] = [
 		src: "/assets/ordio/ordio-hero.png",
 		alt: "Ordio: an audio waveform with one chosen clip highlighted and a caption",
 		link: "/projects/ordio",
+	},
+	{
+		// 3840×2880, content kept inside the centre square so phone (square) cards don't crop it.
+		src: "/assets/sharpener/sharpener-cover.png",
+		alt: "Sharpener: the app icon over a canvas with a hand-drawn wireframe",
+		link: "/projects/sharpener",
 	},
 	{
 		src: "/assets/tote-bag-mockup.jpg",
@@ -126,6 +132,19 @@ export const projectsData: Project[] = [
 		imageSrc: "/assets/ordio/ordio-cover.png",
 		imageAlt: "Audio waveform with one chosen clip highlighted and a caption under it",
 		href: "/projects/ordio",
+	},
+	{
+		id: "sharpener",
+		accentColor: "sharpener",
+		title: "Sharpener",
+		subtitle: "A design and whiteboard app for Mac",
+		info: "Flows, notes and editable screens on one canvas",
+		description:
+			"A free, native Mac app for design and whiteboarding. Rust, wgpu and egui. Projects save as plain folders. Version 1.0.0 shipped Dec 2026.",
+		tags: ["Product", "Design tool", "Rust"],
+		imageSrc: "/assets/sharpener/sharpener-cover.png",
+		imageAlt: "The Sharpener icon over the app's window, with a hand-drawn wireframe on the canvas, on Sharpener blue",
+		href: "/projects/sharpener",
 	},
 	// Sample projects: placeholders until real case studies are added. Names are
 	// generic on purpose so none of them reads as real client work.
@@ -279,6 +298,8 @@ export const publishedProjects: Project[] = projectsData.filter(
 export const projectTags = [
 	"Show all",
 	"AI",
+	"Design tool",
+	"Rust",
 	"Audio",
 	"Branding",
 	"Graphic Design",

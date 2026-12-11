@@ -47,6 +47,9 @@
 html:has(main[data-page-ground="ordio"]) {
   --page-ground: #0a0b0a;
 }
+html:has(main[data-page-ground="sharpener"]) {
+  --page-ground: #fafafa;
+}
 
 /* ScrollSmoother Layout Fixes */
 
