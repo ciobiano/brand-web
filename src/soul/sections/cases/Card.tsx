@@ -10,6 +10,8 @@ interface CardProps {
 }
 
 const accentBg = {
+	// The site's brand colour (kainé-highlight), kept for featured work.
+	brand: "bg-kainé-highlight",
 	"accent-1": "bg-case-coral",
 	"accent-2": "bg-case-blush",
 	"accent-3": "bg-case-butter",

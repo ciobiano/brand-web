@@ -15,7 +15,8 @@ const gutter = "px-4 sm:px-5 lg:px-6 xl:px-8";
 function SectionLabel({ children }: { children: string }) {
 	return (
 		<div className="lg:col-span-1">
-			<Badge variant="outline" size="sm">
+			<Badge variant="outline" size="sm" className="gap-2 inline-flex items-center">
+				<span aria-hidden className="size-2 rounded-full bg-kainé-highlight" />
 				{children}
 			</Badge>
 		</div>
@@ -86,7 +87,7 @@ export default function OrdioCaseStudy() {
 										quality={90}
 									/>
 								)}
-								<span className="absolute bottom-4 left-4 rounded-full bg-white/10 px-3 py-1 text-sm text-white backdrop-blur">
+								<span className="absolute bottom-4 left-4 rounded-full bg-kainé-highlight px-3 py-1 text-sm text-kainé-black">
 									Demo clip coming soon
 								</span>
 							</>
@@ -110,7 +111,8 @@ export default function OrdioCaseStudy() {
 					<ol className="flex max-w-2xl flex-col divide-y divide-kainé-line border-y border-kainé-line">
 						{cs.steps.map((step, i) => (
 							<li key={step.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 py-6">
-								<span className="text-lg text-kainé-ink-subtle tabular-nums">
+								<span className="flex h-8 items-center gap-2 self-start text-lg text-kainé-ink-subtle tabular-nums">
+									<span aria-hidden className="size-1.5 rounded-full bg-kainé-highlight" />
 									{String(i + 1).padStart(2, "0")}
 								</span>
 								<div className="flex flex-col gap-2">

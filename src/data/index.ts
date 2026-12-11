@@ -114,7 +114,7 @@ export const getHeroImages = (count: number = HERO_IMAGE_LIMIT): HeroImage[] =>
 export const projectsData: Project[] = [
 	{
 		id: "ordio",
-		accentColor: "accent-1",
+		accentColor: "brand",
 		title: "Ordio",
 		subtitle: "Podcasts and voice notes into captioned clips",
 		info: "An AI tool that finds the clips worth posting",

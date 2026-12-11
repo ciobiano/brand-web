@@ -45,7 +45,7 @@ export type ProjectTag =
 	| "AI"
 	| "Audio";
 
-export type CaseCardAccent = "accent-1" | "accent-2" | "accent-3" | "accent-4";
+export type CaseCardAccent = "brand" | "accent-1" | "accent-2" | "accent-3" | "accent-4";
 
 export interface Project {
 	id: string;
