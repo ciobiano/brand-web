@@ -1,10 +1,13 @@
 "use client";
 
+import type { RefObject } from "react";
 import Logo from "./Logo";
 import Button from "../../primitives/Button";
 
 interface NavigationBarProps {
 	isOpen: boolean;
+	/** The menu toggle; focus returns here when Escape closes the menu. */
+	toggleRef?: RefObject<HTMLButtonElement>;
 	/** The section behind the bar is dark, so the bar turns white. */
 	overDark: boolean;
 	toggleMenu: () => void;
@@ -14,7 +17,7 @@ interface NavigationBarProps {
 	}>;
 }
 
-export default function NavigationBar({ isOpen, overDark, toggleMenu, navItems }: NavigationBarProps) {
+export default function NavigationBar({ isOpen, overDark, toggleMenu, navItems, toggleRef }: NavigationBarProps) {
 	return (
 		<div
 			className="relative z-50 mx-auto w-full px-4 sm:px-5 lg:px-6 xl:px-8"
@@ -44,15 +47,16 @@ export default function NavigationBar({ isOpen, overDark, toggleMenu, navItems }
 				<div className="flex flex-1 justify-end pointer-events-auto">
 					<div className="flex-shrink-0">
 						<button
+							ref={toggleRef}
 							type="button"
 							onClick={toggleMenu}
 							className={`${isOpen || overDark ? "bg-kainé-white text-kainé-black" : "bg-kainé-black text-kainé-white"} inline-flex items-center justify-center p-3 rounded-full transition-[transform,background-color,color] duration-[250ms] ease-out motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:scale-105 active:scale-[0.97] z-50 relative`}
-							aria-controls="mobile-menu"
+							aria-controls="site-menu"
 							aria-expanded={isOpen}
 						>
-							<span className="sr-only">Open main menu</span>
+							<span className="sr-only">{isOpen ? "Close menu" : "Open menu"}</span>
 							{isOpen ? (
-								<svg className="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+								<svg className="block h-6 w-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 									<path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
 								</svg>
 							) : (

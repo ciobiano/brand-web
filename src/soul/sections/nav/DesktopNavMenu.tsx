@@ -32,7 +32,7 @@ export default function DesktopNavMenu({ navItems }: DesktopNavMenuProps) {
 									<div className="relative w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden flex-shrink-0 transition-transform duration-[250ms] ease-out motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-110">
 										<Image
 											src={item.image}
-											alt={item.name}
+											alt=""
 											fill
 											className="object-cover"
 										/>
@@ -47,7 +47,7 @@ export default function DesktopNavMenu({ navItems }: DesktopNavMenuProps) {
 									<div className="relative w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden flex-shrink-0 transition-transform duration-[250ms] ease-out motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-110">
 										<Image
 											src={item.image}
-											alt={item.name}
+											alt=""
 											fill
 											className="object-cover"
 										/>
