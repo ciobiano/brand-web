@@ -90,14 +90,12 @@ export default function AgencyExpertise() {
 					<div className="w-full py-12">
 						<div className="flex w-full flex-col gap-6 md:gap-8 md:ml-auto md:w-1/2">
 							<h2 className="text-2xl sm:text-3xl lg:text-4xl tracking-tight">
-								Have something in mind?
+								Need design and code from the same person?
 							</h2>
 
 							<div className="max-w-lg">
 								<p className="text-base md:text-lg leading-relaxed font-normal">
-									Whether it&apos;s a full product or one tricky interaction,
-									tell me what you&apos;re working on and I&apos;ll tell you how
-									I can help.
+									Email is fastest. Hiring? Same address — I&apos;ll send the CV.
 								</p>
 							</div>
 						</div>

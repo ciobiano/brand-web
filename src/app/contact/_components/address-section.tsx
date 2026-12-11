@@ -23,7 +23,6 @@ export function AddressSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const addressRef = useRef<HTMLParagraphElement>(null);
-  const addressDescRef = useRef<HTMLParagraphElement>(null);
   const contactIntroRef = useRef<HTMLParagraphElement>(null);
   const contactDetailsRef = useRef<HTMLParagraphElement>(null);
   const isPageReady = usePageAnimationReady();
@@ -31,11 +30,6 @@ export function AddressSection() {
   useHeadingCharAnimation(headingRef, isPageReady);
 
   useTextReveal(addressRef, {
-    isReady: isPageReady,
-    animateOnScroll: true,
-  });
-
-  useTextReveal(addressDescRef, {
     isReady: isPageReady,
     animateOnScroll: true,
   });
@@ -132,6 +126,29 @@ export function AddressSection() {
     { scope: containerRef }
   );
 
+  const hasLocation = Boolean(companyInfo.address.full);
+
+  const contactBlock = (
+    <div className="flex flex-col items-start gap-6 md:gap-8 w-full">
+      <span>
+        <Badge
+          variant="outline"
+          size="sm"
+          className="text-kainé-white border-kainé-white"
+        >
+          Email
+        </Badge>
+      </span>
+      <p ref={contactDetailsRef} data-body-text className="text-2xl md:text-3xl tracking-tight flex flex-col gap-4 break-words">
+        <a href={`mailto:${companyInfo.contact.email}`} className="hover:text-kainé-highlight">{companyInfo.contact.email}</a>
+        <a href={`tel:${companyInfo.contact.phone.replace(/\s/g, "")}`} className="hover:text-kainé-highlight">{companyInfo.contact.phone}</a>
+      </p>
+      <p ref={contactIntroRef} data-body-text className="max-w-prose text-lg text-white/80">
+        Recruiters use the same address.
+      </p>
+    </div>
+  );
+
   return (
     <div ref={containerRef} data-cursor-invert>
       <section className="flex flex-col text-kainé-white bg-kainé-black -mt-16 pt-16">
@@ -141,45 +158,31 @@ export function AddressSection() {
 
         <div className="vertical-section mx-auto flex w-full flex-col lg:flex-row px-4 sm:px-5 lg:px-6 xl:px-8">
           <div className="address-column w-full lg:max-w-md lg:self-start flex flex-col items-start gap-6 py-8 md:py-12">
-            <span>
-              <Badge
-                variant="outline"
-                size="sm"
-                className="text-kainé-white border-kainé-white"
-              >
-                Location
-              </Badge>
-            </span>
-            <p ref={addressRef} data-body-text className="text-2xl md:text-3xl font-medium leading-tight tracking-tight">
-              Lagos, Nigeria
-            </p>
-            <p ref={addressDescRef} data-body-text className="max-w-prose text-lg text-white/80">
-              I work from Lagos with clients anywhere. Most projects run
-              remotely, with calls when they help.
-            </p>
-          </div>
-
-          <div className="w-full min-w-0 flex flex-col large-child">
-            <div className="w-full flex flex-col items-center py-8 md:py-12 lg:pl-6 gap-8 md:gap-12">
-              <div className="flex flex-col items-start gap-6 md:gap-8 w-full max-w-md">
+            {hasLocation ? (
+              <>
                 <span>
                   <Badge
                     variant="outline"
                     size="sm"
                     className="text-kainé-white border-kainé-white"
                   >
-                    Contact
+                    Location
                   </Badge>
                 </span>
-                <p ref={contactIntroRef} data-body-text className="text-2xl md:text-3xl leading-tight tracking-tight">
-                  Got a project in mind? The fastest way to reach me is email.
+                <p ref={addressRef} data-body-text className="text-2xl md:text-3xl font-medium leading-tight tracking-tight">
+                  {companyInfo.address.full}
                 </p>
-                <p ref={contactDetailsRef} data-body-text className="text-2xl md:text-3xl tracking-tight flex flex-col gap-4 break-words">
-                  <a href={`mailto:${companyInfo.contact.email}`} className="hover:text-kainé-highlight">{companyInfo.contact.email}</a>
-                  <a href={`tel:${companyInfo.contact.phone.replace(/\s/g, "")}`} className="hover:text-kainé-highlight">{companyInfo.contact.phone}</a>
-                </p>
-              </div>
+              </>
+            ) : (
+              contactBlock
+            )}
+          </div>
 
+          <div className="w-full min-w-0 flex flex-col large-child">
+            <div className="w-full flex flex-col items-center py-8 md:py-12 lg:pl-6 gap-8 md:gap-12">
+              {hasLocation && <div className="w-full max-w-md">{contactBlock}</div>}
+
+              {hasLocation && (
               <div className={VISUAL_BLOCK_CLASS} >
                 {mapboxToken ? (
                   <Map
@@ -225,6 +228,7 @@ export function AddressSection() {
                   </div>
                 )}
               </div>
+              )}
 
               <div className={`${VISUAL_BLOCK_CLASS} relative`}>
                 <Image

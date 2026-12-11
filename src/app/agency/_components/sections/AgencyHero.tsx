@@ -143,16 +143,20 @@ export default function AgencyHero() {
 					data-body-text
 					className="text-lead font-normal max-w-4xl text-kainé-black text-center text-balance lg:text-left"
 				>
-					I&apos;m Ralph Obiano, a design engineer in Lagos, Nigeria. I design interfaces and I
-					build them too, so the small details that make them feel right actually make it
-					to the screen.
+					I&apos;m a design engineer. I design the interface and then write the code for it.
+					Most of my time goes into the products I&apos;m shipping.
 				</p>
 				<p
 					ref={introPara2Ref}
 					data-body-text
 					className="text-xl sm:text-2xl leading-snug text-kainé-black max-w-2xl mx-auto text-center text-balance lg:mr-0 lg:text-left"
 				>
-					Honestly, AI has changed how I work. I use it for the boring parts so I have more time for the parts people feel.
+					I won&apos;t lie, the models do a good job on the boring parts when you feed them a
+					proper design system. They still get things wrong, so I read everything before it ships.
+				</p>
+				<p className="text-base md:text-lg leading-relaxed text-kainé-ink-muted max-w-2xl mx-auto text-center text-balance lg:mr-0 lg:text-left">
+					Frontend at Truce Marketplace (intern to part-time, <span className="whitespace-nowrap">2022–2024</span>). Contract frontend
+					and AI coding at Mercor (Oct 2026). BSc Computer Science, Godfrey Okoye University, 2024.
 				</p>
 			</section>
 
@@ -167,10 +171,10 @@ export default function AgencyHero() {
 						<div className="w-full overflow-hidden whitespace-nowrap">
 							<div data-marquee-track className="inline-flex gap-8 will-change-transform text-kainé-white">
 								<span className="text-[clamp(3rem,14vw,14rem)] md:max-lg:text-[calc(14vw+5px)] font-medium leading-[1.1] tracking-tight">
-									Design. Build. Ship.
+									Design it, then build it
 								</span>
 								<span className="text-[clamp(3rem,14vw,14rem)] md:max-lg:text-[calc(14vw+5px)] font-medium leading-[1.1] tracking-tight">
-									Design. Build. Ship.
+									Design it, then build it
 								</span>
 							</div>
 						</div>
@@ -178,7 +182,7 @@ export default function AgencyHero() {
 							<div className="hidden md:block" />
 							<div className="flex max-w-md flex-col items-start gap-6 md:gap-8">
 								<p ref={bannerParaRef} data-body-text className="text-lg md:text-2xl text-white/80 leading-relaxed text-pretty">
-									These days I&apos;m building Ordio, and I make short videos about the engineering behind it. You get one person who cares how it looks and how it works, so nothing gets lost in a handoff.
+									On Ordio I built an accuracy check against 20 hand-reviewed transcripts. About 6% of longer transcripts were still missing after 700 automated tests passed. I fixed errors in the reference transcripts too.
 								</p>
 								<div>
 									<Button variant="secondary" size="lg" href="/projects">

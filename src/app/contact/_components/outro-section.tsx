@@ -15,7 +15,6 @@ export function OutroSection() {
   const outroRef = useRef<HTMLElement>(null);
   const formIntroRef = useRef<HTMLParagraphElement>(null);
   const emailBriefingRef = useRef<HTMLParagraphElement>(null);
-  const closingRef = useRef<HTMLParagraphElement>(null);
 
   useTextReveal(formIntroRef, {
     isReady: true,
@@ -23,11 +22,6 @@ export function OutroSection() {
   });
 
   useTextReveal(emailBriefingRef, {
-    isReady: true,
-    animateOnScroll: true,
-  });
-
-  useTextReveal(closingRef, {
     isReady: true,
     animateOnScroll: true,
   });
@@ -124,18 +118,13 @@ export function OutroSection() {
               <h2 className="text-4xl md:text-5xl font-medium leading-[1.08] tracking-tight">Hello!</h2>
 
               <p ref={formIntroRef} data-body-text className="max-w-prose text-kainé-ink-muted">
-                A few questions help me understand what you need before we
-                talk. Answer what you can; nothing here is a commitment.
+                <a href={`mailto:${companyInfo.contact.email}`} className="underline">
+                  Email
+                </a>{" "}
+                is the fastest way.
               </p>
               <p ref={emailBriefingRef} data-body-text className="max-w-prose text-kainé-ink-muted">
-                Prefer to write it your own way? Send me an{" "}
-                <a href={`mailto:${companyInfo.contact.email}`} className="underline">
-                email
-                </a>
-                {" "}instead, with as much or as little detail as you like.
-              </p>
-              <p ref={closingRef} data-body-text className="max-w-prose text-kainé-ink-muted">
-                Either way, I’ll get back to you as soon as I can.
+                Hiring for a role? Same email — I’ll send the CV.
               </p>
             </div>
 
