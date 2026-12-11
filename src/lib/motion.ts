@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 
 /**
- * Motion vocabulary for Kainé (see the design system's Motion.md).
+ * Motion vocabulary for the site (see the design system's Motion.md).
  * Every GSAP duration, ease, stagger and entrance offset comes from here.
  * CSS mirrors these values: Tailwind `ease-out`, `ease-in-out`, `ease-overlay`
  * and `ease-soft-overshoot` (tailwind.config.ts), `duration-[150ms]` / `duration-[250ms]`.

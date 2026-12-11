@@ -5,6 +5,7 @@ import { TransitionRouter } from "next-transition-router";
 import { usePageTransition } from "./usePageTransition";
 import { PageAnimationProvider } from "./PageAnimationContext";
 import { useTextReveal } from "@/hooks/useTextReveal";
+import { companyInfo } from "@/data";
 import {
 	TRANSITION_DURATION,
 	TRANSITION_STAGGER,
@@ -45,7 +46,7 @@ function PageTransitionInner({ children }: PropsWithChildren) {
 					ref={leaveTextRef}
 					className="flex items-baseline gap-[0.3em] whitespace-nowrap text-[min(7vw,3rem)] font-normal leading-snug tracking-tight opacity-0"
 				>
-					<span>kainé</span>
+					<span className="lowercase">{companyInfo.shortName}</span>
 					{/* A new element per word, so an earlier word's SplitText can't re-split
 					    (on font load or resize) and put its own text back. */}
 					<span key={wordRevealKey} ref={wordRevealRef} className="inline-block opacity-0">

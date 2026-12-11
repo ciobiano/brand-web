@@ -22,7 +22,8 @@ export default function AnimatedLink({
 	return (
 		<a
 			href={href}
-			rel={external ? "external" : undefined}
+			target={external ? "_blank" : undefined}
+			rel={external ? "external noopener noreferrer" : undefined}
 			className={cn("group hover:transform-none", className)}
 		>
 			{/* Arrow slides in and the label shifts with transforms only (duration-ui, ease-out), pointer devices from md up */}

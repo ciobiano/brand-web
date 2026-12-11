@@ -126,7 +126,7 @@ export default function AgencyHero() {
 						{/* Rests slightly slanted; hover tilts it further. */}
 						<div className="w-full h-[400px] shadow-2xl flex items-center justify-center transform rotate-[4deg] [@media(hover:hover)_and_(pointer:fine)]:hover:rotate-[8deg] transition-transform duration-[250ms] ease-out motion-reduce:transition-none">
 							<Image
-								src="/assets/agency-art.JPG"
+								src="/assets/agency-art.jpg"
 								alt="Hand-printed artwork of a figure framed by leaves"
 								fill
 								className="object-cover w-full h-[400px]"
@@ -143,16 +143,16 @@ export default function AgencyHero() {
 					data-body-text
 					className="text-lead font-normal max-w-4xl text-kainé-black text-center text-balance lg:text-left"
 				>
-					I&apos;m kainé, a design engineer in Lagos, Nigeria. I design interfaces and build
-					them too, so the details that make them feel right make it all the way to the
-					screen.
+					I&apos;m Ralph Obiano, a design engineer in Lagos, Nigeria. I design interfaces and I
+					build them too, so the small details that make them feel right actually make it
+					to the screen.
 				</p>
 				<p
 					ref={introPara2Ref}
 					data-body-text
 					className="text-xl sm:text-2xl leading-snug text-kainé-black max-w-2xl mx-auto text-center text-balance lg:mr-0 lg:text-left"
 				>
-					Every project starts with what you&apos;re trying to do. The design and the code follow from there.
+					Honestly, AI has changed how I work. I use it for the boring parts so I have more time for the parts people feel.
 				</p>
 			</section>
 
@@ -178,7 +178,7 @@ export default function AgencyHero() {
 							<div className="hidden md:block" />
 							<div className="flex max-w-md flex-col items-start gap-6 md:gap-8">
 								<p ref={bannerParaRef} data-body-text className="text-lg md:text-2xl text-white/80 leading-relaxed text-pretty">
-									I work across design and front-end development, so nothing gets lost in a handoff. You get one person who cares how it looks and how it works.
+									These days I&apos;m building Ordio, and I make short videos about the engineering behind it. You get one person who cares how it looks and how it works, so nothing gets lost in a handoff.
 								</p>
 								<div>
 									<Button variant="secondary" size="lg" href="/projects">

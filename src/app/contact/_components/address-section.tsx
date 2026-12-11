@@ -20,7 +20,6 @@ const VISUAL_BLOCK_CLASS =
 
 export function AddressSection() {
   const mapboxToken = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
-  const logoSrc = "/images/www.kainé.ch_.png";
   const containerRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const addressRef = useRef<HTMLParagraphElement>(null);
@@ -207,16 +206,13 @@ export function AddressSection() {
                       latitude={mapConfig.latitude}
                       anchor="bottom"
                     >
+                      {/* Wordmark pin: the site's own type, no image to go missing. */}
                       <div
-                        style={{
-                          width: logoSize.width,
-                          height: logoSize.height,
-                          backgroundImage: `url(${logoSrc})`,
-                          backgroundSize: "contain",
-                          backgroundRepeat: "no-repeat",
-                          backgroundPosition: "center",
-                        }}
-                      />
+                        style={{ minWidth: logoSize.width, height: logoSize.height / 2 }}
+                        className="flex items-center justify-center rounded-full bg-kainé-black px-4 font-athletics text-lg font-medium lowercase leading-none tracking-tight text-kainé-white shadow-lg"
+                      >
+                        {companyInfo.shortName}
+                      </div>
                     </Marker>
                     <NavigationControl
                       showCompass={false}

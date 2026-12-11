@@ -157,8 +157,17 @@ export interface LogoSize {
 	height: number;
 }
 
+export type SocialId = "tiktok" | "youtube" | "github" | "x" | "linkedin" | "instagram";
+
+export interface SocialLink {
+	id: SocialId;
+	label: string;
+	href: string;
+}
+
 export interface CompanyInfo {
 	name: string;
+	shortName: string;
 	legalName: string;
 	address: {
 		street: string;
@@ -170,9 +179,6 @@ export interface CompanyInfo {
 		email: string;
 		phone: string;
 	};
-	social: {
-		instagram: string;
-		linkedin: string;
-	};
+	social: SocialLink[];
 	tagline: string;
 }

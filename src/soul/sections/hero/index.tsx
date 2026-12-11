@@ -24,7 +24,7 @@ type HeroProps = {
 gsap.registerPlugin(SplitText);
 
 const Hero: React.FC<HeroProps> = ({
-	title = "Kainé",
+	title = "Ralph",
 	cta_text = "Scroll",
 }) => {
 	const titleRef = useRef<HTMLHeadingElement>(null);
