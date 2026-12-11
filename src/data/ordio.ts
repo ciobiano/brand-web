@@ -36,6 +36,8 @@ export interface OrdioCaseStudy {
 	/** Set to a file in /public (e.g. "/assets/ordio/demo.mp4") to show the demo. */
 	demoVideoSrc?: string;
 	demoPoster?: string;
+	/** Shown under the demo, e.g. to say it's a mock-up. */
+	demoNote?: string;
 	/** The one committing action on the page: gets Ordio's solid lime. */
 	primaryLink: CaseStudyLink;
 	links: CaseStudyLink[];
@@ -94,8 +96,13 @@ export const ordioCaseStudy: OrdioCaseStudy = {
 		"Honestly, the bigger gap is timing. Word error rate measures text, so a transcript can score perfect with every word out of sync. That eval isn't built yet.",
 	],
 	stack: ["Next.js", "React", "Convex", "Whisper", "GPT-4o-mini", "WebCodecs", "Modal"],
-	demoVideoSrc: undefined,
-	demoPoster: "/assets/ordio/ordio-cover.jpg",
+	// Made by Claude: a silent motion mock-up of the flow (Clip Finder, word-by-word
+	// captions, export), not a screen recording. The episode length, timestamps and
+	// caption line are illustrative. Swap in a real recording when there is one.
+	demoVideoSrc: "/assets/ordio/ordio-demo.mp4",
+	demoPoster: "/assets/ordio/ordio-demo-poster.jpg",
+	// The clip carries its own "not a screen recording" label, so no note here.
+	demoNote: undefined,
 	primaryLink: { label: "Try Ordio", href: "https://ordio.space" },
 	links: [{ label: "Code on GitHub", href: "https://github.com/ciobiano/ordio-v1" }],
 };

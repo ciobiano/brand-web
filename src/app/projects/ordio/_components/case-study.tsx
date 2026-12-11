@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -42,6 +42,15 @@ export default function OrdioCaseStudy() {
 	const pageRef = useRef<HTMLDivElement>(null);
 	const headingRef = useRef<HTMLHeadingElement>(null);
 	const isPageReady = usePageAnimationReady();
+	// The demo loops silently; with reduced motion it waits for a press instead.
+	const [reduceMotion, setReduceMotion] = useState(false);
+	useEffect(() => {
+		const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+		setReduceMotion(mq.matches);
+		const onChange = (e: MediaQueryListEvent) => setReduceMotion(e.matches);
+		mq.addEventListener("change", onChange);
+		return () => mq.removeEventListener("change", onChange);
+	}, []);
 
 	usePageIntroAnimation(pageRef, isPageReady, {
 		bodyText: "[data-body-text]",
@@ -117,15 +126,20 @@ export default function OrdioCaseStudy() {
 
 				{/* Demo clip slot: shows the video once demoVideoSrc is set, the cover until then. */}
 				<section data-case-cover aria-label="Demo clip">
-					<div className="relative mx-auto aspect-[4/5] max-h-[85svh] w-full overflow-hidden rounded-3xl border border-white/[0.07] bg-ordio-ink lg:aspect-video">
+					<div className="relative mx-auto aspect-video w-full overflow-hidden rounded-3xl border border-white/[0.07] bg-ordio-ink">
 						{cs.demoVideoSrc ? (
 							<video
 								className="absolute inset-0 h-full w-full object-contain"
 								src={cs.demoVideoSrc}
 								poster={cs.demoPoster}
-								controls
+								key={reduceMotion ? "still" : "loop"}
+								autoPlay={!reduceMotion}
+								controls={reduceMotion}
+								muted
+								loop
 								playsInline
 								preload="metadata"
+								aria-label="Ordio demo: the Clip Finder picks a moment from a long episode, captions appear word by word, then the clip exports as an MP4"
 							/>
 						) : (
 							<>
@@ -145,6 +159,9 @@ export default function OrdioCaseStudy() {
 							</>
 						)}
 					</div>
+					{cs.demoNote && cs.demoVideoSrc && (
+						<p className={`mt-3 text-sm ${ink3}`}>{cs.demoNote}</p>
+					)}
 				</section>
 
 				{/* Problem */}
