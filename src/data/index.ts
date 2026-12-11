@@ -21,7 +21,8 @@ const HERO_IMAGE_LIMIT = 15;
 
 const heroImagePool: readonly HeroImage[] = [
 	{
-		src: "/assets/ordio/ordio-cover.jpg",
+		// 3840×2880, content kept inside the centre square so phone (square) cards don't crop it.
+		src: "/assets/ordio/ordio-hero.png",
 		alt: "Ordio: an audio waveform with one chosen clip highlighted and a caption",
 		link: "/projects/ordio",
 	},
@@ -121,7 +122,7 @@ export const projectsData: Project[] = [
 		description:
 			"Ordio turns voice recordings and podcast episodes into captioned videos timed word by word. For long episodes, it finds the moments worth posting.",
 		tags: ["Product", "AI", "Audio"],
-		imageSrc: "/assets/ordio/ordio-cover.jpg",
+		imageSrc: "/assets/ordio/ordio-cover.png",
 		imageAlt: "Audio waveform with one chosen clip highlighted and a caption under it",
 		href: "/projects/ordio",
 	},
