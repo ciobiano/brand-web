@@ -82,9 +82,7 @@ export default function SharpenerCaseStudy() {
 						</h1>
 					</div>
 					<div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
-						<p className="text-3xl md:text-4xl leading-tight tracking-tight text-balance text-sharpener-blue">
-							{cs.tagline}
-						</p>
+						<div className="hidden lg:block" />
 						<div className="flex flex-col gap-8">
 							<p data-body-text className={`text-lg lg:text-2xl ${ink2}`}>
 								{cs.lead}

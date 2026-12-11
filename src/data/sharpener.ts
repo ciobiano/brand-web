@@ -9,7 +9,6 @@ import type { CaseStudyLink, CaseStudyStat, CaseStudyStep } from "./ordio";
 
 export interface SharpenerCaseStudy {
 	title: string;
-	tagline: string;
 	lead: string;
 	facts: { label: string; value: string }[];
 	origin: string[];
@@ -28,7 +27,6 @@ export interface SharpenerCaseStudy {
 
 export const sharpenerCaseStudy: SharpenerCaseStudy = {
 	title: "Sharpener",
-	tagline: "Keep the rough work in view.",
 	lead: "Sharpener is a free design and whiteboard app for Mac. User flows, sticky notes and editable screens sit on one infinite canvas, and every project saves as a plain folder on your Mac.",
 	facts: [
 		{ label: "Role", value: "Maintainer, product, brand" },
