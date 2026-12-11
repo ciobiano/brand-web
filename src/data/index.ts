@@ -13,6 +13,7 @@ import {
 	Project,
 	ProjectTagFilter,
 	Service,
+	SocialLink,
 	TeamMember,
 } from "./types";
 
@@ -486,9 +487,25 @@ export const navigationItems: NavigationItem[] = [
 	},
 ];
 
+// Every social profile the site can show. Leave a URL empty to hide it; the
+// footer lists only the ones that are filled in.
+const socialLinks: SocialLink[] = [
+	{ id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@sirr.raph" },
+	{ id: "youtube", label: "YouTube", href: "" },
+	{ id: "github", label: "GitHub", href: "https://github.com/ciobiano" },
+	{ id: "x", label: "X", href: "" },
+	{ id: "linkedin", label: "LinkedIn", href: "" },
+	{ id: "instagram", label: "Instagram", href: "" },
+];
+
 export const companyInfo: CompanyInfo = {
-	name: "kainé",
-	legalName: "kainé",
+	// name: full display name. shortName: the preloader and map pin.
+	// handle: the hero word and nav logo (set as "sirr" + red dot + muted "raph"),
+	// and the social username.
+	name: "Ralph Obiano",
+	shortName: "Ralph",
+	handle: "sirr.raph",
+	legalName: "Chukwuemeka Israel Obiano",
 	address: {
 		street: "",
 		city: "Lagos, Nigeria",
@@ -499,13 +516,12 @@ export const companyInfo: CompanyInfo = {
 		email: "hello.kaine@outlook.com",
 		phone: "+234 903 843 2630",
 	},
-	social: {
-		instagram: "",
-		linkedin: "",
-	},
+	social: socialLinks,
 	// The footer splits this at " and " onto two lines.
 	tagline: "Designing and building interfaces from Lagos, Nigeria.",
 };
+
+export const publishedSocials = companyInfo.social.filter((link) => link.href);
 
 export const footerLinks: FooterLinkGroup[] = [
 	{
@@ -517,6 +533,14 @@ export const footerLinks: FooterLinkGroup[] = [
 			{ href: "/contact", text: "Contact" },
 		],
 	},
+	...(publishedSocials.length
+		? [
+				{
+					title: "Elsewhere",
+					items: publishedSocials.map(({ href, label }) => ({ href, text: label })),
+				},
+			]
+		: []),
 ];
 
 export const services: Service[] = [
@@ -553,11 +577,11 @@ export const services: Service[] = [
 		image: "/images/placeholder4.jpg",
 	},
 	{
-		id: "branding",
-		title: "brand identity",
+		id: "ai-engineering",
+		title: "AI-powered engineering",
 		description:
-			"Type, colour and visual language that carry from a logo all the way to the interface.",
-		services: ["Visual identity", "Typography", "Colour systems", "Brand guidelines"],
+			"I build with AI in the loop every day. It does a good job on the boring parts, so I spend my time on the parts people actually feel.",
+		services: ["LLM features in products", "Agent workflows", "AI-assisted prototyping", "Review and guardrails"],
 		image: "/images/placeholder1.jpg",
 	},
 	{
@@ -575,7 +599,7 @@ export const contactFormOptions: string[] = [
 	"Web app or product",
 	"Design system",
 	"Motion and interaction",
-	"Brand identity",
+	"AI feature",
 	"Prototype",
 	"Something else",
 ];
@@ -596,6 +620,7 @@ export const transitionWords: string[] = [
 	"designs interfaces",
 	"builds them too",
 	"makes them move",
+	"builds with AI",
 	"sweats the details",
 	"is open to new work",
 ];

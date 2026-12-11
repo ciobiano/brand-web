@@ -111,6 +111,7 @@ const Footer = () => {
 										<AnimatedLink
 											key={linkIndex}
 											href={link.href}
+											external={/^https?:\/\//.test(link.href)}
 											className={group.className ?? "hover:text-kainé-highlight"}
 										>
 											{link.text}

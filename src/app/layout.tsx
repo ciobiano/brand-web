@@ -14,9 +14,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-	title: "kainé — Design engineer",
+	title: "sirr.raph · Ralph Obiano",
 	description:
-		"kainé is a design engineer in Lagos, Nigeria, designing and building interfaces with care for motion, type and detail.",
+		"Design engineer in Lagos, Nigeria. I design interfaces, build them with AI in the loop, and I'm building Ordio.",
 	// iOS Safari otherwise rewrites phone numbers and addresses into links before
 	// React hydrates, which fails hydration and re-renders the whole page.
 	formatDetection: { telephone: false, email: false, address: false },

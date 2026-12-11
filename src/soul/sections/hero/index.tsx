@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import { heroImages } from "@/data";
 import EnhancedImageCard from "./enhanced-image-card";
+import HandleMark from "@/soul/primitives/HandleMark";
 import { useInteractiveCanvas } from "@/hooks/useInteractiveCanvas";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
@@ -21,13 +22,15 @@ type HeroProps = {
 	title?: string;
 	cta_text?: string;
 };
+
 gsap.registerPlugin(SplitText);
 
 const Hero: React.FC<HeroProps> = ({
-	title = "Kainé",
+	title = "sirr.raph",
 	cta_text = "Scroll",
 }) => {
 	const titleRef = useRef<HTMLHeadingElement>(null);
+	const wordRef = useRef<HTMLSpanElement>(null);
 	const heroRef = useRef<HTMLDivElement>(null);
 
 	const isPageReady = usePageAnimationReady();
@@ -43,14 +46,15 @@ const Hero: React.FC<HeroProps> = ({
 	useGSAP(
 		() => {
 			if (!isPageReady) return;
-			if (!titleRef.current || !heroRef.current) return;
+			if (!titleRef.current || !wordRef.current || !heroRef.current) return;
 
-			const title = titleRef.current;
+			const titleEl = titleRef.current;
+			const word = wordRef.current;
 			const cards = heroRef.current.querySelectorAll(".canvas-card");
 
 			return withMotionPreference((reduce) => {
 				if (reduce) {
-					gsap.from([title, ...Array.from(cards)], {
+					gsap.from([titleEl, ...Array.from(cards)], {
 						autoAlpha: 0,
 						duration: DURATION.hover,
 					});
@@ -59,7 +63,7 @@ const Hero: React.FC<HeroProps> = ({
 
 				const tl = gsap.timeline();
 
-				const typeSplit = SplitText.create(title, {
+				const typeSplit = SplitText.create(word, {
 					type: "chars",
 					tagName: "span",
 				});
@@ -93,6 +97,7 @@ const Hero: React.FC<HeroProps> = ({
 				);
 
 				return () => {
+					tl.kill();
 					typeSplit.revert();
 				};
 			});
@@ -109,13 +114,12 @@ const Hero: React.FC<HeroProps> = ({
 				<div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
 					<h1
 						ref={titleRef}
-						className="text-kainé-hero font-normal text-kainé-black select-none"
+						aria-label={title}
+						className="text-kainé-hero font-normal text-kainé-black select-none whitespace-nowrap"
 					>
-						{title.split("").map((letter, index) => (
-							<span key={index} className="inline-block">
-								{letter}
-							</span>
-						))}
+						<span ref={wordRef} aria-hidden="true" className="inline-block">
+							<HandleMark handle={title} />
+						</span>
 					</h1>
 				</div>
 

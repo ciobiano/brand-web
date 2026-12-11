@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { companyInfo } from "@/data";
+import HandleMark from "@/soul/primitives/HandleMark";
 
 type LogoProps = {
 	className?: string; // Parent can pass absolute/fixed etc here if needed
@@ -19,12 +21,12 @@ const Logo: React.FC<LogoProps> = ({
 		<div className={className}>
 			<a
 				href={href}
-				aria-label="kainé, home"
+				aria-label={`${companyInfo.handle}, home`}
 				className={`inline-flex min-h-11 items-center font-athletics text-2xl font-medium lowercase leading-none tracking-tight transition-colors duration-[250ms] ease-out ${
 					inverted ? "text-kainé-white" : "text-kainé-black"
 				}`}
 			>
-				kainé
+				<HandleMark handle={companyInfo.handle} short />
 			</a>
 		</div>
 	);
