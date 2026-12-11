@@ -33,7 +33,7 @@ function validate(name: string, email: string): Errors {
 
 /**
  * Project inquiry. There is no backend: sending opens the visitor's email app
- * with their answers filled in, addressed to kainé. The note under the button
+ * with their answers filled in, addressed to me. The note under the button
  * says so, so nobody expects a message to be sent silently.
  */
 export function InquiryForm() {
@@ -64,8 +64,10 @@ export function InquiryForm() {
     }
   };
 
-  const toggle = (label: string) =>
+  const toggle = (label: string) => {
+    setSendState("idle");
     setSelected((prev) => (prev.includes(label) ? prev.filter((x) => x !== label) : [...prev, label]));
+  };
 
   const inputBase =
     "w-full min-h-12 rounded-2xl border border-kainé-black bg-white px-4 py-2 text-base text-kainé-black";
@@ -117,7 +119,14 @@ export function InquiryForm() {
   };
 
   return (
-    <form ref={formRef} noValidate className="w-full space-y-10 lg:space-y-12" onSubmit={handleSubmit}>
+    <form
+      ref={formRef}
+      noValidate
+      className="w-full space-y-10 lg:space-y-12"
+      onSubmit={handleSubmit}
+      // An edit after the hand-off makes the copied message stale: hide the panel until the next send.
+      onChange={() => sendState !== "idle" && setSendState("idle")}
+    >
       <div className="space-y-6">
         <h3 className="text-2xl md:text-3xl font-medium tracking-tight">What can I help with?</h3>
         <div className="flex flex-wrap gap-3">
