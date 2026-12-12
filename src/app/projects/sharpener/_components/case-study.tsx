@@ -15,7 +15,7 @@ import Badge from "@/soul/primitives/Badge";
  * portfolio's own type: Athletics and the site's type scale stay.
  * - A light page, like the app's canvas: paper ground, ink type.
  * - Sharpener blue carries the colour: the demo stage, the stats and the one
- *   commit (the Sharpener site, or the repo until it exists).
+ *   commit (Sharpener's own site).
  * - Pink only marks a cut or a guide: the guide line on the demo stage.
  */
 

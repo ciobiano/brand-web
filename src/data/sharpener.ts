@@ -79,8 +79,7 @@ export const sharpenerCaseStudy: SharpenerCaseStudy = {
 	demoVideoSrc: "/assets/sharpener/sharpener-demo.mp4",
 	demoPoster: "/assets/sharpener/sharpener-demo-poster.jpg",
 	iconSrc: "/assets/sharpener/sharpener-icon.svg",
-	// Points at the repo until Sharpener's own site has an address. Then this
-	// becomes { label: "Get Sharpener", href: <site> } and the repo moves to links.
-	primaryLink: { label: "Code on GitHub", href: "https://github.com/ciobiano/sharpener" },
-	links: [],
+	// Downloads happen on Sharpener's own site, not from the portfolio.
+	primaryLink: { label: "Get Sharpener", href: "https://sharpener-xi.vercel.app/" },
+	links: [{ label: "Code on GitHub", href: "https://github.com/ciobiano/sharpener" }],
 };
