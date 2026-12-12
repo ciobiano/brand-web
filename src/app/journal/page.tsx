@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { journalEntries, journalTags, JournalTag } from "@/data";
-import JournalEntryCard from "./_components/entry-card";
+import { companyInfo, videoPosts, videoTopics, VideoTopic } from "@/data";
+import VideoCard from "./_components/video-card";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePageAnimationReady } from "@/soul/primitives/page-transition";
@@ -15,9 +15,11 @@ import clsx from "clsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type FilterTag = (typeof journalTags)[number];
+type FilterTag = (typeof videoTopics)[number];
 
-const isJournalTag = (tag: FilterTag): tag is JournalTag => tag !== "Show all";
+const isTopic = (tag: FilterTag): tag is VideoTopic => tag !== "Show all";
+
+const tiktok = companyInfo.social.find((link) => link.id === "tiktok" && link.href);
 
 export default function JournalPage() {
 	const [activeTag, setActiveTag] = useState<FilterTag>("Show all");
@@ -26,19 +28,16 @@ export default function JournalPage() {
 	const isPageReady = usePageAnimationReady();
 
 	const tagsToRender = useMemo(() => {
-		const available = new Set<JournalTag>();
-		journalEntries.forEach((entry) => {
-			entry.tags.forEach((tag) => available.add(tag));
-		});
-		return journalTags.filter((tag) => {
+		const available = new Set<VideoTopic>(videoPosts.map((video) => video.topic));
+		return videoTopics.filter((tag) => {
 			if (tag === "Show all") return true;
 			return available.has(tag);
 		});
 	}, []);
 
 	const filteredEntries = useMemo(() => {
-		if (!isJournalTag(activeTag)) return journalEntries;
-		return journalEntries.filter((entry) => entry.tags.includes(activeTag));
+		if (!isTopic(activeTag)) return videoPosts;
+		return videoPosts.filter((video) => video.topic === activeTag);
 	}, [activeTag]);
 
 	const hasEntries = filteredEntries.length > 0;
@@ -75,10 +74,14 @@ export default function JournalPage() {
 							data-body-text
 							className="max-w-prose text-lg text-kainé-ink-muted lg:max-w-2xl lg:text-2xl"
 						>
-							Notes on design, code and motion: what I’m learning, what I’m
-							reading, and how my projects come together. These are sample
-							posts for now.
+							Short videos on building with AI, designing in code, and what I
+							learn shipping Ordio. New ones most weeks.
 						</p>
+						{tiktok && (
+							<Button variant="primary" size="md" href={tiktok.href}>
+								Follow on TikTok
+							</Button>
+						)}
 					</div>
 				</section>
 
@@ -103,18 +106,18 @@ export default function JournalPage() {
 				<section
 					data-journal-cards
 					className={clsx(
-						"grid grid-cols-1 gap-x-3 gap-y-8 overflow-hidden sm:gap-x-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-12 xl:grid-cols-4",
+						"grid grid-cols-2 gap-x-3 gap-y-8 overflow-hidden sm:gap-x-4 md:grid-cols-3 lg:gap-x-6 lg:gap-y-12 xl:grid-cols-4",
 						hasEntries ? "" : "min-h-[200px]"
 					)}
 				>
 					{hasEntries ? (
-						filteredEntries.map((entry) => (
-							<JournalEntryCard key={entry.href} entry={entry} />
+						filteredEntries.map((video) => (
+							<VideoCard key={video.id} video={video} />
 						))
 					) : (
 						<div className="col-span-full flex flex-col items-center justify-center rounded-xl border border-kainé-line bg-white p-8 text-center text-kainé-ink-muted">
 							<p className="text-lg font-medium text-kainé-black">
-								No posts in this category yet
+								No videos on this topic yet
 							</p>
 							<p className="mt-2 text-sm">
 								Choose another filter, or select Show all.

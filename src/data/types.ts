@@ -86,6 +86,34 @@ export interface JournalEntry {
 
 export type JournalTagFilter = "Show all" | JournalTag;
 
+export type VideoPlatform = "tiktok" | "youtube" | "instagram";
+
+export type VideoTopic =
+	| "AI engineering"
+	| "Design engineering"
+	| "Building Ordio"
+	| "Career";
+
+export interface VideoPost {
+	id: string;
+	/** The first line said on camera. Shown as the card title. */
+	hook: string;
+	/** One line on what the video covers. */
+	note?: string;
+	topic: VideoTopic;
+	platform: VideoPlatform;
+	/** m:ss */
+	duration: string;
+	/** As the platform shows it, e.g. "12.4K". Optional. */
+	views?: string;
+	/** ISO date, YYYY-MM-DD */
+	postedAt: string;
+	thumbnail: string;
+	thumbnailAlt: string;
+	/** The video's own URL on the platform. */
+	href: string;
+}
+
 export interface JournalCardPreview {
 	image: string;
 	alt: string;
