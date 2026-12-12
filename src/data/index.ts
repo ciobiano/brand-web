@@ -137,10 +137,10 @@ export const projectsData: Project[] = [
 		id: "sharpener",
 		accentColor: "sharpener",
 		title: "Sharpener",
-		subtitle: "A design and whiteboard app for Mac",
+		subtitle: "A native design and whiteboard app",
 		info: "Flows, notes and editable screens on one canvas",
 		description:
-			"A free, native Mac app for design and whiteboarding. Rust, wgpu and egui. Projects save as plain folders. Version 1.0.0 shipped Dec 2026.",
+			"A free, native app for design and whiteboarding on Mac, Windows and Linux. Rust, wgpu and egui. Projects save as plain folders. Version 1.1.0 shipped Dec 2026.",
 		tags: ["Product", "Design tool", "Rust"],
 		imageSrc: "/assets/sharpener/sharpener-cover.png",
 		imageAlt: "The Sharpener icon over the app's window, with a hand-drawn wireframe on the canvas, on Sharpener blue",

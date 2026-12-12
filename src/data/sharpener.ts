@@ -3,7 +3,7 @@
 // Sourced from the Sharpener repo (github.com/ciobiano/sharpener): README.md,
 // PROGRESS.md, Cargo.toml, site/src/lib/site.ts and the git log, plus the
 // "Sharpener Logo Studies" canvas for the brand. Commit counts are from
-// `git shortlog` on main as of 2026-12-10.
+// `git shortlog` on main as of 2026-12-12, after the 1.1.0 release.
 
 import type { CaseStudyLink, CaseStudyStat, CaseStudyStep } from "./ordio";
 
@@ -27,10 +27,10 @@ export interface SharpenerCaseStudy {
 
 export const sharpenerCaseStudy: SharpenerCaseStudy = {
 	title: "Sharpener",
-	lead: "Sharpener is a free design and whiteboard app for Mac. User flows, sticky notes and editable screens sit on one infinite canvas, and every project saves as a plain folder on your Mac.",
+	lead: "Sharpener is a free design and whiteboard app for Mac, Windows and Linux. User flows, sticky notes and editable screens sit on one infinite canvas, and every project saves as a plain folder on your computer.",
 	facts: [
 		{ label: "Role", value: "Maintainer, product, brand" },
-		{ label: "Status", value: "1.0.0, free for Mac" },
+		{ label: "Status", value: "1.1.0, free" },
 		{ label: "Built with", value: "Rust, wgpu, winit, egui" },
 	],
 	origin: [
@@ -55,8 +55,8 @@ export const sharpenerCaseStudy: SharpenerCaseStudy = {
 			body: "Record any layer to an H.264 MP4 on macOS. Frames spool to disk as compressed deltas, so long recordings don't eat memory.",
 		},
 		{
-			title: "A real Mac app",
-			body: "Universal build for Apple Silicon and Intel, signed and notarized, with Sparkle checking for updates once a day.",
+			title: "Mac, Windows and Linux builds",
+			body: "A universal Mac build for Apple Silicon and Intel, signed and notarized, with Sparkle checking for updates once a day. Since 1.1.0, Windows and Linux builds for x64 and Arm too.",
 		},
 	],
 	agents: [
@@ -64,9 +64,9 @@ export const sharpenerCaseStudy: SharpenerCaseStudy = {
 		"I added comments that people and agents both work through. Mention @Claude Code on the canvas and the comment goes straight to that agent's session. You can hold comments until you hit Send, or send them right away.",
 	],
 	stats: [
-		{ value: "113", label: "of the repo's 183 commits are mine" },
-		{ value: "1.0.0", label: "shipped on 10 December 2026" },
-		{ value: "macOS 11+", label: "one download for Apple Silicon and Intel" },
+		{ value: "162", label: "of the repo's 235 commits are mine" },
+		{ value: "1.1.0", label: "shipped on 11 December 2026, a day after 1.0.0" },
+		{ value: "3", label: "platforms: macOS 11+, Windows and Linux" },
 	],
 	brand: [
 		"The mark is one block cut in two along a single blade, the pieces slid apart. Blue and ink at rest. Pink only shows where the cut is being shown.",
