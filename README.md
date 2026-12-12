@@ -1,144 +1,88 @@
-# Designer II - kainé Hero Component
+# sirr.raph
 
-## Overview
+The personal site of Israel Obiano (most people call me Raph), a design engineer in Abuja. I
+design the screens and write the code. The site shows what I've built, who I am and how to reach
+me.
 
-This project implements a Hero component that closely matches the design and animations from [kainé.ch](https://www.kainé.ch/), a Swiss advertising agency website.
+Two products have their own case study pages:
 
-## Features
+- **Ordio** ([ordio.space](https://ordio.space)) turns a voice recording, a podcast episode or
+  a clip's audio into a captioned video, timed word by word. The page uses Ordio's own colours.
+- **Sharpener** ([sharpener-xi.vercel.app](https://sharpener-xi.vercel.app)) is a free design
+  and whiteboard app for Mac, Windows and Linux. The page links to Sharpener's own site for
+  downloads.
 
-### 🎨 **Design Elements**
-- **Typography**: Large "C L O U" heading using Poppins font (similar to Athletics)
-- **Layout**: 1205px height hero section with centered content
-- **Colors**: Clean black and white design with green accent
-- **Responsive**: Mobile-first design with proper breakpoints
+## Pages
 
-### 🚀 **Animations & Effects**
-- **GSAP Integration**: Professional animation library with ScrollTrigger
-- **Mouse Parallax**: Interactive image cards that respond to mouse movement
-- **Scroll Animations**: Cards scale and move on scroll with smooth transitions
-- **Entrance Animations**: Staggered reveal of title, subtitle, and images
-- **Performance Optimized**: Uses `will-change-transform` and GPU acceleration
+| Route | What's on it |
+|---|---|
+| `/` | Hero with the `sirr.raph` wordmark over a canvas of image cards, selected work, journal |
+| `/projects` | All published projects, filterable by tag |
+| `/projects/ordio` | Ordio case study |
+| `/projects/sharpener` | Sharpener case study |
+| `/agency` | About me and what I do |
+| `/journal` | Journal posts |
+| `/contact` | Contact form (opens your mail app with the message filled in), email, location |
 
-### 🖱️ **Interactive Elements**
-- **Navigation**: Clean top navigation with mobile hamburger
-- **Image Cards**: Clickable project thumbnails with hover effects
-- **Scroll Indicator**: Animated scroll hint at bottom
-- **Logo**: Interactive C logo with hover effects
+The journal posts are samples for now, and the page says so. Projects marked `sample: true` in
+`src/data/index.ts` stay off the site until they're real.
 
-## Technical Implementation
+## Stack
 
-### **Frameworks & Libraries**
-- **Next.js 14**: React framework with App Router
-- **TypeScript**: Type-safe development
-- **Tailwind CSS**: Utility-first CSS framework
-- **GSAP**: Professional animation library
-- **Framer Motion**: Alternative animation option (configured but not used)
+- Next.js 14 (App Router), React 18, TypeScript
+- Tailwind CSS 3
+- GSAP with ScrollTrigger and ScrollSmoother for scroll, text reveals and page intros
+- `next-transition-router` for the page transitions
+- Athletics for headings and body, self-hosted in `public/fonts/`, with Inter as the fallback
+- Mapbox through `react-map-gl` for the map on the contact page (optional)
 
-### **Key Components**
-- `Hero`: Main hero section component
-- `useMouseParallax`: Custom hook for mouse-based parallax effects
-- `CanvasCard`: Individual image card component
-- `heroImages`: Data configuration for project thumbnails
+## Run it locally
 
-### **Animation Features**
-- **Scroll-triggered animations** matching kainé's `scroll-scale-in` and `scroll-move-overlay` classes
-- **Mouse parallax** with multiple depth layers for realistic 3D effect
-- **Staggered entrance animations** for smooth content reveal
-- **Continuous scroll hint animation** for better UX
+You need Node 18.17 or newer.
 
-## File Structure
-
-```
-src/app/soul/secttons/hero/
-├── index.tsx          # Main Hero component
-├── canvas-card.tsx    # Individual image card
-└── hooks/
-    └── useMouseParallax.ts  # Mouse parallax logic
-
-src/app/data/
-└── index.ts           # Hero image data and positioning
-
-src/app/
-├── layout.tsx         # Font imports and metadata
-├── page.tsx           # Main page with Hero
-└── globals.css        # Global styles and animations
-```
-
-## Usage
-
-```tsx
-import Hero from "@/app/soul/secttons/hero";
-
-export default function Page() {
-  return (
-    <main>
-      <Hero 
-        title="C L O U" 
-        subtitle="Hallo! Wir sind kainé, deine Agentur in Luzern mit Fokus auf Branding, Purpose und Websites mit Wirkung."
-        cta_text="Scroll" 
-      />
-    </main>
-  );
-}
-```
-
-## Customization
-
-### **Props**
-- `title`: Main heading text
-- `subtitle`: Subtitle text below main heading
-- `cta_text`: Scroll indicator text
-- `cta_link`: Scroll target link
-- `image_src`: Optional hero background image
-
-### **Styling**
-- **Fonts**: Configured in `tailwind.config.ts` with CSS variables
-- **Colors**: Custom color palette in Tailwind config
-- **Animations**: Custom keyframes and timing functions
-- **Spacing**: Responsive spacing system
-
-### **Images**
-- **Positioning**: Configurable positioning for each image card
-- **Sizes**: Responsive sizing for mobile and desktop
-- **Animation**: Individual animation parameters per card
-
-## Performance Features
-
-- **GPU Acceleration**: Uses `transform-gpu` and `will-change-transform`
-- **Lazy Loading**: Images load with proper loading attributes
-- **Reduced Motion**: Respects user's motion preferences
-- **Mobile Optimization**: Touch-friendly interactions and performance
-
-## Browser Support
-
-- **Modern Browsers**: Chrome, Firefox, Safari, Edge (latest 2 versions)
-- **Mobile**: iOS Safari, Chrome Mobile
-- **Fallbacks**: Graceful degradation for older browsers
-
-## Development
-
-### **Installation**
-```bash
+```sh
 npm install
+npm run dev       # http://localhost:3000
+npm run build     # production build
+npm run start     # serve the production build
+npm run lint
 ```
 
-### **Development Server**
-```bash
-npm run dev
-```
+The contact page shows a Mapbox map when `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN` is set, for example in
+`.env.local`. Without it, the page shows the location as text. Nothing else needs a key.
 
-### **Build**
-```bash
-npm run build
+## Changing the content
+
+Almost all the copy lives in `src/data/`, so most edits don't touch a component.
+
+- `src/data/index.ts`: name, handle, email, location and tagline (`companyInfo`), social links,
+  hero images, projects, journal posts, services, navigation and footer links. A social link
+  with an empty `href` stays hidden.
+- `src/data/ordio.ts`: the Ordio case study.
+- `src/data/sharpener.ts`: the Sharpener case study. Its numbers come from the Sharpener repo
+  and need updating after each Sharpener release.
+- `src/data/types.ts`: the shapes all of the above follow.
+
+Colours are in `tailwind.config.ts`. The site's own palette uses the `kainé-*` names, and each
+product page has its own set (`ordio-*`, `sharpener-*`). Product pages take the product's colours
+but keep the site's typography.
+
+Images and video are in `public/assets/`, with a folder per product.
+
+## Layout
+
+```
+src/app/                  routes, one folder per page, page-only parts in _components/
+src/soul/sections/        shared sections: nav, hero, cases, journal, footer
+src/soul/primitives/      buttons, badges, cursor, wordmark, page transitions
+src/hooks/                GSAP animation hooks (text reveal, scroll entrance, page intro)
+src/lib/                  motion settings, GSAP helpers, utils
+src/data/                 site content
+public/fonts/             Athletics
+public/assets/            images and product media
 ```
 
 ## Credits
 
-- **Design Inspiration**: [kainé.ch](https://www.kainé.ch/)
-- **Animation Library**: [GSAP](https://greensock.com/gsap/)
-- **Framework**: [Next.js](https://nextjs.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-
----
-
-*This implementation closely follows the original kainé website design while using modern web technologies and best practices.*
+The layout started as a study of the [kainé](https://www.kainé.ch) agency site, which is where the
+`kainé-*` colour names come from. The copy, products and brand are mine.
