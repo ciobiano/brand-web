@@ -82,7 +82,7 @@ const Footer = () => {
 						</Badge>
 						<div className="text-lg md:text-2xl font-normal">
 							<p>{companyInfo.name}</p>
-							<p>{companyInfo.address.city}</p>
+							{companyInfo.address.city && <p>{companyInfo.address.city}</p>}
 						</div>
 						<div className="text-lg md:text-2xl font-normal break-words">
 							<p><a href={`mailto:${companyInfo.contact.email}`} className="hover:text-kainé-highlight">{companyInfo.contact.email}</a></p>

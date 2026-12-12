@@ -129,18 +129,18 @@ export default function Cases() {
 					<div className="flex flex-col w-full h-full mx-auto gap-12 md:gap-16 px-8 sm:px-10 lg:px-12 xl:px-16">
 						<div className="max-w-4xl">
 							<h2 className="text-4xl md:text-5xl font-normal leading-[1.15] md:leading-[1.3] tracking-tight text-balance">
-								Hi, I’m Ralph. I’m a design engineer in Lagos, and I design interfaces and build them too, a lot of it with AI in the loop now.
+								I’m Israel Obiano. Most people call me Raph. I design the interface and write the code.
 							</h2>
 						</div>
 						<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
 							<div className="hidden md:block" />
 							<div className="flex max-w-md flex-col items-start gap-6 md:gap-8">
 								<p ref={introParaRef} data-body-text className="text-lg md:text-xl text-white/80 leading-relaxed">
-									Right now I’m building Ordio, and I make short videos about the engineering behind what I build. Design and code come from the same hands, so what you approve is what ships.
+									Currently building Ordio, Sharpener, and other products. I also post short videos about the engineering behind them, including the parts that broke.
 								</p>
 								<div>
-									<Button variant="primary" size="md" href="/agency">
-									About me
+									<Button variant="primary" size="md" href="/projects">
+									See the work
 									</Button>
 								</div>
 							</div>

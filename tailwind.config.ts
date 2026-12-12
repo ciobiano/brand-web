@@ -56,6 +56,17 @@ const config: Config = {
 					lime: "#c6ff3d",
 					info: "#6be0ff",
 				},
+				// Sharpener's own colours (Sharpener Logo Studies, "Brand rules"): one blue,
+				// one ink, the canvas greys, and pink only where the cut or a guide shows.
+				sharpener: {
+					blue: "#1447e6",
+					"blue-light": "#2b7fff",
+					ink: "#1d1d1f",
+					paper: "#fafafa",
+					canvas: "#e9e9ef",
+					dots: "#cfcfd8",
+					pink: "#f22f7a",
+				},
 			},
 			animation: {
 				"scroll-hint": "scroll 2s ease-in-out infinite",

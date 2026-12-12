@@ -18,7 +18,7 @@ import {
 } from "./types";
 
 const HERO_IMAGE_SEED = 42;
-const HERO_IMAGE_LIMIT = 15;
+const HERO_IMAGE_LIMIT = 16;
 
 const heroImagePool: readonly HeroImage[] = [
 	{
@@ -26,6 +26,12 @@ const heroImagePool: readonly HeroImage[] = [
 		src: "/assets/ordio/ordio-hero.png",
 		alt: "Ordio: an audio waveform with one chosen clip highlighted and a caption",
 		link: "/projects/ordio",
+	},
+	{
+		// 3840×2880, content kept inside the centre square so phone (square) cards don't crop it.
+		src: "/assets/sharpener/sharpener-cover.png",
+		alt: "Sharpener: the app icon over a canvas with a hand-drawn wireframe",
+		link: "/projects/sharpener",
 	},
 	{
 		src: "/assets/tote-bag-mockup.jpg",
@@ -118,14 +124,27 @@ export const projectsData: Project[] = [
 		id: "ordio",
 		accentColor: "ordio",
 		title: "Ordio",
-		subtitle: "Recordings into captioned videos",
-		info: "Captions timed word by word, and an AI Clip Finder for long episodes",
+		subtitle: "Captions and clips from long recordings",
+		info: "Voice and podcast episodes into captioned videos",
 		description:
-			"Ordio turns voice recordings and podcast episodes into captioned videos timed word by word. For long episodes, it finds the moments worth posting.",
+			"Word-timed captions and a Clip Finder for postable moments. Next.js, TypeScript, Convex. Whisper + GPT-4o-mini. Active since Feb 2026.",
 		tags: ["Product", "AI", "Audio"],
 		imageSrc: "/assets/ordio/ordio-cover.png",
 		imageAlt: "Audio waveform with one chosen clip highlighted and a caption under it",
 		href: "/projects/ordio",
+	},
+	{
+		id: "sharpener",
+		accentColor: "sharpener",
+		title: "Sharpener",
+		subtitle: "A native design and whiteboard app",
+		info: "Flows, notes and editable screens on one canvas",
+		description:
+			"A free, native app for design and whiteboarding on Mac, Windows and Linux. Rust, wgpu and egui. Projects save as plain folders. Version 1.1.0 shipped Dec 2026.",
+		tags: ["Product", "Design tool", "Rust"],
+		imageSrc: "/assets/sharpener/sharpener-cover.png",
+		imageAlt: "The Sharpener icon over the app's window, with a hand-drawn wireframe on the canvas, on Sharpener blue",
+		href: "/projects/sharpener",
 	},
 	// Sample projects: placeholders until real case studies are added. Names are
 	// generic on purpose so none of them reads as real client work.
@@ -279,6 +298,8 @@ export const publishedProjects: Project[] = projectsData.filter(
 export const projectTags = [
 	"Show all",
 	"AI",
+	"Design tool",
+	"Rust",
 	"Audio",
 	"Branding",
 	"Graphic Design",
@@ -502,23 +523,24 @@ export const companyInfo: CompanyInfo = {
 	// name: full display name. shortName: the preloader and map pin.
 	// handle: the hero word and nav logo (set as "sirr" + red dot + muted "raph"),
 	// and the social username.
-	name: "Ralph Obiano",
-	shortName: "Ralph",
+	name: "Israel Obiano",
+	shortName: "Raph",
 	handle: "sirr.raph",
 	legalName: "Chukwuemeka Israel Obiano",
+	// Leave city/full empty to hide the location in the footer, menu and contact page.
 	address: {
 		street: "",
-		city: "Lagos, Nigeria",
+		city: "Abuja, Nigeria",
 		country: "Nigeria",
-		full: "Lagos, Nigeria",
+		full: "Abuja, Nigeria",
 	},
 	contact: {
-		email: "hello.kaine@outlook.com",
+		email: "israelobiano@yahoo.com",
 		phone: "+234 903 843 2630",
 	},
 	social: socialLinks,
 	// The footer splits this at " and " onto two lines.
-	tagline: "Designing and building interfaces from Lagos, Nigeria.",
+	tagline: "Designs the screens and writes the code.",
 };
 
 export const publishedSocials = companyInfo.social.filter((link) => link.href);
@@ -548,49 +570,32 @@ export const services: Service[] = [
 		id: "interface-design",
 		title: "interface design",
 		description:
-			"Clear, considered screens for websites and products, designed around what people need to get done.",
-		services: ["Website design", "Product UI", "Responsive layouts", "Design reviews"],
+			"I design the screens people use. Empty states, error states, and the ones that appear when data is late.",
+		services: ["Product interfaces", "Design systems", "Interaction"],
 		image: "/images/placeholder1.jpg",
 	},
 	{
 		id: "front-end",
 		title: "front-end development",
-		description:
-			"I build what I design, so the details survive. Fast, accessible pages in React and Next.js.",
-		services: ["React and Next.js", "Tailwind CSS", "Performance", "Accessibility"],
+		description: "I write the React and TypeScript. Same person who designed it.",
+		services: ["Next.js", "TypeScript", "Production code"],
 		image: "/images/placeholder2.jpg",
+	},
+	{
+		id: "ai-features",
+		title: "AI features",
+		description:
+			"I add the AI that ships. On Ordio the accuracy check caught the 6% of transcripts still missing after 700 tests. I fixed the reference transcripts when they were wrong.",
+		services: ["Whisper", "GPT-4o-mini", "Evaluation", "Convex"],
+		image: "/images/placeholder3.jpg",
 	},
 	{
 		id: "motion",
 		title: "motion and interaction",
 		description:
-			"Animation that explains what changed, with timing and easing that feel right on every device.",
-		services: ["GSAP and scroll animation", "Micro-interactions", "Page transitions", "Reduced-motion support"],
-		image: "/images/placeholder3.jpg",
-	},
-	{
-		id: "design-systems",
-		title: "design systems",
-		description:
-			"Tokens, components and rules that keep a product consistent as it grows.",
-		services: ["Design tokens", "Component libraries", "Documentation", "Audits"],
+			"Page transitions, scroll animation, keyboard menus, reduced-motion support. This site is an example.",
+		services: ["GSAP", "Accessibility", "Micro-interactions"],
 		image: "/images/placeholder4.jpg",
-	},
-	{
-		id: "ai-engineering",
-		title: "AI-powered engineering",
-		description:
-			"I build with AI in the loop every day. It does a good job on the boring parts, so I spend my time on the parts people actually feel.",
-		services: ["LLM features in products", "Agent workflows", "AI-assisted prototyping", "Review and guardrails"],
-		image: "/images/placeholder1.jpg",
-	},
-	{
-		id: "prototyping",
-		title: "prototyping",
-		description:
-			"Working prototypes in the browser, so ideas get tested with real interactions early.",
-		services: ["Interactive prototypes", "Concept exploration", "User testing support", "Handoff"],
-		image: "/images/placeholder2.jpg",
 	},
 ];
 
@@ -605,9 +610,9 @@ export const contactFormOptions: string[] = [
 ];
 
 export const mapConfig: MapConfig = {
-	// Lagos, Nigeria
-	longitude: 3.3792,
-	latitude: 6.5244,
+	// Abuja, Nigeria
+	longitude: 7.4951,
+	latitude: 9.0579,
 	zoom: 11,
 };
 
@@ -617,12 +622,12 @@ export const logoSize: LogoSize = {
 };
 
 export const transitionWords: string[] = [
-	"designs interfaces",
-	"builds them too",
-	"makes them move",
-	"builds with AI",
-	"sweats the details",
-	"is open to new work",
+	"designs and builds",
+	"writes the code",
+	"ships products",
+	"posts the breaks",
+	"keeps tests honest",
+	"builds what he designs",
 ];
 
 export * from "./types";
