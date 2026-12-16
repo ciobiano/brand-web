@@ -136,7 +136,7 @@ export default function Cases() {
 							<div className="hidden md:block" />
 							<div className="flex max-w-md flex-col items-start gap-6 md:gap-8">
 								<p ref={introParaRef} data-body-text className="text-lg md:text-xl text-white/80 leading-relaxed">
-									Currently building Ordio, Sharpener, and other products. I also post short videos about the engineering behind them, including the parts that broke.
+									Currently building Ordio, Sharpener, and other products. I also write about building AI products.
 								</p>
 								<div>
 									<Button variant="primary" size="md" href="/projects">
