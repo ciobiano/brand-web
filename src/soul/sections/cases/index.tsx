@@ -129,7 +129,7 @@ export default function Cases() {
 					<div className="flex flex-col w-full h-full mx-auto gap-12 md:gap-16 px-8 sm:px-10 lg:px-12 xl:px-16">
 						<div className="max-w-4xl">
 							<h2 className="text-4xl md:text-5xl font-normal leading-[1.15] md:leading-[1.3] tracking-tight text-balance">
-								I’m Israel Obiano. Most people call me Raph. I design the interface and write the code.
+								I’m Israel Obiano. I design the interface and write the code.
 							</h2>
 						</div>
 						<div className="grid grid-cols-1 gap-4 md:grid-cols-2">

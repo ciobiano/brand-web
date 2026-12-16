@@ -16,7 +16,7 @@ const inter = Inter({
 export const metadata: Metadata = {
 	title: "Israel Obiano · Design engineer",
 	description:
-		"Israel Obiano (most people call me Raph). Design engineer. Designs interfaces and writes the code. Building products. Writing about building AI products.",
+		"Israel Obiano. Design engineer. Designs interfaces and writes the code. Building products. Writing about building AI products.",
 	// iOS Safari otherwise rewrites phone numbers and addresses into links before
 	// React hydrates, which fails hydration and re-renders the whole page.
 	formatDetection: { telephone: false, email: false, address: false },
