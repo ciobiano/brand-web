@@ -143,7 +143,7 @@ export default function AgencyHero() {
 					data-body-text
 					className="text-lead font-normal max-w-4xl text-kainé-black text-center text-balance lg:text-left"
 				>
-					I&apos;m a design engineer. I design the interface and then write the code for it.
+					I&apos;m a software engineer. I design the interface and then write the code for it.
 					Most of my time goes into the products I&apos;m shipping.
 				</p>
 				<p

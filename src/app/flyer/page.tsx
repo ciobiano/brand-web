@@ -4,7 +4,7 @@ import { join } from "node:path";
 import PromptActions from "./PromptActions";
 
 export const metadata = {
-  title: "Free flyer prompt · Raph Obiano",
+  title: "Free flyer prompt · sirr.raph",
   description: "Get the Flyer Carousel prompt from Raph’s walkthrough and adapt the example to your business.",
 };
 
